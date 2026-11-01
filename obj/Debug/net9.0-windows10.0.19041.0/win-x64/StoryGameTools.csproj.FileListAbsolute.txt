@@ -470,7 +470,6 @@ C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\scopedcss\projectbundle\StoryGameTools.bundle.scp.css
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\ptl62xubtm-{0}-6gzpyzhau4-6gzpyzhau4.gz
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\3ymzuk8sw4-{0}-8inm30yfxf-8inm30yfxf.gz
-C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\7upd5s05qb-{0}-hn1v5d1u9j-hn1v5d1u9j.gz
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\q4yyr63uk7-{0}-cfucxulus8-cfucxulus8.gz
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\jhov4q1ovy-{0}-o1h5pbiyca-o1h5pbiyca.gz
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\staticwebassets.build.json
@@ -486,7 +485,6 @@ C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\staticwebassets.pack.json
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\publish\ptl62xubtm-{0}-6gzpyzhau4-6gzpyzhau4.br
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\publish\3ymzuk8sw4-{0}-8inm30yfxf-8inm30yfxf.br
-C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\publish\7upd5s05qb-{0}-hn1v5d1u9j-hn1v5d1u9j.br
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\publish\q4yyr63uk7-{0}-cfucxulus8-cfucxulus8.br
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\publish\jhov4q1ovy-{0}-o1h5pbiyca-o1h5pbiyca.br
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\staticwebassets.publish.json
@@ -590,8 +588,6 @@ C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\qualifiers.txt
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\qualifiers.txt.intermediate
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\MultipleQualifiersPerDimensionFound.txt
-C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\wbxdmb4v3e-{0}-5hnufg74hy-5hnufg74hy.gz
-C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\publish\wbxdmb4v3e-{0}-5hnufg74hy-5hnufg74hy.br
 C:\Users\User\Documents\CodeProjects\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win-x64\wwwroot\StoryGameTools.6q218g08ie.bundle.scp.css.gz
 C:\Users\User\Documents\CodeProjects\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win-x64\wwwroot\StoryGameTools.6q218g08ie.bundle.scp.css.br
 C:\Users\User\Documents\CodeProjects\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win-x64\wwwroot\StoryGameTools.6q218g08ie.bundle.scp.css
@@ -602,3 +598,8 @@ C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\juegc6zbx6-{0}-6q218g08ie-6q218g08ie.gz
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\publish\5jm66wl1zo-{0}-6q218g08ie-6q218g08ie.br
 C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\publish\juegc6zbx6-{0}-6q218g08ie-6q218g08ie.br
+C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\wbxdmb4v3e-{0}-fg4eu9qzr7-fg4eu9qzr7.gz
+C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\7upd5s05qb-{0}-6eq7kbhmq7-6eq7kbhmq7.gz
+C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\publish\wbxdmb4v3e-{0}-fg4eu9qzr7-fg4eu9qzr7.br
+C:\Users\User\Documents\CodeProjects\StoryGameTools\obj\Debug\net9.0-windows10.0.19041.0\win-x64\compressed\publish\7upd5s05qb-{0}-6eq7kbhmq7-6eq7kbhmq7.br
+C:\Users\User\Documents\CodeProjects\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win-x64\System.IO.Hashing.dll

@@ -9,13 +9,40 @@
 
 <div class="characters-page">
     <div class="toolbar">
-        <button class="btn btn-primary" @onclick="OpenAddCharacter">+ Add Character</button>
+        <div class="character-actions">
+            <button class="btn btn-primary" @onclick="OpenAddCharacter">+ Add Character</button>
+            <button class="btn btn-secondary" @onclick="OpenAddGlobalEmotion">+ Add Global Emotion</button>
+        </div>
         <button class="btn btn-secondary" @onclick="Reload">Reload</button>
         @if (!string.IsNullOrEmpty(_statusMessage))
         {
             <span class="status @(_statusIsError ? "error" : "")">@_statusMessage</span>
         }
     </div>
+
+    @if (_showAddGlobalEmotion)
+    {
+        <div class="global-emotion-dialog-backdrop" @onclick="CancelAddGlobalEmotion">
+            <div class="global-emotion-dialog" role="dialog" aria-modal="true" aria-labelledby="add-global-emotion-title" @onclick:stopPropagation>
+                <h3 id="add-global-emotion-title">Add Global Emotion</h3>
+                <label for="global-emotion-name">Emotion name</label>
+                <input id="global-emotion-name"
+                       @bind="_newGlobalEmotion"
+                       @bind:event="oninput"
+                       @onkeydown="HandleGlobalEmotionKeyDown"
+                       placeholder="happy"
+                       autofocus />
+                @if (!string.IsNullOrEmpty(_globalEmotionError))
+                {
+                    <p class="global-emotion-error" role="alert">@_globalEmotionError</p>
+                }
+                <div class="global-emotion-dialog-actions">
+                    <button class="btn btn-secondary" @onclick="CancelAddGlobalEmotion">Cancel</button>
+                    <button class="btn btn-primary" @onclick="AddGlobalEmotion">Add</button>
+                </div>
+            </div>
+        </div>
+    }
 
     @if (_showAddDialog)
     {
@@ -73,6 +100,7 @@
                     <CharacterEditor CharacterId="@_selectedId"
                                     Entry="entry"
                                     GlobalEmotions="_database.GlobalEmotions"
+                                    UsedEmotionNames="@_database.Characters.Values.SelectMany(character => character.Emotions.Keys).ToArray()"
                                     OnSave="OnCharacterSaved"
                                     OnDelete="OnCharacterDeleted"
                                     OnEmotionChanged="OnEmotionChanged" />
@@ -93,6 +121,9 @@
     private bool _showAddDialog;
     private string _newDisplayName = "";
     private string? _addError;
+    private bool _showAddGlobalEmotion;
+    private string _newGlobalEmotion = "";
+    private string? _globalEmotionError;
 
 
     protected override async Task OnInitializedAsync()
@@ -119,17 +150,16 @@
     {
         _loading = true;
         _selectedId = null;
+        var scripts = ProjectService.GetProjectPath("dialogueScripts");
+        if (scripts != null && Directory.Exists(scripts))
+            await CharacterService.SyncGlobalEmotionsAsync(
+                CharacterService.ScanEmotionsFromScripts(scripts));
         _database = await CharacterService.LoadAsync();
         _loading = false;
     }
 
     private async Task Reload()
     {
-        var scripts = ProjectService.GetProjectPath("dialogueScripts");
-        if (scripts != null)
-            await CharacterService.SyncGlobalEmotionsAsync(
-                CharacterService.ScanEmotionsFromScripts(scripts));
-
         await LoadDatabaseAsync();
         SetStatus("Reloaded.", false);
     }
@@ -148,6 +178,36 @@
     }
 
     private void CloseAddDialog() => _showAddDialog = false;
+
+    private void OpenAddGlobalEmotion()
+    {
+        _newGlobalEmotion = "";
+        _globalEmotionError = null;
+        _showAddGlobalEmotion = true;
+    }
+
+    private void CancelAddGlobalEmotion()
+    {
+        _showAddGlobalEmotion = false;
+        _globalEmotionError = null;
+    }
+
+    private Task HandleGlobalEmotionKeyDown(KeyboardEventArgs args) =>
+        args.Key == "Enter" ? AddGlobalEmotion() : Task.CompletedTask;
+
+    private async Task AddGlobalEmotion()
+    {
+        try
+        {
+            await CharacterService.AddGlobalEmotionAsync(_newGlobalEmotion);
+            CancelAddGlobalEmotion();
+            await LoadDatabaseAsync();
+        }
+        catch (Exception ex)
+        {
+            _globalEmotionError = ex.Message;
+        }
+    }
 
     private async Task ConfirmAddCharacter()
     {

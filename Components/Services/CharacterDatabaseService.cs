@@ -15,6 +15,7 @@ namespace StoryGameTools.Components.Services
         private static readonly Regex EmotionCallRegex =
             new(@"\{(ChangeCharacter|Swap\d*)\(([^)]*)\)\}");
         private static readonly Regex QuotedArgRegex = new(@"""([^""]*)""");
+        private static readonly Regex EmotionSeparatorRegex = new(@"[^\p{L}\p{Nd}]+");
 
 
         private static readonly JsonSerializerOptions JsonOptions = new()
@@ -89,8 +90,44 @@ namespace StoryGameTools.Components.Services
                 if (db.Characters.ContainsKey(newKey))
                     throw new InvalidOperationException($"Character '{newKey}' already exists.");
 
+                var previousImagePaths = entry.Emotions
+                    .Where(emotion => NormalizeEmotion(emotion.Key) != "default")
+                    .Select(emotion => NormalizePath(emotion.Value))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .ToList();
                 db.Characters.Remove(oldKey);
                 db.Characters[newKey] = entry;
+
+                var movedImages = new List<(string OldPath, string NewPath)>();
+                foreach (var oldImagePath in previousImagePaths)
+                {
+                    var firstReference = db.Characters
+                        .SelectMany(character => character.Value.Emotions
+                            .Where(emotion => NormalizePath(emotion.Value) == oldImagePath
+                                && NormalizeEmotion(emotion.Key) != "default")
+                            .Select(emotion => (
+                                CharacterId: character.Key,
+                                Emotion: NormalizeEmotion(emotion.Key))))
+                        .OrderBy(reference => reference.CharacterId, StringComparer.Ordinal)
+                        .ThenBy(reference => reference.Emotion, StringComparer.Ordinal)
+                        .First();
+                    var newImagePath = GetEmotionImagePath(
+                        firstReference.CharacterId, firstReference.Emotion);
+                    MoveImageReferences(db, oldImagePath, newImagePath);
+                    movedImages.Add((oldImagePath, newImagePath));
+                }
+
+                entry.DisplayName = displayName;
+                await SaveAsync(db);
+                foreach (var (oldImagePath, newImagePath) in movedImages)
+                {
+                    var oldImageFullPath = ResolveProjectPath(oldImagePath);
+                    var newImageFullPath = ResolveProjectPath(newImagePath);
+                    if (!string.Equals(oldImageFullPath, newImageFullPath, StringComparison.OrdinalIgnoreCase)
+                        && File.Exists(oldImageFullPath))
+                        File.Delete(oldImageFullPath);
+                }
+                return;
             }
 
             entry.DisplayName = displayName;
@@ -109,12 +146,19 @@ namespace StoryGameTools.Components.Services
 
             if (string.IsNullOrWhiteSpace(newKey))
                 throw new InvalidOperationException("Emotion name is required.");
+            if (newKey == "default")
+                throw new InvalidOperationException("'default' is reserved and cannot be used as an emotion name.");
             if (newKey == oldKey) return;
-            if (entry.Emotions.ContainsKey(newKey))
+            if (entry.Emotions.Keys.Any(emotion => NormalizeEmotion(emotion) == newKey))
                 throw new InvalidOperationException($"'{newKey}' already exists on this character.");
 
             if (!entry.Emotions.TryGetValue(oldKey, out var imagePath))
                 throw new InvalidOperationException($"Emotion '{oldKey}' not found on '{characterKey}'.");
+
+            var fullImagePath = ResolveProjectPath(imagePath);
+            if (!File.Exists(fullImagePath) ||
+                !Path.GetExtension(fullImagePath).Equals(".png", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException($"The image for '{oldKey}' is missing or is not a PNG.");
 
             var scriptsPath = _projectService.GetProjectPath("dialogueScripts");
             var usedInScripts = scriptsPath != null
@@ -122,7 +166,8 @@ namespace StoryGameTools.Components.Services
                 && ScanEmotionsFromScripts(scriptsPath).Contains(oldKey);
             var usedByAnotherCharacter = db.Characters
                 .Where(character => character.Key != characterKey)
-                .Any(character => character.Value.Emotions.ContainsKey(oldKey));
+                .Any(character => character.Value.Emotions.Keys
+                    .Any(emotion => NormalizeEmotion(emotion) == oldKey));
 
             entry.Emotions[newKey] = imagePath;
             entry.Emotions.Remove(oldKey);
@@ -131,18 +176,73 @@ namespace StoryGameTools.Components.Services
             if (!usedInScripts && !usedByAnotherCharacter)
                 db.GlobalEmotions.RemoveAll(emotion => NormalizeEmotion(emotion) == oldKey);
 
+            var canonicalReference = db.Characters
+                .SelectMany(character => character.Value.Emotions
+                    .Where(emotion => NormalizePath(emotion.Value) == NormalizePath(imagePath)
+                        && NormalizeEmotion(emotion.Key) != "default")
+                    .Select(emotion => (CharacterId: character.Key, Emotion: NormalizeEmotion(emotion.Key))))
+                .OrderBy(reference => reference.CharacterId, StringComparer.Ordinal)
+                .ThenBy(reference => reference.Emotion, StringComparer.Ordinal)
+                .First();
+            var canonicalPath = GetEmotionImagePath(canonicalReference.CharacterId, canonicalReference.Emotion);
+            var oldFullPath = ResolveProjectPath(imagePath);
+            var newFullPath = ResolveProjectPath(canonicalPath);
+            MoveImageReferences(db, imagePath, canonicalPath);
             await SaveAsync(db);
+            if (!string.Equals(oldFullPath, newFullPath, StringComparison.OrdinalIgnoreCase)
+                && File.Exists(oldFullPath))
+                File.Delete(oldFullPath);
         }
 
         public async Task SetEmotionAsync(string characterId, string emotion, string relativePath)
         {
+            var imagePath = ResolveProjectPath(relativePath);
+            if (!Path.GetExtension(imagePath).Equals(".png", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Emotion images must be PNG files.");
+            if (!File.Exists(imagePath))
+                throw new FileNotFoundException("The selected emotion image does not exist.", imagePath);
+
+            await AssignImageAsync(characterId, emotion, await File.ReadAllBytesAsync(imagePath),
+                Path.GetFileName(imagePath));
+        }
+
+        public async Task AddGlobalEmotionAsync(string emotion)
+        {
             var db = await LoadAsync();
-            var key = NormalizeId(characterId);
+            var key = NormalizeEmotion(emotion);
 
-            if (!db.Characters.TryGetValue(key, out var entry))
-                throw new InvalidOperationException($"Character '{key}' not found.");
+            if (string.IsNullOrWhiteSpace(key))
+                throw new InvalidOperationException("Emotion name is required.");
+            if (key == "default")
+                throw new InvalidOperationException("'default' is reserved and cannot be added as a global emotion.");
+            if (db.GlobalEmotions.Any(existing => NormalizeEmotion(existing) == key))
+                throw new InvalidOperationException($"Global emotion '{key}' already exists.");
 
-            entry.Emotions[NormalizeEmotion(emotion)] = NormalizePath(relativePath);
+            db.GlobalEmotions.Add(key);
+            db.GlobalEmotions = db.GlobalEmotions.OrderBy(existing => existing).ToList();
+            await SaveAsync(db);
+        }
+
+        public async Task RemoveGlobalEmotionAsync(string emotion)
+        {
+            var db = await LoadAsync();
+            var key = NormalizeEmotion(emotion);
+
+            if (string.IsNullOrWhiteSpace(key) || key == "default")
+                throw new InvalidOperationException("This is not a removable global emotion.");
+            if (!db.GlobalEmotions.Any(existing => NormalizeEmotion(existing) == key))
+                throw new InvalidOperationException($"Global emotion '{key}' was not found.");
+            if (db.Characters.Any(character =>
+                    character.Value.Emotions.Keys.Any(existing => NormalizeEmotion(existing) == key)))
+                throw new InvalidOperationException(
+                    $"Global emotion '{key}' is assigned to a character and cannot be removed.");
+            var scriptsPath = _projectService.GetProjectPath("dialogueScripts");
+            if (scriptsPath != null && Directory.Exists(scriptsPath)
+                && ScanEmotionsFromScripts(scriptsPath).Contains(key))
+                throw new InvalidOperationException(
+                    $"Global emotion '{key}' is still used by a dialogue script and cannot be removed.");
+
+            db.GlobalEmotions.RemoveAll(existing => NormalizeEmotion(existing) == key);
             await SaveAsync(db);
         }
 
@@ -194,6 +294,22 @@ namespace StoryGameTools.Components.Services
         public async Task SyncGlobalEmotionsAsync(IEnumerable<string> scriptEmotions)
         {
             var db = await LoadAsync();
+            foreach (var character in db.Characters.Values)
+            {
+                var normalizedEmotions = new Dictionary<string, string>(StringComparer.Ordinal);
+                foreach (var (emotion, imagePath) in character.Emotions)
+                {
+                    var normalizedEmotion = NormalizeEmotion(emotion);
+                    if (normalizedEmotions.ContainsKey(normalizedEmotion))
+                        throw new InvalidOperationException(
+                            $"Character '{character.DisplayName}' has duplicate emotion names after normalization: '{normalizedEmotion}'.");
+
+                    normalizedEmotions[normalizedEmotion] = NormalizePath(imagePath);
+                }
+
+                character.Emotions = normalizedEmotions;
+            }
+
             db.GlobalEmotions = db.GlobalEmotions
                 .Concat(scriptEmotions)
                 .Concat(db.Characters.Values.SelectMany(c => c.Emotions.Keys))
@@ -206,7 +322,8 @@ namespace StoryGameTools.Components.Services
         }
 
 
-        public async Task AssignImageAsync(string characterId, string emotion, byte[] pngBytes)
+        public async Task AssignImageAsync(
+            string characterId, string emotion, byte[] pngBytes, string? sourceFileName = null)
         {
             var db = await LoadAsync();
             var charKey = NormalizeId(characterId);
@@ -214,29 +331,179 @@ namespace StoryGameTools.Components.Services
 
             if (!db.Characters.TryGetValue(charKey, out var entry))
                 throw new InvalidOperationException($"Character '{charKey}' not found.");
+            if (string.IsNullOrWhiteSpace(emoKey) || emoKey == "default")
+                throw new InvalidOperationException("A valid non-default emotion is required.");
+            if (!IsPng(pngBytes))
+                throw new InvalidOperationException("The selected image is not a valid PNG.");
 
-            var relative = $"images/{charKey}/{charKey}_{emoKey}.png";
-
-            // Overwriting would silently change any other emotion pointing at this file.
-            if (entry.Emotions.Any(e => e.Key != emoKey && e.Value == relative))
-                throw new InvalidOperationException($"'{relative}' is shared with another emotion.");
-
-            var fullPath = _projectService.GetProjectPath(relative)
+            var imageRoot = _projectService.GetProjectPath("images")
                 ?? throw new InvalidOperationException("No active project.");
-            Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
-            await File.WriteAllBytesAsync(fullPath, pngBytes);
+            var sourcePath = FindMatchingProjectImage(imageRoot, sourceFileName, pngBytes);
+            var sourceRelativePath = sourcePath == null
+                ? null
+                : NormalizePath(Path.GetRelativePath(
+                    _projectService.ActiveProjectPath!, sourcePath));
+            var sourceHasReferences = sourceRelativePath != null && db.Characters
+                .SelectMany(character => character.Value.Emotions)
+                .Any(emotion => NormalizeEmotion(emotion.Key) != "default"
+                    && NormalizePath(emotion.Value) == sourceRelativePath);
 
-            entry.Emotions[emoKey] = relative;
+            var destinationRelativePath = sourceHasReferences
+                ? sourceRelativePath!
+                : GetEmotionImagePath(charKey, emoKey);
+            var destinationPath = ResolveProjectPath(destinationRelativePath);
+            var previousEmotionPath = entry.Emotions.TryGetValue(emoKey, out var previousPath)
+                ? NormalizePath(previousPath)
+                : null;
+
+            var destinationIsShared = db.Characters.Any(character =>
+                character.Value.Emotions.Any(existing =>
+                    NormalizePath(existing.Value) == destinationRelativePath
+                    && (character.Key != charKey || NormalizeEmotion(existing.Key) != emoKey)
+                    && !(character.Key == charKey
+                        && NormalizeEmotion(existing.Key) == "default"
+                        && entry.Emotions.TryGetValue(emoKey, out var currentPath)
+                        && NormalizePath(currentPath) == destinationRelativePath)));
+            if (destinationIsShared
+                && (!sourceHasReferences || sourceRelativePath != destinationRelativePath))
+                throw new InvalidOperationException(
+                    $"'{destinationRelativePath}' is shared with another emotion and cannot be replaced.");
+
+            if (sourceHasReferences)
+            {
+                entry.Emotions[emoKey] = sourceRelativePath!;
+                var canonicalReference = db.Characters
+                    .SelectMany(character => character.Value.Emotions
+                        .Where(existing => NormalizePath(existing.Value) == sourceRelativePath
+                            && NormalizeEmotion(existing.Key) != "default")
+                        .Select(existing => (CharacterId: character.Key, Emotion: NormalizeEmotion(existing.Key))))
+                    .OrderBy(reference => reference.CharacterId, StringComparer.Ordinal)
+                    .ThenBy(reference => reference.Emotion, StringComparer.Ordinal)
+                    .First();
+                destinationRelativePath = GetEmotionImagePath(
+                    canonicalReference.CharacterId, canonicalReference.Emotion);
+                destinationPath = ResolveProjectPath(destinationRelativePath);
+            }
+
+            var destinationHasOtherReferences = db.Characters.Any(character =>
+                character.Value.Emotions.Any(existing =>
+                    NormalizePath(existing.Value) == destinationRelativePath
+                    && NormalizePath(existing.Value) != sourceRelativePath
+                    && (character.Key != charKey || NormalizeEmotion(existing.Key) != emoKey)
+                    && !(character.Key == charKey
+                        && NormalizeEmotion(existing.Key) == "default"
+                        && previousEmotionPath == destinationRelativePath)));
+            if (destinationHasOtherReferences)
+                throw new InvalidOperationException(
+                    $"'{destinationRelativePath}' is already used by another emotion.");
+
+            var replacingCurrentImage = previousEmotionPath == destinationRelativePath;
+            if (File.Exists(destinationPath) && sourcePath != null
+                && !string.Equals(Path.GetFullPath(sourcePath), Path.GetFullPath(destinationPath),
+                    StringComparison.OrdinalIgnoreCase)
+                && !replacingCurrentImage
+                && !File.ReadAllBytes(destinationPath).AsSpan().SequenceEqual(pngBytes))
+                throw new IOException($"An image already exists at '{destinationRelativePath}'.");
+
+            Directory.CreateDirectory(Path.GetDirectoryName(destinationPath)!);
+            await File.WriteAllBytesAsync(destinationPath, pngBytes);
+
+            if (sourceHasReferences && sourceRelativePath != destinationRelativePath)
+            {
+                foreach (var character in db.Characters.Values)
+                    foreach (var key in character.Emotions.Keys.ToArray())
+                        if (NormalizePath(character.Emotions[key]) == sourceRelativePath)
+                            character.Emotions[key] = destinationRelativePath;
+            }
+
+            entry.Emotions[emoKey] = destinationRelativePath;
+            if (!db.GlobalEmotions.Any(existing => NormalizeEmotion(existing) == emoKey))
+                db.GlobalEmotions.Add(emoKey);
+            db.GlobalEmotions = db.GlobalEmotions
+                .Select(NormalizeEmotion)
+                .Where(existing => existing.Length > 0 && existing != "default")
+                .Distinct(StringComparer.Ordinal)
+                .OrderBy(existing => existing, StringComparer.Ordinal)
+                .ToList();
             await SaveAsync(db);
+
+            if (sourcePath != null && !string.Equals(
+                    Path.GetFullPath(sourcePath), Path.GetFullPath(destinationPath),
+                    StringComparison.OrdinalIgnoreCase))
+                File.Delete(sourcePath);
         }
 
         public static string NormalizeId(string id) =>
             (id ?? "").Trim().ToLowerInvariant().Replace(' ', '_');
 
         public static string NormalizeEmotion(string emotion) =>
-            (emotion ?? "").Trim().ToLowerInvariant().Replace(' ', '_');
+            EmotionSeparatorRegex.Replace((emotion ?? "").Trim().ToLowerInvariant(), "_").Trim('_');
 
         public static string NormalizePath(string path) =>
             (path ?? "").Replace('\\', '/').TrimStart('/');
+
+        private string ResolveProjectPath(string relativePath)
+        {
+            var projectRoot = _projectService.ActiveProjectPath
+                ?? throw new InvalidOperationException("No active project.");
+            var fullPath = Path.GetFullPath(Path.Combine(
+                projectRoot, NormalizePath(relativePath).Replace('/', Path.DirectorySeparatorChar)));
+            var rootWithSeparator = Path.GetFullPath(projectRoot)
+                .TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            if (!fullPath.StartsWith(rootWithSeparator, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Image paths must remain inside the active project.");
+
+            return fullPath;
+        }
+
+        private static string GetEmotionImagePath(string characterId, string emotion) =>
+            $"images/{NormalizeId(characterId)}/{NormalizeId(characterId)}_{NormalizeEmotion(emotion)}.png";
+
+        private static bool IsPng(byte[] bytes) =>
+            bytes.Length >= 8
+            && bytes[0] == 137 && bytes[1] == 80 && bytes[2] == 78 && bytes[3] == 71
+            && bytes[4] == 13 && bytes[5] == 10 && bytes[6] == 26 && bytes[7] == 10;
+
+        private static string? FindMatchingProjectImage(string imageRoot, string? fileName, byte[] bytes)
+        {
+            if (string.IsNullOrWhiteSpace(fileName) || !Directory.Exists(imageRoot))
+                return null;
+
+            var matchingFiles = Directory.EnumerateFiles(imageRoot, "*.png", SearchOption.AllDirectories)
+                .Where(path => string.Equals(Path.GetFileName(path), fileName, StringComparison.OrdinalIgnoreCase));
+            foreach (var path in matchingFiles)
+                if (File.ReadAllBytes(path).AsSpan().SequenceEqual(bytes))
+                    return path;
+
+            return null;
+        }
+
+        private void MoveImageReferences(CharacterDatabase database, string oldRelativePath, string newRelativePath)
+        {
+            oldRelativePath = NormalizePath(oldRelativePath);
+            newRelativePath = NormalizePath(newRelativePath);
+            if (oldRelativePath == newRelativePath)
+                return;
+
+            var oldPath = ResolveProjectPath(oldRelativePath);
+            var newPath = ResolveProjectPath(newRelativePath);
+            if (!File.Exists(oldPath))
+                throw new FileNotFoundException("The emotion image could not be found.", oldPath);
+
+            Directory.CreateDirectory(Path.GetDirectoryName(newPath)!);
+            if (File.Exists(newPath))
+            {
+                if (!File.ReadAllBytes(oldPath).AsSpan().SequenceEqual(File.ReadAllBytes(newPath)))
+                    throw new IOException($"An image already exists at '{newRelativePath}'.");
+            }
+            else
+            {
+                File.Copy(oldPath, newPath);
+            }
+            foreach (var entry in database.Characters.Values)
+                foreach (var emotion in entry.Emotions.Keys.ToArray())
+                    if (NormalizePath(entry.Emotions[emotion]) == oldRelativePath)
+                        entry.Emotions[emotion] = newRelativePath;
+        }
     }
 }

@@ -17,6 +17,13 @@
     color: #d7d7d7;
 }
 
+.character-actions[b-z5ahimrrup] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+}
+
 .character-modal h3[b-z5ahimrrup] {
     margin: 0 0 1rem;
 }

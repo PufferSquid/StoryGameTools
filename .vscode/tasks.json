@@ -10,9 +10,9 @@
                 "${workspaceFolder}/StoryGameTools.csproj",
                 "--configuration",
                 "Debug",
-                "-p:TargetFrameworks=net9.0-windows10.0.19041.0",
-                "-p:RuntimeIdentifier=win-x64",
-                "-p:MSBuildProjectExtensionsPath=${workspaceFolder}/obj/windows-debug/"
+                "--framework",
+                "net9.0-windows10.0.19041.0",
+                "-p:RuntimeIdentifier=win10-x64"
             ],
             "problemMatcher": "$msCompile",
             "group": {

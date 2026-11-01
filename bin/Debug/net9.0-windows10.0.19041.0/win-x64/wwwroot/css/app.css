@@ -92,7 +92,7 @@ h1:focus {
 /* Character manager/editor css */
 .emotion-workspace {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
     align-items: start;
 }
@@ -108,23 +108,28 @@ h1:focus {
 .owned-grid,
 .available-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, 110px);
     gap: .5rem;
 }
 
 .emotion-cell {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: .3rem;
     padding: .4rem;
-    background: #fff;
+    width: 110px;
+    height: 160px;
+    min-width: 0;
+    box-sizing: border-box;
+    background: #518a6f;
     border: 1px solid #ddd;
     border-radius: 4px;
     transition: border-color .15s, background .15s;
 }
 
 .emotion-cell.empty {
-    background: #fbfbfb;
+    background: #5c2f2f;
     border: 1px dashed #bbb;
     color: #888;
 }
@@ -135,18 +140,19 @@ h1:focus {
 }
 
 .cell-image {
-    aspect-ratio: 1 / 1;
+    flex: 1;
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #fafafa;
+    background: #000000;
     border-radius: 3px;
     overflow: hidden;
 }
 
 .cell-image img {
-    max-width: 100%;
-    max-height: 100%;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
 }
 
@@ -156,8 +162,65 @@ h1:focus {
     padding: .5rem;
 }
 
+.cell-file-picker {
+    position: relative;
+    display: block;
+    flex: 0 0 1.25rem;
+    overflow: hidden;
+    color: #555;
+    font-size: .7rem;
+    line-height: 1.25rem;
+    text-align: center;
+    background: #eee;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.cell-file-picker input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.global-emotion-item,
+.emotion-item {
+    position: relative;
+    width: 110px;
+    height: 160px;
+}
+
+.global-emotion-remove {
+    position: absolute;
+    top: .15rem;
+    right: .15rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    padding: 0;
+    color: #fff;
+    font-size: 1.1rem;
+    line-height: 1;
+    background: rgba(70, 70, 70, .85);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.global-emotion-remove:disabled {
+    color: #777;
+    background: rgba(210, 210, 210, .9);
+    cursor: not-allowed;
+}
+
+.global-emotion-remove:not(:disabled):hover {
+    background: #b00020;
+}
+
 /* Name shows as plain text until hovered or focused */
 .cell-name {
+    flex: 0 0 1.6rem;
     font-size: .8rem;
     font-weight: 600;
     padding: .15rem .3rem;
@@ -165,12 +228,82 @@ h1:focus {
     border: 1px solid transparent;
     border-radius: 3px;
     width: 100%;
+    min-width: 0;
     box-sizing: border-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .rename-error {
     color: #b00020;
     font-size: .72rem;
+}
+
+.emotion-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.emotion-heading h3 {
+    margin: 0;
+}
+
+.global-emotion-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, .6);
+}
+
+.global-emotion-dialog {
+    width: min(320px, 100%);
+    padding: 1.5rem;
+    color: #d7d7d7;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+}
+
+.global-emotion-dialog h3 {
+    margin: 0 0 1rem;
+}
+
+.global-emotion-dialog label {
+    display: block;
+    margin-bottom: .3rem;
+    color: #aaa;
+    font-size: .85rem;
+}
+
+.global-emotion-dialog input {
+    display: block;
+    width: 100%;
+    padding: .4rem .5rem;
+    color: #fff;
+    background: #0f0f0f;
+    border: 1px solid #333;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.global-emotion-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+
+.global-emotion-error {
+    margin: .5rem 0 0;
+    color: #f2994a;
+    font-size: .85rem;
 }
 
 .cell-name:hover {

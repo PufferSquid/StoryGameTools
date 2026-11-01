@@ -146,14 +146,19 @@
         var basePath = ProjectService.GetProjectPath("dialogueScripts");
         if (basePath == null) return;
 
-        foreach (var file in _files.Where(f => f.HasOutput))
+        var filesToSave = _files.Where(f => f.HasOutput).ToList();
+        foreach (var file in filesToSave)
         {
             var outName = Path.ChangeExtension(file.FileName, ".ink");
             var outPath = Path.Combine(basePath, outName);
             await File.WriteAllTextAsync(outPath, file.OutputText);
         }
 
-        _saveConfirmation = $"Saved {_files.Count(f => f.HasOutput)} file(s) to dialogueScripts/";
+        if (filesToSave.Count > 0)
+            await CharacterDb.SyncGlobalEmotionsAsync(
+                CharacterDb.ScanEmotionsFromScripts(basePath));
+
+        _saveConfirmation = $"Saved {filesToSave.Count} file(s) to dialogueScripts/";
     }
 
     private void RemoveFile(ScriptFile file)

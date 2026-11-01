@@ -198,6 +198,13 @@ main[b-5oy8wf4ykj] {
     color: #d7d7d7;
 }
 
+.character-actions[b-z5ahimrrup] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+}
+
 .character-modal h3[b-z5ahimrrup] {
     margin: 0 0 1rem;
 }
@@ -295,6 +302,53 @@ main[b-5oy8wf4ykj] {
     margin: 0;
 }
 /* /Components/Pages/ImageSlicer.razor.rz.scp.css */
+.slicer-page[b-7oa1y9tzob] {
+    padding: 2rem;
+}
+
+.toolbar[b-7oa1y9tzob] {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.status[b-7oa1y9tzob] {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.status.error[b-7oa1y9tzob] {
+    color: #f2994a;
+}
+
+.preview-info[b-7oa1y9tzob] {
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-bottom: 0.5rem;
+}
+
+.preview-container[b-7oa1y9tzob] {
+    max-width: 900px;
+    max-height: 70vh;
+    overflow: auto;
+    border: 1px solid #333;
+}
+
+.grid-overlay[b-7oa1y9tzob] {
+    position: relative;
+    display: inline-block;
+    background-image:
+        repeating-linear-gradient(to right, rgba(255, 60, 60, 0.7) 0, rgba(255, 60, 60, 0.7) 1px, transparent 1px, transparent 100%),
+        repeating-linear-gradient(to bottom, rgba(255, 60, 60, 0.7) 0, rgba(255, 60, 60, 0.7) 1px, transparent 1px, transparent 100%);
+    background-size: var(--col-size) var(--row-size);
+}
+
+.preview-image[b-7oa1y9tzob] {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
 /* /Components/Pages/Parser.razor.rz.scp.css */
 .parser-page[b-j4348gnrme] {
     padding: 2rem;

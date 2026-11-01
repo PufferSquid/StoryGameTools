@@ -5,13 +5,13 @@
 
 <div class="emotion-cell @(ImagePath == null ? "empty" : "")" @ref="_root">
     <div class="cell-image">
-        @if (ImageUrl != null)
+        @if (_imageUrl != null)
         {
-            <img src="@ImageUrl" alt="@Emotion" />
+            <img src="@_imageUrl" alt="@Emotion" />
         }
         else
         {
-            <span class="drop-prompt">Drop PNG here</span>
+            <span class="drop-prompt">Drop PNG or choose below to assign</span>
         }
     </div>
 
@@ -27,6 +27,15 @@
     {
         <span class="cell-name">@Emotion</span>
     }
+
+    <label class="cell-file-picker">
+        Choose PNG
+        <InputFile accept="image/png,.png" OnChange="OnImageSelected" />
+    </label>
+    @if (!string.IsNullOrEmpty(_imageError))
+    {
+        <span class="rename-error" role="alert">@_imageError</span>
+    }
 </div>
 
 @code {
@@ -39,12 +48,32 @@
     private ElementReference _root;
     private DotNetObjectReference<EmotionCell>? _dotNetRef;
     private string? _renameError;
+    private string? _imageError;
+    private string? _imageUrl;
+    private string? _loadedImagePath;
+    private const long MaxImageSize = 50 * 1024 * 1024;
 
-    private string? ImageUrl =>
-        ImagePath == null || ProjectRoot == null ? null
-        : File.Exists(Path.Combine(ProjectRoot, ImagePath))
-            ? new Uri(Path.Combine(ProjectRoot, ImagePath)).AbsoluteUri
-            : null;
+    protected override async Task OnParametersSetAsync()
+    {
+        if (ImagePath == null || ProjectRoot == null)
+        {
+            _loadedImagePath = null;
+            _imageUrl = null;
+            return;
+        }
+
+        var imagePath = Path.Combine(ProjectRoot, ImagePath);
+        if (imagePath == _loadedImagePath)
+            return;
+
+        _loadedImagePath = imagePath;
+        _imageUrl = null;
+        if (!File.Exists(imagePath))
+            return;
+
+        var imageBytes = await File.ReadAllBytesAsync(imagePath);
+        _imageUrl = $"data:image/png;base64,{Convert.ToBase64String(imageBytes)}";
+    }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -54,10 +83,54 @@
     }
 
     [JSInvokable]
-    public async Task OnImageDropped(string base64)
+    public async Task OnImageDropped(string base64, string fileName)
     {
-        await CharacterService.AssignImageAsync(
-            CharacterId, Emotion, Convert.FromBase64String(base64));
+        try
+        {
+            await AssignImageAsync(Convert.FromBase64String(base64), fileName);
+        }
+        catch (Exception ex)
+        {
+            _imageError = ex.Message;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    [JSInvokable]
+    public async Task OnImageDropFailed(string message)
+    {
+        _imageError = message;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task OnImageSelected(InputFileChangeEventArgs args)
+    {
+        _imageError = null;
+        var file = args.File;
+        if (!file.Name.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
+        {
+            _imageError = "Choose a PNG image.";
+            return;
+        }
+
+        try
+        {
+            await using var stream = file.OpenReadStream(MaxImageSize);
+            using var buffer = new MemoryStream();
+            await stream.CopyToAsync(buffer);
+            await AssignImageAsync(buffer.ToArray(), file.Name);
+        }
+        catch (Exception ex)
+        {
+            _imageError = ex.Message;
+        }
+    }
+
+    private async Task AssignImageAsync(byte[] pngBytes, string fileName)
+    {
+        await CharacterService.AssignImageAsync(CharacterId, Emotion, pngBytes, fileName);
+        _imageError = null;
+        _loadedImagePath = null;
         await OnChanged.InvokeAsync();
     }
 

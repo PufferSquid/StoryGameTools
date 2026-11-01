@@ -8,7 +8,7 @@
         <h2>ID: @_editId</h2>
         <div class="header-actions">
             <button class="btn btn-secondary" @onclick="ToggleEditIdentity">Edit</button>
-            <button class="btn btn-danger" @onclick="ConfirmDelete">Delete Character</button>
+            <button class="btn btn-danger" @onclick="OpenDeleteConfirmation">Delete Character</button>
         </div>
     </div>
 
@@ -32,21 +32,36 @@
         </div>
     }
 
-    <h3>Emotions</h3>
+    <div class="emotion-heading">
+        <h3>Emotions</h3>
+    </div>
+
     <div class="emotion-workspace">
         <section class="owned-panel">
             <h4>Assigned</h4>
             <div class="owned-grid">
                 @foreach (var kvp in Entry.Emotions
                                         .Where(e => e.Key != "default")
+                                        .Where(e => HasValidImage(e.Value))
                                         .OrderBy(e => e.Key))
                 {
-                    <EmotionCell @key="kvp.Key"
-                                CharacterId="@CharacterId"
-                                Emotion="@kvp.Key"
-                                ImagePath="@kvp.Value"
-                                ProjectRoot="@ProjectService.ActiveProjectPath"
-                                OnChanged="@OnEmotionChanged" />
+                    var isGlobal = GlobalEmotions.Any(global =>
+                        CharacterDatabaseService.NormalizeEmotion(global) ==
+                        CharacterDatabaseService.NormalizeEmotion(kvp.Key));
+                    <div class="@(isGlobal ? "global-emotion-item" : "emotion-item")" @key="kvp.Key">
+                        <EmotionCell CharacterId="@CharacterId"
+                                    Emotion="@kvp.Key"
+                                    ImagePath="@kvp.Value"
+                                    ProjectRoot="@ProjectService.ActiveProjectPath"
+                                    OnChanged="@OnEmotionChanged" />
+                        @if (isGlobal)
+                        {
+                            <button class="global-emotion-remove"
+                                    disabled
+                                    title="This emotion is assigned to a character."
+                                    aria-label="Remove global emotion @kvp.Key">×</button>
+                        }
+                    </div>
                 }
             </div>
         </section>
@@ -55,19 +70,52 @@
             <h4>Unassigned</h4>
             <div class="available-grid">
                 @foreach (var emo in GlobalEmotions
-                                        .Except(Entry.Emotions.Keys)
+                                        .Where(emo => !Entry.Emotions.Any(entry =>
+                                            entry.Key != "default"
+                                            && CharacterDatabaseService.NormalizeEmotion(entry.Key) ==
+                                                CharacterDatabaseService.NormalizeEmotion(emo)
+                                            && HasValidImage(entry.Value)))
                                         .OrderBy(e => e))
                 {
-                    <EmotionCell @key="emo"
-                                CharacterId="@CharacterId"
-                                Emotion="@emo"
-                                ImagePath="@null"
-                                ProjectRoot="@ProjectService.ActiveProjectPath"
-                                OnChanged="@OnEmotionChanged" />
+                    var inUse = IsGlobalEmotionInUse(emo);
+                    <div class="global-emotion-item" @key="emo">
+                        <EmotionCell CharacterId="@CharacterId"
+                                    Emotion="@emo"
+                                    ImagePath="@null"
+                                    ProjectRoot="@ProjectService.ActiveProjectPath"
+                                    OnChanged="@OnEmotionChanged" />
+                        <button class="global-emotion-remove"
+                                disabled="@inUse"
+                                title="@(inUse ? "This emotion is assigned to a character." : "Remove global emotion")"
+                                aria-label="Remove global emotion @emo"
+                                @onclick="() => RemoveGlobalEmotion(emo)">×</button>
+                    </div>
                 }
             </div>
+            @if (!string.IsNullOrEmpty(_globalEmotionListError))
+            {
+                <p class="global-emotion-error" role="alert">@_globalEmotionListError</p>
+            }
         </section>
     </div>
+
+    @if (_showDeleteConfirmation)
+    {
+        <div class="modal-backdrop" @onclick="CancelDelete">
+            <div class="character-modal" role="dialog" aria-modal="true" aria-labelledby="delete-character-title" @onclick:stopPropagation>
+                <h3 id="delete-character-title">Delete Character?</h3>
+                <p>Are you sure you want to delete @Entry.DisplayName?</p>
+                @if (!string.IsNullOrEmpty(_deleteError))
+                {
+                    <p class="error" role="alert">@_deleteError</p>
+                }
+                <div class="character-modal-actions">
+                    <button class="btn btn-secondary" @onclick="CancelDelete">Cancel</button>
+                    <button class="btn btn-danger" @onclick="ConfirmDelete">Delete</button>
+                </div>
+            </div>
+        </div>
+    }
 
     @if (_editingEmotion != null)
     {
@@ -78,6 +126,10 @@
                     Relative path
                     <input @bind="_editEmotionPath" @bind:event="oninput" />
                 </label>
+                @if (!string.IsNullOrEmpty(_emotionError))
+                {
+                    <p class="error" role="alert">@_emotionError</p>
+                }
                 <div class="modal-actions">
                     <button class="btn btn-secondary" @onclick="CancelEditEmotion">Cancel</button>
                     <button class="btn btn-primary" @onclick="SaveEmotionEdit">Save</button>
@@ -94,18 +146,20 @@
     [Parameter] public EventCallback OnDelete { get; set; }
     [Parameter] public EventCallback OnEmotionChanged { get; set; }
     [Parameter] public List<string> GlobalEmotions { get; set; } = new();
+    [Parameter] public IReadOnlyCollection<string> UsedEmotionNames { get; set; } = Array.Empty<string>();
 
     private bool _editingIdentity;
     private string _editId = "";
     private string _editDisplayName = "";
     private string? _identityError;
 
-    private string _newEmotionName = "";
-    private string _newEmotionPath = "";
     private string? _emotionError;
 
     private string? _editingEmotion;
     private string _editEmotionPath = "";
+    private string? _globalEmotionListError;
+    private bool _showDeleteConfirmation;
+    private string? _deleteError;
 
     protected override void OnParametersSet()
     {
@@ -145,42 +199,45 @@
 
     private async Task ConfirmDelete()
     {
-        await CharacterService.RemoveCharacterAsync(CharacterId);
-        await OnDelete.InvokeAsync();
-    }
-
-    private async Task AddEmotion()
-    {
-        var name = CharacterDatabaseService.NormalizeEmotion(_newEmotionName);
-        var path = CharacterDatabaseService.NormalizePath(_newEmotionPath);
-
-        if (string.IsNullOrWhiteSpace(name))
-        {
-            _emotionError = "Emotion name is required.";
-            return;
-        }
-        if (string.IsNullOrWhiteSpace(path))
-        {
-            _emotionError = "Path is required.";
-            return;
-        }
-        if (Entry.Emotions.ContainsKey(name))
-        {
-            _emotionError = $"Emotion '{name}' already exists.";
-            return;
-        }
-
+        _deleteError = null;
         try
         {
-            await CharacterService.SetEmotionAsync(CharacterId, name, path);
-            _newEmotionName = "";
-            _newEmotionPath = "";
-            _emotionError = null;
+            await CharacterService.RemoveCharacterAsync(CharacterId);
+            _showDeleteConfirmation = false;
+            await OnDelete.InvokeAsync();
+        }
+        catch (Exception ex)
+        {
+            _deleteError = ex.Message;
+        }
+    }
+
+    private void CancelDelete() => _showDeleteConfirmation = false;
+
+    private void OpenDeleteConfirmation()
+    {
+        _deleteError = null;
+        _showDeleteConfirmation = true;
+    }
+
+    private bool IsGlobalEmotionInUse(string emotion)
+    {
+        var key = CharacterDatabaseService.NormalizeEmotion(emotion);
+        return UsedEmotionNames.Any(used =>
+            CharacterDatabaseService.NormalizeEmotion(used) == key);
+    }
+
+    private async Task RemoveGlobalEmotion(string emotion)
+    {
+        _globalEmotionListError = null;
+        try
+        {
+            await CharacterService.RemoveGlobalEmotionAsync(emotion);
             await OnEmotionChanged.InvokeAsync();
         }
         catch (Exception ex)
         {
-            _emotionError = ex.Message;
+            _globalEmotionListError = ex.Message;
         }
     }
 
@@ -194,6 +251,7 @@
     {
         _editingEmotion = null;
         _editEmotionPath = "";
+        _emotionError = null;
     }
 
     private async Task SaveEmotionEdit()
@@ -230,18 +288,17 @@
         }
     }
 
-    private bool TryGetImageUrl(string relativePath, out string url)
+    private bool HasValidImage(string relativePath)
     {
-        url = "";
         if (string.IsNullOrWhiteSpace(relativePath) || ProjectService.ActiveProjectPath == null)
             return false;
 
-        var fullPath = Path.Combine(ProjectService.ActiveProjectPath, relativePath);
-        if (!File.Exists(fullPath))
-            return false;
-
-        // Use a file:// URL for Maui hybrid / Blazor WASM
-        url = new Uri(fullPath).AbsoluteUri;
-        return true;
+        var fullPath = Path.GetFullPath(Path.Combine(
+            ProjectService.ActiveProjectPath, relativePath.Replace('/', Path.DirectorySeparatorChar)));
+        var projectRoot = Path.GetFullPath(ProjectService.ActiveProjectPath)
+            .TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+        return fullPath.StartsWith(projectRoot, StringComparison.OrdinalIgnoreCase)
+            && Path.GetExtension(fullPath).Equals(".png", StringComparison.OrdinalIgnoreCase)
+            && File.Exists(fullPath);
     }
 }

@@ -12,12 +12,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>5hnufg74hy</Fingerprint>
-      <Integrity>pw5EXpHPXImwnQO6cs7v8iOMyhf4wR+LBu7yyj0xvow=</Integrity>
+      <Fingerprint>fg4eu9qzr7</Fingerprint>
+      <Integrity>8e8jkROQANvJedkMQPXHPfP8XBYs06fjjsvHkP23fi0=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>5263</FileLength>
-      <LastWriteTime>Wed, 28 Oct 2026 19:33:14 GMT</LastWriteTime>
+      <FileLength>7802</FileLength>
+      <LastWriteTime>Thu, 29 Oct 2026 18:46:58 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\app.css'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\bootstrap\bootstrap.min.css'))">
@@ -72,12 +72,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>hn1v5d1u9j</Fingerprint>
-      <Integrity>49zvOl8psni6ocWhz9TTEncaAJhs3505R9eayyihQWE=</Integrity>
+      <Fingerprint>6eq7kbhmq7</Fingerprint>
+      <Integrity>XrHK1JSS0b4OZnv7/ksKjBKbHkx2u5ivSB+JLhzCgdk=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>1147</FileLength>
-      <LastWriteTime>Sun, 04 Oct 2026 07:16:42 GMT</LastWriteTime>
+      <FileLength>2173</FileLength>
+      <LastWriteTime>Thu, 29 Oct 2026 18:43:20 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imageDrop.js'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\index.html'))">
