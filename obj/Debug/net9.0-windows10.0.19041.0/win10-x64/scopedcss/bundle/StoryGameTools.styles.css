@@ -311,6 +311,31 @@ main[b-5oy8wf4ykj] {
     gap: 1rem;
     align-items: center;
     margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.image-drop-zone[b-7oa1y9tzob] {
+    display: flex;
+    min-height: 7rem;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    color: #aaa;
+    text-align: center;
+    border: 2px dashed #555;
+    border-radius: 8px;
+    transition: border-color .15s, background-color .15s;
+}
+
+.image-drop-zone p[b-7oa1y9tzob] {
+    margin: 0;
+}
+
+.image-drop-zone.dragging[b-7oa1y9tzob] {
+    color: #fff;
+    background: rgba(124, 92, 191, .12);
+    border-color: #7c5cbf;
 }
 
 .status[b-7oa1y9tzob] {
@@ -333,6 +358,7 @@ main[b-5oy8wf4ykj] {
     max-height: 70vh;
     overflow: auto;
     border: 1px solid #333;
+    background-color: black;
 }
 
 .grid-overlay[b-7oa1y9tzob] {

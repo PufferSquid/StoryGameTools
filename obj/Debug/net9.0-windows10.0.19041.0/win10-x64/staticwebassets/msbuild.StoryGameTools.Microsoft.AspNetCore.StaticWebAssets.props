@@ -12,12 +12,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>5l2uhj95ks</Fingerprint>
-      <Integrity>mRW2ER6xS4ZfXVNcT4lc+kBLUrBg4lgb72x2qqHpvt0=</Integrity>
+      <Fingerprint>zwd6fcjz1n</Fingerprint>
+      <Integrity>85ri590i9M9Qo/Rf9HenS9yUo2ntszdN9MLKrirvCZI=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>7941</FileLength>
-      <LastWriteTime>Sat, 31 Oct 2026 22:25:57 GMT</LastWriteTime>
+      <FileLength>8359</FileLength>
+      <LastWriteTime>Fri, 06 Nov 2026 19:40:46 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\app.css'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\bootstrap\bootstrap.min.css'))">
@@ -72,13 +72,33 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>3n8k6yx6s1</Fingerprint>
-      <Integrity>v4Y42M4Az78CP5M+nWOeG0scerqmcYPaHMGi+dLVTO8=</Integrity>
+      <Fingerprint>0c10yr8tas</Fingerprint>
+      <Integrity>QIt5C9Jr4J2WECm8Q88PhiJIZ9lH5oJQ+HmhBVHtJ/s=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>2184</FileLength>
-      <LastWriteTime>Sun, 01 Nov 2026 09:25:15 GMT</LastWriteTime>
+      <FileLength>2376</FileLength>
+      <LastWriteTime>Fri, 06 Nov 2026 19:40:50 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imageDrop.js'))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imageSlicerDrop.js'))">
+      <SourceType>Package</SourceType>
+      <SourceId>StoryGameTools</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>/</BasePath>
+      <RelativePath>imageSlicerDrop.js</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <Fingerprint>axnemx6i56</Fingerprint>
+      <Integrity>YrUqvL3WERWOn4LBjAG4Y5HtQfBQVrlO3XE1rKad0Bg=</Integrity>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <FileLength>2651</FileLength>
+      <LastWriteTime>Sun, 01 Nov 2026 22:09:13 GMT</LastWriteTime>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imageSlicerDrop.js'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\index.html'))">
       <SourceType>Package</SourceType>
@@ -92,12 +112,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>cfucxulus8</Fingerprint>
-      <Integrity>+BFm3Y+tlFv9Qx7JWGxeBCufVwN7yIRXEDLl69jIKWg=</Integrity>
+      <Fingerprint>xoh1614bbp</Fingerprint>
+      <Integrity>L4Yy68rvfTuMU1x45a77X8m4byUYuSFddkFT2jae6bM=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>949</FileLength>
-      <LastWriteTime>Sun, 04 Oct 2026 07:24:32 GMT</LastWriteTime>
+      <FileLength>997</FileLength>
+      <LastWriteTime>Sun, 01 Nov 2026 22:09:12 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\index.html'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\parserInterop.js'))">
@@ -132,12 +152,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName>ScopedCss</AssetTraitName>
       <AssetTraitValue>ApplicationBundle</AssetTraitValue>
-      <Fingerprint>v9xhqw0aak</Fingerprint>
-      <Integrity>TeMrLZdlG5u8qT2Zun9v2gSsu5feLBQRRpldqoQ4M8Y=</Integrity>
+      <Fingerprint>pm12twtoqe</Fingerprint>
+      <Integrity>P/6l8IqLzfD10kBV5hl330ZtoMWOqdM3DXbgNyZ5dbM=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>11248</FileLength>
-      <LastWriteTime>Sun, 01 Nov 2026 09:25:37 GMT</LastWriteTime>
+      <FileLength>11834</FileLength>
+      <LastWriteTime>Sun, 01 Nov 2026 23:03:19 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\StoryGameTools.styles.css'))</OriginalItemSpec>
     </StaticWebAsset>
   </ItemGroup>

@@ -38,6 +38,10 @@ window.imageDrop = {
                 dotNetRef.invokeMethodAsync('OnImageDropFailed', 'Choose a PNG image.');
                 return;
             }
+            if (file.size > 50 * 1024 * 1024) {
+                dotNetRef.invokeMethodAsync('OnImageDropFailed', 'Images must be 50 MB or smaller.');
+                return;
+            }
 
             const reader = new FileReader();
             reader.onload = () => {

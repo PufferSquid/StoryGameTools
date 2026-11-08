@@ -5,9 +5,10 @@ namespace StoryGameTools.Components.Services
 {
     public class ScriptParserService
     {
-        private static readonly Regex CharacterLineRegex = new(@"^([A-Za-z0-9_]+):\s*$");
+        private static readonly Regex CharacterLineRegex = new(@"^(\?\?\?|[A-Za-z0-9_]+):\s*$");
         private static readonly Regex EmotionTagRegex = new(@"#\s*(.+)$");
         private static readonly Regex AutoLineRegex = new(@"^#\s*auto\s+(start|stop|end)\s*$", RegexOptions.IgnoreCase);
+        private static readonly Regex ActionTagRegex = new(@"^\s*action\s*:", RegexOptions.IgnoreCase);
 
 
         public async Task ParseAllAsync(List<ScriptFile> files, CharacterDatabase db)
@@ -79,9 +80,15 @@ namespace StoryGameTools.Components.Services
                 bool hasTag = tagMatch.Success;
                 string dialogueText = hasTag ? line[..tagMatch.Index].TrimEnd() : line;
                 string? inlineTag = hasTag ? tagMatch.Groups[1].Value : null;
+                bool hasEmotionTag = inlineTag != null && !ShouldIgnoreTag(inlineTag);
+                if (!hasEmotionTag)
+                    inlineTag = null;
 
                 if (hasTag && dialogueText.Length == 0)
                 {
+                    if (!hasEmotionTag)
+                        continue;
+
                     // Tag-only line — defer it to whatever dialogue line comes next.
                     if (pendingTag != null)
                         result.Warnings.Add($"Line {lineNum}: emotion tag '{pendingTag}' was overwritten by a new tag before being applied.");
@@ -92,7 +99,7 @@ namespace StoryGameTools.Components.Services
                 string? tagContent;
                 if (pendingTag != null)
                 {
-                    if (hasTag)
+                    if (hasEmotionTag)
                     {
                         result.Warnings.Add($"Line {lineNum}: a pending tag from an earlier line and an inline tag both apply here; using the inline tag.");
                         tagContent = inlineTag;
@@ -123,6 +130,15 @@ namespace StoryGameTools.Components.Services
 
             result.InkOutput = output.ToString();
             return result;
+        }
+
+        private static bool ShouldIgnoreTag(string tagContent)
+        {
+            if (ActionTagRegex.IsMatch(tagContent))
+                return true;
+
+            var letters = tagContent.Where(char.IsLetter).ToList();
+            return letters.Count > 0 && letters.All(char.IsUpper);
         }
 
         private void EmitEmotionCall(string character, string tagContent, CharacterDatabase db,

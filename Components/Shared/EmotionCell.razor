@@ -4,6 +4,26 @@
 @implements IAsyncDisposable
 
 <div class="emotion-cell @(ImagePath == null ? "empty" : "")" @ref="_root">
+    <div class="cell-heading">
+        @if (ImagePath != null)
+        {
+            <input class="cell-name" value="@Emotion" @onchange="OnRename" />
+            <button class="cell-remove"
+                    title="Remove this image assignment"
+                    aria-label="Remove @Emotion image"
+                    @onclick="OnRemove"
+                    @onclick:stopPropagation>×</button>
+        }
+        else
+        {
+            <span class="cell-name">@Emotion</span>
+        }
+    </div>
+    @if (!string.IsNullOrEmpty(_renameError))
+    {
+        <span class="rename-error" role="alert">@_renameError</span>
+    }
+
     <div class="cell-image">
         @if (_imageUrl != null)
         {
@@ -14,19 +34,6 @@
             <span class="drop-prompt">Drop PNG or choose below to assign</span>
         }
     </div>
-
-    @if (ImagePath != null)
-    {
-        <input class="cell-name" value="@Emotion" @onchange="OnRename" />
-        @if (!string.IsNullOrEmpty(_renameError))
-        {
-            <span class="rename-error">@_renameError</span>
-        }
-    }
-    else
-    {
-        <span class="cell-name">@Emotion</span>
-    }
 
     <label class="cell-file-picker">
         Choose PNG
@@ -44,6 +51,7 @@
     [Parameter] public string? ImagePath { get; set; }
     [Parameter] public string? ProjectRoot { get; set; }
     [Parameter] public EventCallback OnChanged { get; set; }
+    [Parameter] public EventCallback OnRemove { get; set; }
 
     private ElementReference _root;
     private DotNetObjectReference<EmotionCell>? _dotNetRef;
@@ -87,6 +95,8 @@
     {
         try
         {
+            if (base64.Length > ((MaxImageSize + 2) / 3) * 4)
+                throw new InvalidOperationException("Images must be 50 MB or smaller.");
             await AssignImageAsync(Convert.FromBase64String(base64), fileName);
         }
         catch (Exception ex)

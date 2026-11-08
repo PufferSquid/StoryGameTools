@@ -45,22 +45,13 @@
                                         .Where(e => HasValidImage(e.Value))
                                         .OrderBy(e => e.Key))
                 {
-                    var isGlobal = GlobalEmotions.Any(global =>
-                        CharacterDatabaseService.NormalizeEmotion(global) ==
-                        CharacterDatabaseService.NormalizeEmotion(kvp.Key));
-                    <div class="@(isGlobal ? "global-emotion-item" : "emotion-item")" @key="kvp.Key">
+                    <div class="emotion-item" @key="kvp.Key">
                         <EmotionCell CharacterId="@CharacterId"
                                     Emotion="@kvp.Key"
                                     ImagePath="@kvp.Value"
                                     ProjectRoot="@ProjectService.ActiveProjectPath"
-                                    OnChanged="@OnEmotionChanged" />
-                        @if (isGlobal)
-                        {
-                            <button class="global-emotion-remove"
-                                    disabled
-                                    title="This emotion is assigned to a character."
-                                    aria-label="Remove global emotion @kvp.Key">×</button>
-                        }
+                                    OnChanged="@OnEmotionChanged"
+                                    OnRemove="() => RemoveEmotion(kvp.Key)" />
                     </div>
                 }
             </div>
@@ -98,6 +89,10 @@
             }
         </section>
     </div>
+    @if (!string.IsNullOrEmpty(_emotionRemovalError))
+    {
+        <p class="global-emotion-error" role="alert">@_emotionRemovalError</p>
+    }
 
     @if (_showDeleteConfirmation)
     {
@@ -154,6 +149,7 @@
     private string? _identityError;
 
     private string? _emotionError;
+    private string? _emotionRemovalError;
 
     private string? _editingEmotion;
     private string _editEmotionPath = "";
@@ -271,8 +267,24 @@
 
     private async Task RemoveEmotion(string emotion)
     {
-        await CharacterService.RemoveEmotionAsync(CharacterId, emotion);
-        await OnEmotionChanged.InvokeAsync();
+        _emotionRemovalError = null;
+        try
+        {
+            await CharacterService.RemoveEmotionAsync(CharacterId, emotion);
+            await OnEmotionChanged.InvokeAsync();
+        }
+        catch (Exception ex)
+        {
+            _emotionRemovalError = ex.Message;
+            try
+            {
+                await OnEmotionChanged.InvokeAsync();
+            }
+            catch (Exception refreshException)
+            {
+                _emotionRemovalError += $" The character view could not be refreshed: {refreshException.Message}";
+            }
+        }
     }
 
     private async Task SetDefault(string emotion)

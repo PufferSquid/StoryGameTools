@@ -21,6 +21,10 @@
       "PackagePath": "staticwebassets\\imageDrop.js"
     },
     {
+      "Id": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\wwwroot\\imageSlicerDrop.js",
+      "PackagePath": "staticwebassets\\imageSlicerDrop.js"
+    },
+    {
       "Id": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\wwwroot\\index.html",
       "PackagePath": "staticwebassets\\index.html"
     },

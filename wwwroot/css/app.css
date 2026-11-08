@@ -1,4 +1,4 @@
-﻿/*#if (SampleContent)*/
+/*#if (SampleContent)*/
 html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
@@ -108,11 +108,10 @@ h1:focus {
     margin: 0 0 .5rem;
 }
 
-/* Wrap emotion cells within their panel instead of forcing a fixed column count. */
 .owned-grid,
 .available-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: .75rem;
 }
 
@@ -192,9 +191,8 @@ h1:focus {
 .global-emotion-item,
 .emotion-item {
     position: relative;
-    width: min(100%, 250px);
+    min-width: 0;
     aspect-ratio: 1;
-    flex: 0 1 250px;
 }
 
 .global-emotion-remove {
@@ -223,9 +221,15 @@ h1:focus {
     background: #b00020;
 }
 
-/* Name shows as plain text until hovered or focused */
+.cell-heading {
+    display: flex;
+    align-items: center;
+    gap: .2rem;
+    min-width: 0;
+}
+
 .cell-name {
-    flex: 0 0 1.6rem;
+    flex: 1 1 auto;
     font-size: .8rem;
     font-weight: 600;
     padding: .15rem .3rem;
@@ -239,6 +243,24 @@ h1:focus {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.cell-remove {
+    flex: 0 0 1.4rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    padding: 0;
+    color: #fff;
+    font-size: 1.1rem;
+    line-height: 1;
+    background: rgba(70, 70, 70, .85);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.cell-remove:hover {
+    background: #b00020;
 }
 
 .rename-error {
@@ -326,5 +348,12 @@ h1:focus {
 @media (max-width: 900px) {
     .emotion-workspace {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .owned-grid,
+    .available-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -123,7 +123,8 @@ namespace StoryGameTools.Components.Services
                 {
                     var oldImageFullPath = ResolveProjectPath(oldImagePath);
                     var newImageFullPath = ResolveProjectPath(newImagePath);
-                    if (!string.Equals(oldImageFullPath, newImageFullPath, StringComparison.OrdinalIgnoreCase)
+                    if (!IsImageStorePath(oldImagePath)
+                        && !string.Equals(oldImageFullPath, newImageFullPath, StringComparison.OrdinalIgnoreCase)
                         && File.Exists(oldImageFullPath))
                         File.Delete(oldImageFullPath);
                 }
@@ -189,7 +190,8 @@ namespace StoryGameTools.Components.Services
             var newFullPath = ResolveProjectPath(canonicalPath);
             MoveImageReferences(db, imagePath, canonicalPath);
             await SaveAsync(db);
-            if (!string.Equals(oldFullPath, newFullPath, StringComparison.OrdinalIgnoreCase)
+            if (!IsImageStorePath(imagePath)
+                && !string.Equals(oldFullPath, newFullPath, StringComparison.OrdinalIgnoreCase)
                 && File.Exists(oldFullPath))
                 File.Delete(oldFullPath);
         }
@@ -251,10 +253,37 @@ namespace StoryGameTools.Components.Services
             var db = await LoadAsync();
             var key = NormalizeId(characterId);
 
-            if (!db.Characters.TryGetValue(key, out var entry)) return;
+            if (!db.Characters.TryGetValue(key, out var entry))
+                throw new InvalidOperationException($"Character '{key}' not found.");
 
-            entry.Emotions.Remove(NormalizeEmotion(emotion));
+            var emotionKey = NormalizeEmotion(emotion);
+            if (emotionKey == "default")
+                throw new InvalidOperationException("'default' cannot be removed as an emotion.");
+            if (!entry.Emotions.Remove(emotionKey, out var imagePath))
+                throw new InvalidOperationException($"Emotion '{emotionKey}' was not found on '{key}'.");
+
+            var stillUsedByCharacter = db.Characters
+                .SelectMany(character => character.Value.Emotions)
+                .Any(existing => NormalizeEmotion(existing.Key) == emotionKey);
+            var scriptsPath = _projectService.GetProjectPath("dialogueScripts");
+            var stillUsedByScript = scriptsPath != null
+                && Directory.Exists(scriptsPath)
+                && ScanEmotionsFromScripts(scriptsPath).Contains(emotionKey);
+            if (!stillUsedByCharacter && !stillUsedByScript)
+                db.GlobalEmotions.RemoveAll(existing => NormalizeEmotion(existing) == emotionKey);
+
             await SaveAsync(db);
+
+            var normalizedImagePath = NormalizePath(imagePath);
+            var imageStillReferenced = db.Characters
+                .SelectMany(character => character.Value.Emotions.Values)
+                .Any(existing => NormalizePath(existing) == normalizedImagePath);
+            if (!imageStillReferenced && IsCharacterImagePath(normalizedImagePath, key))
+            {
+                var fullImagePath = ResolveProjectPath(normalizedImagePath);
+                if (File.Exists(fullImagePath))
+                    File.Delete(fullImagePath);
+            }
         }
 
         public async Task SetDefaultEmotionAsync(string characterId, string emotion)
@@ -427,10 +456,29 @@ namespace StoryGameTools.Components.Services
                 .ToList();
             await SaveAsync(db);
 
-            if (sourcePath != null && !string.Equals(
+            var sourceStillReferenced = sourceRelativePath != null
+                && db.Characters.SelectMany(character => character.Value.Emotions.Values)
+                    .Any(existing => NormalizePath(existing) == sourceRelativePath);
+            if (sourcePath != null
+                && !sourceStillReferenced
+                && !IsImageStorePath(sourceRelativePath)
+                && !string.Equals(
                     Path.GetFullPath(sourcePath), Path.GetFullPath(destinationPath),
                     StringComparison.OrdinalIgnoreCase))
                 File.Delete(sourcePath);
+
+            if (previousEmotionPath != null && previousEmotionPath != destinationRelativePath)
+            {
+                var previousImageStillReferenced = db.Characters
+                    .SelectMany(character => character.Value.Emotions.Values)
+                    .Any(existing => NormalizePath(existing) == previousEmotionPath);
+                if (!previousImageStillReferenced && IsCharacterImagePath(previousEmotionPath, charKey))
+                {
+                    var previousFullPath = ResolveProjectPath(previousEmotionPath);
+                    if (File.Exists(previousFullPath))
+                        File.Delete(previousFullPath);
+                }
+            }
         }
 
         public static string NormalizeId(string id) =>
@@ -458,6 +506,21 @@ namespace StoryGameTools.Components.Services
 
         private static string GetEmotionImagePath(string characterId, string emotion) =>
             $"images/{NormalizeId(characterId)}/{NormalizeId(characterId)}_{NormalizeEmotion(emotion)}.png";
+
+        private static bool IsImageStorePath(string? relativePath) =>
+            NormalizePath(relativePath ?? "").StartsWith(
+                "images/imageStore/", StringComparison.OrdinalIgnoreCase);
+
+        private bool IsCharacterImagePath(string relativePath, string characterId)
+        {
+            if (IsImageStorePath(relativePath))
+                return false;
+
+            var fullPath = ResolveProjectPath(relativePath);
+            var characterFolder = ResolveProjectPath($"images/{NormalizeId(characterId)}")
+                .TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            return fullPath.StartsWith(characterFolder, StringComparison.OrdinalIgnoreCase);
+        }
 
         private static bool IsPng(byte[] bytes) =>
             bytes.Length >= 8

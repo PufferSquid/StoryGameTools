@@ -7,6 +7,31 @@
     gap: 1rem;
     align-items: center;
     margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.image-drop-zone {
+    display: flex;
+    min-height: 7rem;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    color: #aaa;
+    text-align: center;
+    border: 2px dashed #555;
+    border-radius: 8px;
+    transition: border-color .15s, background-color .15s;
+}
+
+.image-drop-zone p {
+    margin: 0;
+}
+
+.image-drop-zone.dragging {
+    color: #fff;
+    background: rgba(124, 92, 191, .12);
+    border-color: #7c5cbf;
 }
 
 .status {
@@ -29,6 +54,7 @@
     max-height: 70vh;
     overflow: auto;
     border: 1px solid #333;
+    background-color: black;
 }
 
 .grid-overlay {

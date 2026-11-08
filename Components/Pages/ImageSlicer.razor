@@ -2,6 +2,7 @@
 @using SixLabors.ImageSharp
 @using SixLabors.ImageSharp.PixelFormats
 @using StoryGameTools.Components.Services
+@inject IJSRuntime JS
 @inject ImageSlicerService SlicerService
 @inject ProjectService ProjectService
 @implements IDisposable
@@ -20,19 +21,28 @@
     else
     {
         <div class="toolbar">
-            <InputFile OnChange="OnFileSelected" accept=".png" />
+            <button class="btn btn-primary" @onclick="PickImage">Add Image</button>
             <label>
                 Slice size (px)
                 <input type="number" min="1" @bind="_sliceSize" @bind:event="oninput" @onchange="OnSliceSizeChanged" />
+            </label>
+            <label>
+                <input type="checkbox" @bind="_skipDuplicates" />
+                Try skip images already in imageStore/
             </label>
             <button class="btn btn-primary" @onclick="DoSlice" disabled="@(!HasImage || _slicing)">
                 @(_slicing ? "Slicing…" : "Slice")
             </button>
         </div>
 
+        <div class="image-drop-zone @(_isDragging ? "dragging" : "")"
+             @ref="_dropZone">
+            <p>Drop a PNG image here, or use Add Image above.</p>
+        </div>
+
         @if (_statusMessage != null)
         {
-            <p class="status @(_statusIsError ? "error" : "")">@_statusMessage</p>
+            <p class="status @(_statusIsError ? "error" : "")" role="@(_statusIsError ? "alert" : "status")">@_statusMessage</p>
         }
 
         @if (HasImage)
@@ -51,12 +61,17 @@
 
 @code {
     private int _sliceSize = 2000;
+    private bool _skipDuplicates = true;
     private Image<Rgba32>? _image;
     private SliceGridInfo? _grid;
     private string? _previewDataUrl;
+    private bool _isDragging;
     private bool _slicing;
     private string? _statusMessage;
     private bool _statusIsError;
+    private ElementReference _dropZone;
+    private DotNetObjectReference<ImageSlicer>? _dotNetRef;
+    private const int MaxImageSize = 50 * 1024 * 1024;
 
     private bool HasImage => _image != null;
 
@@ -72,32 +87,104 @@
         }
     }
 
-    private async Task OnFileSelected(InputFileChangeEventArgs e)
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        ClearStatus();
-        _image?.Dispose();
-        _image = null;
+        if (!firstRender)
+            return;
 
-        var file = e.File;
-        if (file == null) return;
+        _dotNetRef = DotNetObjectReference.Create(this);
+        await JS.InvokeVoidAsync("imageSlicerDrop.register", _dropZone, _dotNetRef);
+    }
+
+    private async Task PickImage()
+    {
+        FileResult? file;
+        try
+        {
+            file = await FilePicker.Default.PickAsync(new PickOptions
+            {
+                PickerTitle = "Select a PNG image",
+                FileTypes = new FilePickerFileType(new Dictionary<DevicePlatform, IEnumerable<string>>
+                {
+                    [DevicePlatform.WinUI] = new[] { ".png" }
+                })
+            });
+        }
+        catch (Exception ex)
+        {
+            SetStatus($"Could not open image picker: {ex.Message}", true);
+            return;
+        }
+
+        if (file == null)
+            return;
 
         try
         {
-            using var stream = file.OpenReadStream(maxAllowedSize: 50 * 1024 * 1024);
+            await using var stream = await file.OpenReadAsync();
             using var ms = new MemoryStream();
             await stream.CopyToAsync(ms);
-            var bytes = ms.ToArray();
-
-            _previewDataUrl = $"data:image/png;base64,{Convert.ToBase64String(bytes)}";
-
-            using var loadStream = new MemoryStream(bytes);
-            _image = await Image.LoadAsync<Rgba32>(loadStream);
-            _grid = SlicerService.BuildGridInfo(_image.Width, _image.Height, _sliceSize);
+            await LoadImageAsync(file.FileName, ms.ToArray());
         }
         catch (Exception ex)
         {
             SetStatus($"Could not load image: {ex.Message}", true);
         }
+    }
+
+    [JSInvokable]
+    public async Task OnImageDropped(string fileName, string base64)
+    {
+        _isDragging = false;
+        try
+        {
+            await LoadImageAsync(fileName, Convert.FromBase64String(base64));
+        }
+        catch (Exception ex)
+        {
+            SetStatus($"Could not load dropped image: {ex.Message}", true);
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    [JSInvokable]
+    public async Task OnImageDropFailed(string message)
+    {
+        _isDragging = false;
+        SetStatus(message, true);
+        await InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public async Task OnImageDragStateChanged(bool isDragging)
+    {
+        _isDragging = isDragging;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task LoadImageAsync(string fileName, byte[] bytes)
+    {
+        ClearStatus();
+        if (!Path.GetExtension(fileName).Equals(".png", StringComparison.OrdinalIgnoreCase))
+        {
+            SetStatus("Choose a PNG image.", true);
+            return;
+        }
+
+        if (bytes.Length > MaxImageSize)
+        {
+            SetStatus("The selected image is larger than the 50 MB limit.", true);
+            return;
+        }
+
+        using var loadStream = new MemoryStream(bytes);
+        var loadedImage = await Image.LoadAsync<Rgba32>(loadStream);
+
+        _image?.Dispose();
+        _image = loadedImage;
+        _grid = SlicerService.BuildGridInfo(_image.Width, _image.Height, Math.Max(1, _sliceSize));
+        _previewDataUrl = $"data:image/png;base64,{Convert.ToBase64String(bytes)}";
+        SetStatus($"Loaded {Path.GetFileName(fileName)}.", false);
     }
 
     private void OnSliceSizeChanged()
@@ -114,9 +201,9 @@
         ClearStatus();
         try
         {
-            var saved = await SlicerService.SliceAndSaveAsync(_image, Math.Max(1, _sliceSize));
+            var saved = await SlicerService.SliceAndSaveAsync(_image, Math.Max(1, _sliceSize), _skipDuplicates);
             SetStatus(saved.Count > 0
-                ? $"Saved {saved.Count} slice(s) to images/unhandled/"
+                ? $"Saved {saved.Count} slice(s) to images/imageStore/"
                 : "No opaque slices found — nothing was saved.", false);
         }
         catch (Exception ex)
@@ -137,5 +224,9 @@
 
     private void ClearStatus() => _statusMessage = null;
 
-    public void Dispose() => _image?.Dispose();
+    public void Dispose()
+    {
+        _dotNetRef?.Dispose();
+        _image?.Dispose();
+    }
 }
