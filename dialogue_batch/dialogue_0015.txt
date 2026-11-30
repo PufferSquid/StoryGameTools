@@ -1,0 +1,25 @@
+Anna:
+The vet called. #calm
+Ben:
+Is everything alright? #curious
+Anna:
+She's going to be fine. #happy
+Ben:
+Thank goodness. #relieved
+Anna:
+I was so scared. #nervous
+Ben:
+Me too. #worried
+What should we watch? #neutral
+Anna:
+Something funny. #hopeful
+Ben:
+I was thinking a thriller. #determined
+Anna:
+Absolutely not. #defensive
+Ben:
+Why not? #curious
+Anna:
+They give me nightmares. #apologetic
+Ben:
+Fair enough. #content

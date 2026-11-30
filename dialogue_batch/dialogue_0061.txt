@@ -1,0 +1,47 @@
+Anna:
+You're late. #frustrated
+Ben:
+I know, I'm sorry. #nervous
+The traffic was terrible. #frustrated
+Anna:
+It's always something. #disappointed
+Ben:
+That's not fair. #defensive
+Anna:
+You're right. #apologetic
+I'm just tired. #tired
+Ben:
+I've got three deadlines this week. #worried
+I don't know how I'll manage. #tired
+Anna:
+That sounds rough. #worried
+Can you ask for an extension? #hopeful
+Ben:
+I already did. #disappointed
+They said no. #frustrated
+Anna:
+I'm sorry. #sad
+Let me know if I can help. #affectionate
+You didn't answer my call. #annoyed
+Ben:
+I was in a meeting. #neutral
+Anna:
+For two hours? #curious
+Ben:
+It ran long. #tired
+Anna:
+I was worried. #worried
+Ben:
+I'm sorry. #affectionate
+Anna:
+I got the job! #proud
+Ben:
+That's amazing! #surprised
+I knew you would. #affectionate
+Anna:
+I was so nervous. #relieved
+I can hardly believe it. #happy
+Ben:
+We should celebrate. #hopeful
+Anna:
+Definitely. #excited

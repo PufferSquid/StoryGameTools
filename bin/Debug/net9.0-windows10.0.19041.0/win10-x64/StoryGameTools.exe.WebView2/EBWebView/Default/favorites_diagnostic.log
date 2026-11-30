@@ -166,3 +166,113 @@
 2026-11-06 19:44:09.960: [INFO] BookmarksLoadDropped droppedNodes=0
 2026-11-06 19:44:09.960: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
 2026-11-08 07:54:48.858: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-17 12:31:45.765: [INFO] CurrentProfilePath: C:\Users\User\Documents\CodeProjects\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-17 12:31:45.765: [INFO] Profiles total count: 1
+2026-11-17 12:31:45.765: [INFO] Profile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-08T07:54:05.238Z
+2026-11-17 12:31:45.765: [INFO] LastUsedProfileDir: C:\Users\User\Documents\CodeProjects\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-17 12:31:45.765: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-08T07:54:05.238Z
+2026-11-17 12:31:45.765: [INFO] OnDoneLoading sync enabled: 0
+2026-11-17 12:31:45.765: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-17 12:31:45.765: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-17 12:31:45.765: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-17 12:34:15.894: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-17 20:04:04.372: [INFO] CurrentProfilePath: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-17 20:04:04.372: [INFO] Profiles total count: 1
+2026-11-17 20:04:04.372: [INFO] Profile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-17T12:31:46.494Z
+2026-11-17 20:04:04.372: [INFO] LastUsedProfileDir: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-17 20:04:04.372: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-17T12:31:46.494Z
+2026-11-17 20:04:04.372: [INFO] OnDoneLoading sync enabled: 0
+2026-11-17 20:04:04.372: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-17 20:04:04.372: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-17 20:04:04.372: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-17 20:13:42.332: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-17 20:14:01.629: [INFO] CurrentProfilePath: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-17 20:14:01.629: [INFO] Profiles total count: 1
+2026-11-17 20:14:01.629: [INFO] Profile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-17T20:12:51.375Z
+2026-11-17 20:14:01.629: [INFO] LastUsedProfileDir: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-17 20:14:01.629: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-17T20:12:51.375Z
+2026-11-17 20:14:01.629: [INFO] OnDoneLoading sync enabled: 0
+2026-11-17 20:14:01.629: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-17 20:14:01.629: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-17 20:14:01.629: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-17 20:37:56.172: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-18 09:09:27.812: [INFO] CurrentProfilePath: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-18 09:09:27.812: [INFO] Profiles total count: 1
+2026-11-18 09:09:27.812: [INFO] Profile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-17T20:36:13.184Z
+2026-11-18 09:09:27.812: [INFO] LastUsedProfileDir: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-18 09:09:27.812: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-17T20:36:13.184Z
+2026-11-18 09:09:27.812: [INFO] OnDoneLoading sync enabled: 0
+2026-11-18 09:09:27.812: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-18 09:09:27.812: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-18 09:09:27.812: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-18 09:19:59.542: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-18 09:21:23.054: [INFO] CurrentProfilePath: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-18 09:21:23.054: [INFO] Profiles total count: 1
+2026-11-18 09:21:23.054: [INFO] Profile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-18T09:19:55.189Z
+2026-11-18 09:21:23.054: [INFO] LastUsedProfileDir: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-18 09:21:23.054: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-18T09:19:55.189Z
+2026-11-18 09:21:23.054: [INFO] OnDoneLoading sync enabled: 0
+2026-11-18 09:21:23.054: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-18 09:21:23.054: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-18 09:21:23.054: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-18 09:30:44.942: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-18 09:31:16.950: [INFO] CurrentProfilePath: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-18 09:31:16.950: [INFO] Profiles total count: 1
+2026-11-18 09:31:16.950: [INFO] Profile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-18T09:21:47.915Z
+2026-11-18 09:31:16.950: [INFO] LastUsedProfileDir: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-18 09:31:16.950: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-18T09:21:47.915Z
+2026-11-18 09:31:16.950: [INFO] OnDoneLoading sync enabled: 0
+2026-11-18 09:31:16.950: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-18 09:31:16.950: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-18 09:31:16.950: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-18 09:38:13.457: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-18 09:38:38.407: [INFO] CurrentProfilePath: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-18 09:38:38.407: [INFO] Profiles total count: 1
+2026-11-18 09:38:38.407: [INFO] Profile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-18T09:38:10.195Z
+2026-11-18 09:38:38.407: [INFO] LastUsedProfileDir: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-18 09:38:38.407: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-18T09:38:10.195Z
+2026-11-18 09:38:38.407: [INFO] OnDoneLoading sync enabled: 0
+2026-11-18 09:38:38.407: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-18 09:38:38.407: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-18 09:38:38.407: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-22 21:21:22.131: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-26 14:06:50.814: [INFO] CurrentProfilePath: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-26 14:06:50.814: [INFO] Profiles total count: 1
+2026-11-26 14:06:50.814: [INFO] Profile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-21T18:07:36.367Z
+2026-11-26 14:06:50.814: [INFO] LastUsedProfileDir: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-26 14:06:50.814: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-21T18:07:36.367Z
+2026-11-26 14:06:50.814: [INFO] OnDoneLoading sync enabled: 0
+2026-11-26 14:06:50.814: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-26 14:06:50.814: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-26 14:06:50.814: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-26 14:25:10.171: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-30 01:26:31.609: [INFO] CurrentProfilePath: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-30 01:26:31.609: [INFO] Profiles total count: 1
+2026-11-30 01:26:31.609: [INFO] Profile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-26T14:14:30.206Z
+2026-11-30 01:26:31.609: [INFO] LastUsedProfileDir: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-30 01:26:31.609: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-26T14:14:30.206Z
+2026-11-30 01:26:31.609: [INFO] OnDoneLoading sync enabled: 0
+2026-11-30 01:26:31.609: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-30 01:26:31.609: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-30 01:26:31.609: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-30 01:37:42.969: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-30 01:38:20.856: [INFO] CurrentProfilePath: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-30 01:38:20.856: [INFO] Profiles total count: 1
+2026-11-30 01:38:20.856: [INFO] Profile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-30T01:37:34.675Z
+2026-11-30 01:38:20.856: [INFO] LastUsedProfileDir: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-30 01:38:20.856: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-30T01:37:34.675Z
+2026-11-30 01:38:20.856: [INFO] OnDoneLoading sync enabled: 0
+2026-11-30 01:38:20.856: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-30 01:38:20.856: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-30 01:38:20.856: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-30 01:59:44.671: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-30 02:00:04.690: [INFO] CurrentProfilePath: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-30 02:00:04.690: [INFO] Profiles total count: 1
+2026-11-30 02:00:04.690: [INFO] Profile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-30T01:53:58.972Z
+2026-11-30 02:00:04.690: [INFO] LastUsedProfileDir: C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-11-30 02:00:04.690: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-11-30T01:53:58.972Z
+2026-11-30 02:00:04.691: [INFO] OnDoneLoading sync enabled: 0
+2026-11-30 02:00:04.691: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-30 02:00:04.691: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-30 02:00:04.691: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-30 14:02:09.242: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

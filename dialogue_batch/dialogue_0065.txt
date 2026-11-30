@@ -1,0 +1,47 @@
+Anna:
+Did you finish the book? #hopeful
+Ben:
+Not yet. #neutral
+Anna:
+You're missing out. #amused
+Ben:
+Is it that good? #skeptical
+Anna:
+The ending is incredible. #happy
+Ben:
+No spoilers! #defensive
+Anna:
+I won't say a word. #amused
+Ben:
+What should we watch? #neutral
+Anna:
+Something funny. #hopeful
+Ben:
+I was thinking a thriller. #excited
+Anna:
+Absolutely not. #defensive
+Ben:
+Why not? #confused
+Anna:
+They give me nightmares. #nervous
+Ben:
+Fair enough. #calm
+You look nice today. #affectionate
+Anna:
+Oh, thank you. #happy
+I wasn't sure about this shirt. #nervous
+Ben:
+It suits you. #affectionate
+Anna:
+You're too kind. #embarrassed
+I ran into an old friend today. #surprised
+Ben:
+Anyone I know? #curious
+Anna:
+Remember Sarah? #happy
+Ben:
+From university? #curious
+Anna:
+She asked about you. #amused
+Ben:
+Did she now? #surprised

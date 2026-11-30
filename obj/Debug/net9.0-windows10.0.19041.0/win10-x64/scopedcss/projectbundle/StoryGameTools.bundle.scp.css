@@ -301,6 +301,26 @@ main[b-5oy8wf4ykj] {
     color: #aaa;
     margin: 0;
 }
+/* /Components/Pages/EmotionTagPredictor.razor.rz.scp.css */
+.drop-zone[b-31h8zwqs2k] {
+    border: 2px dashed #666;
+    border-radius: 6px;
+    color: #aaa;
+    margin-top: 0.75rem;
+    padding: 1.5rem;
+    text-align: center;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.drop-zone.dragging[b-31h8zwqs2k] {
+    border-color: #7c5cbf;
+    background: rgba(124, 92, 191, 0.08);
+}
+
+td[b-31h8zwqs2k] {
+    max-width: 32rem;
+    overflow-wrap: anywhere;
+}
 /* /Components/Pages/ImageSlicer.razor.rz.scp.css */
 .slicer-page[b-7oa1y9tzob] {
     padding: 2rem;

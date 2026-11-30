@@ -1,0 +1,309 @@
+@page "/emotion-tag-predictor"
+@using Microsoft.AspNetCore.Components.Forms
+@using StoryGameTools.Components.Services
+@inject ScriptParserService ScriptParser
+@inject EmotionPredictorService EmotionPredictor
+@inject IJSRuntime JS
+@implements IDisposable
+
+<h3>Emotion Tag Trainer</h3>
+
+<section class="mb-4">
+    <h4>Training data</h4>
+    <p>Select or drop a folder containing .txt training files.</p>
+    <InputFile OnChange="OnFolderSelected" webkitdirectory multiple />
+    <div class="drop-zone @(_trainingIsDragging ? "dragging" : "")"
+         @ref="_trainingDropZone"
+         @ondragover:preventDefault
+         @ondragover="() => _trainingIsDragging = true"
+         @ondragleave="() => _trainingIsDragging = false">
+        Drop a training folder here
+    </div>
+</section>
+
+@if (_isTraining)
+{
+    <p>Training on @_loadedFileCount file(s)...</p>
+}
+else if (_isTrained)
+{
+    <p>
+        Trained on @EmotionPredictor.ExampleCount example(s) from @_loadedFileCount file(s),
+        across @EmotionPredictor.Classes.Count emotion(s): @string.Join(", ", EmotionPredictor.Classes)
+    </p>
+}
+
+<section class="mb-4">
+    <h4>Files to predict</h4>
+    <p>Select or drop multiple .txt script files to predict emotions for their dialogue lines.</p>
+    <InputFile OnChange="OnPredictionFilesSelected" multiple accept=".txt" />
+    <div class="drop-zone @(_predictionIsDragging ? "dragging" : "")"
+         @ref="_predictionDropZone"
+         @ondragover:preventDefault
+         @ondragover="() => _predictionIsDragging = true"
+         @ondragleave="() => _predictionIsDragging = false">
+        Drop multiple .txt files here
+    </div>
+    @if (_predictionFiles.Count > 0)
+    {
+        <p>@_predictionFiles.Count file(s) ready for prediction.</p>
+        <button class="btn btn-primary" @onclick="PredictFiles"
+                disabled="@(!_isTrained || _isPredictingFiles)">
+            @(_isPredictingFiles ? "Predicting..." : "Predict file lines")
+        </button>
+    }
+</section>
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <p role="alert" style="color:red">@_errorMessage</p>
+}
+
+@if (_filePredictions.Count > 0)
+{
+    <h4>File predictions</h4>
+    <table class="table">
+        <thead>
+            <tr><th>File</th><th>Dialogue</th><th>Predicted emotion</th><th>Confidence</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var prediction in _filePredictions)
+            {
+                <tr>
+                    <td>@prediction.FileName</td>
+                    <td>@prediction.Text</td>
+                    <td>@prediction.Emotion</td>
+                    <td>@prediction.Confidence.ToString("P1")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (_isTrained)
+{
+    <hr />
+    <h4>Try a prediction</h4>
+    <textarea @bind="_testText" @bind:event="oninput" rows="3" style="width:100%" placeholder="Type a line of dialogue..."></textarea>
+    <button class="btn btn-primary" @onclick="RunPrediction" disabled="@string.IsNullOrWhiteSpace(_testText)">Predict</button>
+
+    @if (_predictedEmotion != null)
+    {
+        <p><strong>@_predictedEmotion</strong> (@_predictedConfidence.ToString("P1"))</p>
+
+        <table class="table">
+            <thead><tr><th>Emotion</th><th>Probability</th></tr></thead>
+            <tbody>
+                @foreach (var kvp in _distribution.OrderByDescending(d => d.Value))
+                {
+                    <tr>
+                        <td>@kvp.Key</td>
+                        <td>@kvp.Value.ToString("P1")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
+
+@code {
+    private const int MaxFiles = 2000;
+    private const long MaxFileSizeBytes = 10 * 1024 * 1024;
+
+    private int _loadedFileCount;
+    private bool _isTraining;
+    private bool _isTrained;
+    private bool _isPredictingFiles;
+    private bool _trainingIsDragging;
+    private bool _predictionIsDragging;
+    private string? _errorMessage;
+
+    private ElementReference _trainingDropZone;
+    private ElementReference _predictionDropZone;
+    private DotNetObjectReference<EmotionTagPredictor>? _dotNetRef;
+
+    private readonly List<ScriptFile> _predictionFiles = new();
+    private readonly List<FilePrediction> _filePredictions = new();
+
+    private string _testText = string.Empty;
+    private string? _predictedEmotion;
+    private double _predictedConfidence;
+    private IReadOnlyDictionary<string, double> _distribution = new Dictionary<string, double>();
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        _dotNetRef = DotNetObjectReference.Create(this);
+        await JS.InvokeVoidAsync("parserInterop.registerBatchDropZone",
+            _trainingDropZone, _dotNetRef, nameof(OnTrainingFilesDropped), true);
+        await JS.InvokeVoidAsync("parserInterop.registerBatchDropZone",
+            _predictionDropZone, _dotNetRef, nameof(OnPredictionFilesDropped), false);
+    }
+
+    private async Task OnFolderSelected(InputFileChangeEventArgs e)
+    {
+        _errorMessage = null;
+        var files = new List<ScriptFile>();
+        foreach (var file in e.GetMultipleFiles(MaxFiles)
+                     .Where(file => file.Name.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)))
+        {
+            try
+            {
+                await using var stream = file.OpenReadStream(MaxFileSizeBytes);
+                using var reader = new StreamReader(stream);
+                files.Add(new ScriptFile { FileName = file.Name, InputText = await reader.ReadToEndAsync() });
+            }
+            catch (Exception ex)
+            {
+                _errorMessage = $"Failed to read training file '{file.Name}': {ex.Message}";
+                return;
+            }
+        }
+
+        await TrainOnFilesAsync(files);
+    }
+
+    [JSInvokable]
+    public Task OnTrainingFilesDropped(string[] names, string[] contents)
+    {
+        if (names.Length != contents.Length)
+            throw new ArgumentException("Training file names and contents must have matching counts.");
+
+        _trainingIsDragging = false;
+        var files = names.Select((name, index) =>
+                new ScriptFile { FileName = name, InputText = contents[index] })
+            .ToList();
+        return TrainOnFilesAsync(files);
+    }
+
+    private async Task TrainOnFilesAsync(List<ScriptFile> files)
+    {
+        _errorMessage = null;
+        _isTrained = false;
+        _predictedEmotion = null;
+        _filePredictions.Clear();
+        _loadedFileCount = files.Count;
+
+        if (files.Count == 0)
+        {
+            _errorMessage = "No .txt files found in the selected folder.";
+            return;
+        }
+
+        _isTraining = true;
+        await InvokeAsync(StateHasChanged);
+        try
+        {
+            await Task.Run(() => EmotionPredictor.Train(files, ScriptParser));
+            _isTrained = true;
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Training failed: {ex.Message}";
+        }
+        finally
+        {
+            _isTraining = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private async Task OnPredictionFilesSelected(InputFileChangeEventArgs e)
+    {
+        _errorMessage = null;
+        foreach (var file in e.GetMultipleFiles(MaxFiles))
+        {
+            if (!file.Name.EndsWith(".txt", StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            try
+            {
+                await using var stream = file.OpenReadStream(MaxFileSizeBytes);
+                using var reader = new StreamReader(stream);
+                AddPredictionFile(file.Name, await reader.ReadToEndAsync());
+            }
+            catch (Exception ex)
+            {
+                _errorMessage = $"Failed to read prediction file '{file.Name}': {ex.Message}";
+                return;
+            }
+        }
+    }
+
+    [JSInvokable]
+    public Task OnPredictionFilesDropped(string[] names, string[] contents)
+    {
+        if (names.Length != contents.Length)
+            throw new ArgumentException("Prediction file names and contents must have matching counts.");
+
+        _predictionIsDragging = false;
+        for (var index = 0; index < names.Length; index++)
+            AddPredictionFile(names[index], contents[index]);
+
+        _errorMessage = null;
+        return InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public Task OnDropError(string message)
+    {
+        _errorMessage = message;
+        return InvokeAsync(StateHasChanged);
+    }
+
+    private void AddPredictionFile(string name, string text)
+    {
+        if (_predictionFiles.All(file => !string.Equals(file.FileName, name, StringComparison.OrdinalIgnoreCase)))
+            _predictionFiles.Add(new ScriptFile { FileName = name, InputText = text });
+    }
+
+    private void PredictFiles()
+    {
+        _errorMessage = null;
+        _filePredictions.Clear();
+        _isPredictingFiles = true;
+        try
+        {
+            foreach (var file in _predictionFiles)
+            {
+                var dialogueLines = ScriptParser.ExtractTrainingExamples(file.InputText);
+                foreach (var (text, _) in dialogueLines)
+                {
+                    var (emotion, confidence) = EmotionPredictor.Predict(text);
+                    _filePredictions.Add(new FilePrediction(file.FileName, text, emotion, confidence));
+                }
+            }
+
+            if (_filePredictions.Count == 0)
+                _errorMessage = "No dialogue lines could be extracted from the selected files.";
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"File prediction failed: {ex.Message}";
+        }
+        finally
+        {
+            _isPredictingFiles = false;
+        }
+    }
+
+    private void RunPrediction()
+    {
+        if (string.IsNullOrWhiteSpace(_testText))
+            return;
+
+        var (emotion, confidence) = EmotionPredictor.Predict(_testText);
+        _predictedEmotion = emotion;
+        _predictedConfidence = confidence;
+        _distribution = EmotionPredictor.PredictDistribution(_testText);
+    }
+
+    public void Dispose()
+    {
+        _dotNetRef?.Dispose();
+    }
+
+    private sealed record FilePrediction(string FileName, string Text, string Emotion, double Confidence);
+}

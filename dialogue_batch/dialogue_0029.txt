@@ -1,0 +1,41 @@
+Ben:
+I finished the project. #happy
+Anna:
+That's wonderful! #excited
+You worked so hard. #affectionate
+Ben:
+I wasn't sure I could. #relieved
+Anna:
+I was. #proud
+Ben:
+We need to talk about the bills. #worried
+Anna:
+That sounds serious. #nervous
+Ben:
+We're a bit over budget. #embarrassed
+Anna:
+How much over? #worried
+Ben:
+Not much. #apologetic
+Anna:
+We can fix that. #calm
+Ben:
+This is nice. #content
+Anna:
+It really is. #calm
+Ben:
+No plans, no noise. #content
+Anna:
+Just us. #affectionate
+Ben:
+Just us. #content
+Anna:
+It's quiet tonight. #calm
+Ben:
+Too quiet. #bored
+Anna:
+I miss having people over. #affectionate
+Ben:
+We should invite someone. #determined
+Anna:
+That would be nice. #happy

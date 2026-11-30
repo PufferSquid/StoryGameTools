@@ -132,12 +132,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>o1h5pbiyca</Fingerprint>
-      <Integrity>dLU+FPwxww7wUxmFgT3g7a2Tq/+4vIBa9LnJhCPIsjE=</Integrity>
+      <Fingerprint>tmskhin4b4</Fingerprint>
+      <Integrity>C4n/W7eHNFfafiItjKCUX3EN+RvjtKKPqzbm9YJ/hjQ=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>632</FileLength>
-      <LastWriteTime>Sun, 04 Oct 2026 06:21:08 GMT</LastWriteTime>
+      <FileLength>2654</FileLength>
+      <LastWriteTime>Sun, 29 Nov 2026 21:08:37 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\parserInterop.js'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\StoryGameTools.styles.css'))">
@@ -152,12 +152,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName>ScopedCss</AssetTraitName>
       <AssetTraitValue>ApplicationBundle</AssetTraitValue>
-      <Fingerprint>pm12twtoqe</Fingerprint>
-      <Integrity>P/6l8IqLzfD10kBV5hl330ZtoMWOqdM3DXbgNyZ5dbM=</Integrity>
+      <Fingerprint>tweqlwllf1</Fingerprint>
+      <Integrity>/RLsuJ1W20U0xPUi12R4lpGEuCG8ycavwZk9k86UAdA=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>11834</FileLength>
-      <LastWriteTime>Sun, 01 Nov 2026 23:03:19 GMT</LastWriteTime>
+      <FileLength>12325</FileLength>
+      <LastWriteTime>Sun, 29 Nov 2026 21:09:15 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\StoryGameTools.styles.css'))</OriginalItemSpec>
     </StaticWebAsset>
   </ItemGroup>

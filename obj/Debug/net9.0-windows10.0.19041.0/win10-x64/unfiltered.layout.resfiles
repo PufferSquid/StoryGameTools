@@ -2,6 +2,7 @@ Components\Layout\MainLayout.razor.css
 Components\Layout\NavMenu.razor.css
 Components\Pages\CharacterManager.razor.css
 Components\Pages\Dashboard.razor.css
+Components\Pages\EmotionTagPredictor.razor.css
 Components\Pages\ImageSlicer.razor.css
 Components\Pages\Parser.razor.css
 wwwroot\css\bootstrap\bootstrap.min.css.map.gz
@@ -9,14 +10,14 @@ wwwroot\imageSlicerDrop.js.gz
 wwwroot\StoryGameTools.styles.css.gz
 wwwroot\imageDrop.js.gz
 wwwroot\parserInterop.js.gz
-wwwroot\StoryGameTools.pm12twtoqe.bundle.scp.css.gz
+wwwroot\StoryGameTools.tweqlwllf1.bundle.scp.css.gz
 wwwroot\css\bootstrap\bootstrap.min.css.gz
 wwwroot\css\bootstrap\bootstrap.min.css.map.br
 wwwroot\imageSlicerDrop.js.br
 wwwroot\StoryGameTools.styles.css.br
 wwwroot\imageDrop.js.br
 wwwroot\parserInterop.js.br
-wwwroot\StoryGameTools.pm12twtoqe.bundle.scp.css.br
+wwwroot\StoryGameTools.tweqlwllf1.bundle.scp.css.br
 wwwroot\css\bootstrap\bootstrap.min.css.br
 wwwroot\index.html.br
 wwwroot\css\app.css.br
@@ -80,7 +81,7 @@ splashSplashScreen.scale-150.png
 splashSplashScreen.scale-200.png
 splashSplashScreen.scale-400.png
 wwwroot\StoryGameTools.styles.css
-wwwroot\StoryGameTools.pm12twtoqe.bundle.scp.css
+wwwroot\StoryGameTools.tweqlwllf1.bundle.scp.css
 AboutAssets.txt
 wwwroot\css\app.css
 wwwroot\css\bootstrap\bootstrap.min.css

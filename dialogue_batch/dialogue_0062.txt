@@ -1,0 +1,25 @@
+Ben:
+I think I'm coming down with something. #tired
+Anna:
+You look pale. #calm
+Go back to bed. #affectionate
+Ben:
+I have too much to do. #frustrated
+Anna:
+It can wait. #affectionate
+Ben:
+You're probably right. #grateful
+Did you move my keys? #skeptical
+Anna:
+No, I didn't. #neutral
+Why would I touch your keys? #defensive
+Ben:
+They were on the table this morning. #annoyed
+Anna:
+Maybe you left them somewhere else. #calm
+Ben:
+You're probably right. #relieved
+Sorry for accusing you. #apologetic
+Anna:
+It's fine. #content
+We'll find them. #calm

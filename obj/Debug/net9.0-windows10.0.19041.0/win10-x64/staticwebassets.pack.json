@@ -1,35 +1,35 @@
 {
   "Files": [
     {
-      "Id": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\obj\\Debug\\net9.0-windows10.0.19041.0\\win10-x64\\scopedcss\\bundle\\StoryGameTools.styles.css",
+      "Id": "C:\\Users\\User\\OneDrive - Exeter College\\HND Work\\Assignments\\AI Module\\StoryGameTools\\obj\\Debug\\net9.0-windows10.0.19041.0\\win10-x64\\scopedcss\\bundle\\StoryGameTools.styles.css",
       "PackagePath": "staticwebassets\\StoryGameTools.styles.css"
     },
     {
-      "Id": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\wwwroot\\css\\app.css",
+      "Id": "C:\\Users\\User\\OneDrive - Exeter College\\HND Work\\Assignments\\AI Module\\StoryGameTools\\wwwroot\\css\\app.css",
       "PackagePath": "staticwebassets\\css\\app.css"
     },
     {
-      "Id": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\wwwroot\\css\\bootstrap\\bootstrap.min.css",
+      "Id": "C:\\Users\\User\\OneDrive - Exeter College\\HND Work\\Assignments\\AI Module\\StoryGameTools\\wwwroot\\css\\bootstrap\\bootstrap.min.css",
       "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css"
     },
     {
-      "Id": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\wwwroot\\css\\bootstrap\\bootstrap.min.css.map",
+      "Id": "C:\\Users\\User\\OneDrive - Exeter College\\HND Work\\Assignments\\AI Module\\StoryGameTools\\wwwroot\\css\\bootstrap\\bootstrap.min.css.map",
       "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css.map"
     },
     {
-      "Id": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\wwwroot\\imageDrop.js",
+      "Id": "C:\\Users\\User\\OneDrive - Exeter College\\HND Work\\Assignments\\AI Module\\StoryGameTools\\wwwroot\\imageDrop.js",
       "PackagePath": "staticwebassets\\imageDrop.js"
     },
     {
-      "Id": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\wwwroot\\imageSlicerDrop.js",
+      "Id": "C:\\Users\\User\\OneDrive - Exeter College\\HND Work\\Assignments\\AI Module\\StoryGameTools\\wwwroot\\imageSlicerDrop.js",
       "PackagePath": "staticwebassets\\imageSlicerDrop.js"
     },
     {
-      "Id": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\wwwroot\\index.html",
+      "Id": "C:\\Users\\User\\OneDrive - Exeter College\\HND Work\\Assignments\\AI Module\\StoryGameTools\\wwwroot\\index.html",
       "PackagePath": "staticwebassets\\index.html"
     },
     {
-      "Id": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\wwwroot\\parserInterop.js",
+      "Id": "C:\\Users\\User\\OneDrive - Exeter College\\HND Work\\Assignments\\AI Module\\StoryGameTools\\wwwroot\\parserInterop.js",
       "PackagePath": "staticwebassets\\parserInterop.js"
     },
     {

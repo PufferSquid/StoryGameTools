@@ -1,0 +1,42 @@
+Anna:
+Did you see the weather forecast? #neutral
+They say it might rain. #sad
+Ben:
+I hope so. #hopeful
+The garden needs it. #content
+Anna:
+True. #neutral
+I watered it yesterday, but it wasn't enough. #tired
+Ben:
+You did? #surprised
+Thanks for that. #affectionate
+Anna:
+I'm nervous about tomorrow. #nervous
+Ben:
+You'll do great. #proud
+Anna:
+What if I blank? #nervous
+Ben:
+Then you take a breath. #hopeful
+Anna:
+Easy for you to say. #amused
+Ben:
+I've seen you handle worse. #proud
+Anna:
+Thanks, Ben. #hopeful
+I don't want pizza again. #skeptical
+Ben:
+Pizza is perfect. #defensive
+Anna:
+We had it twice this week. #annoyed
+Ben:
+So? #confused
+Anna:
+So let's cook. #calm
+Ben:
+Fine, fine. #relieved
+I'm going to make some tea. #neutral
+Would you like a cup? #curious
+Anna:
+Yes please. #excited
+That sounds nice. #happy

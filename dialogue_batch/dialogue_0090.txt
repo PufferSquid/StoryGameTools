@@ -1,0 +1,39 @@
+Ben:
+You're up early. #tired
+Anna:
+Couldn't sleep. #anxious
+Ben:
+Everything okay? #affectionate
+Anna:
+Just thinking too much. #anxious
+Ben:
+Want to talk about it? #calm
+Anna:
+Maybe later. #tired
+Ben:
+I'm here. #calm
+What should we watch? #curious
+Anna:
+Something funny. #hopeful
+Ben:
+I was thinking a thriller. #excited
+Anna:
+Absolutely not. #defensive
+Ben:
+Why not? #curious
+Anna:
+They give me nightmares. #apologetic
+Ben:
+Fair enough. #content
+I broke the vase. #nervous
+Anna:
+The one from your mother? #sad
+Ben:
+Yes. #apologetic
+Anna:
+Oh no. #sad
+Ben:
+I'm so sorry. #embarrassed
+Anna:
+It's just a thing. #relieved
+We can glue it. #hopeful

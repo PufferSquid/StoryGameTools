@@ -1,0 +1,34 @@
+Anna:
+Did you see the weather forecast? #neutral
+They say it might rain. #excited
+Ben:
+I hope so. #hopeful
+The garden needs it. #calm
+Anna:
+True. #neutral
+I watered it yesterday, but it wasn't enough. #tired
+Ben:
+You did? #grateful
+Thanks for that. #affectionate
+The neighbours are complaining again. #tired
+Anna:
+About what this time? #annoyed
+Ben:
+The music last night. #embarrassed
+Anna:
+It wasn't even that loud. #surprised
+Ben:
+I know. #calm
+Anna:
+Let's just keep it down. #relieved
+Ben:
+You're hiding something. #curious
+Anna:
+No I'm not. #nervous
+Ben:
+You're a terrible liar. #happy
+Anna:
+Fine. #relieved
+It's a surprise. #nervous
+Ben:
+I knew it. #proud

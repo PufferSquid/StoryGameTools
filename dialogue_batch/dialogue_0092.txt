@@ -1,0 +1,47 @@
+Anna:
+Did you see the weather forecast? #curious
+They say it might rain. #hopeful
+Ben:
+I hope so. #happy
+The garden needs it. #content
+Anna:
+True. #neutral
+I watered it yesterday, but it wasn't enough. #disappointed
+Ben:
+You did? #surprised
+Thanks for that. #happy
+I broke the vase. #embarrassed
+Anna:
+The one from your mother? #surprised
+Ben:
+Yes. #apologetic
+Anna:
+Oh no. #disappointed
+Ben:
+I'm so sorry. #embarrassed
+Anna:
+It's just a thing. #relieved
+We can glue it. #determined
+The vet called. #worried
+Ben:
+Is everything alright? #curious
+Anna:
+She's going to be fine. #happy
+Ben:
+Thank goodness. #relieved
+Anna:
+I was so scared. #sad
+Ben:
+Me too. #affectionate
+Anna:
+Good morning. #happy
+Did you sleep well? #neutral
+Ben:
+Not really. #tired
+The neighbours were loud again. #annoyed
+Anna:
+That's unfortunate. #worried
+Maybe you should talk to them. #determined
+Ben:
+I suppose so. #neutral
+I'll think about it later. #bored

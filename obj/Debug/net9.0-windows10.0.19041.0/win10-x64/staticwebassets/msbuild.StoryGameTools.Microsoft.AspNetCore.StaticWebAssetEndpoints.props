@@ -75,26 +75,26 @@
     <StaticWebAssetEndpoint Include="parserInterop.js">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\parserInterop.js'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-dLU\u002BFPwxww7wUxmFgT3g7a2Tq/\u002B4vIBa9LnJhCPIsjE="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"632"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022dLU\u002BFPwxww7wUxmFgT3g7a2Tq/\u002B4vIBa9LnJhCPIsjE=\u0022"},{"Name":"Last-Modified","Value":"Sun, 04 Oct 2026 06:21:08 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-C4n/W7eHNFfafiItjKCUX3EN\u002BRvjtKKPqzbm9YJ/hjQ="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"2654"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022C4n/W7eHNFfafiItjKCUX3EN\u002BRvjtKKPqzbm9YJ/hjQ=\u0022"},{"Name":"Last-Modified","Value":"Sun, 29 Nov 2026 21:08:37 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
-    <StaticWebAssetEndpoint Include="parserInterop.o1h5pbiyca.js">
+    <StaticWebAssetEndpoint Include="parserInterop.tmskhin4b4.js">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\parserInterop.js'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"o1h5pbiyca"},{"Name":"integrity","Value":"sha256-dLU\u002BFPwxww7wUxmFgT3g7a2Tq/\u002B4vIBa9LnJhCPIsjE="},{"Name":"label","Value":"parserInterop.js"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"632"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022dLU\u002BFPwxww7wUxmFgT3g7a2Tq/\u002B4vIBa9LnJhCPIsjE=\u0022"},{"Name":"Last-Modified","Value":"Sun, 04 Oct 2026 06:21:08 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
-    </StaticWebAssetEndpoint>
-    <StaticWebAssetEndpoint Include="StoryGameTools.pm12twtoqe.styles.css">
-      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\StoryGameTools.styles.css'))</AssetFile>
-      <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"pm12twtoqe"},{"Name":"integrity","Value":"sha256-P/6l8IqLzfD10kBV5hl330ZtoMWOqdM3DXbgNyZ5dbM="},{"Name":"label","Value":"StoryGameTools.styles.css"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"11834"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022P/6l8IqLzfD10kBV5hl330ZtoMWOqdM3DXbgNyZ5dbM=\u0022"},{"Name":"Last-Modified","Value":"Sun, 01 Nov 2026 23:03:19 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"tmskhin4b4"},{"Name":"integrity","Value":"sha256-C4n/W7eHNFfafiItjKCUX3EN\u002BRvjtKKPqzbm9YJ/hjQ="},{"Name":"label","Value":"parserInterop.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"2654"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022C4n/W7eHNFfafiItjKCUX3EN\u002BRvjtKKPqzbm9YJ/hjQ=\u0022"},{"Name":"Last-Modified","Value":"Sun, 29 Nov 2026 21:08:37 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="StoryGameTools.styles.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\StoryGameTools.styles.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-P/6l8IqLzfD10kBV5hl330ZtoMWOqdM3DXbgNyZ5dbM="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"11834"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022P/6l8IqLzfD10kBV5hl330ZtoMWOqdM3DXbgNyZ5dbM=\u0022"},{"Name":"Last-Modified","Value":"Sun, 01 Nov 2026 23:03:19 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-/RLsuJ1W20U0xPUi12R4lpGEuCG8ycavwZk9k86UAdA="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"12325"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022/RLsuJ1W20U0xPUi12R4lpGEuCG8ycavwZk9k86UAdA=\u0022"},{"Name":"Last-Modified","Value":"Sun, 29 Nov 2026 21:09:15 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="StoryGameTools.tweqlwllf1.styles.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\StoryGameTools.styles.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"tweqlwllf1"},{"Name":"integrity","Value":"sha256-/RLsuJ1W20U0xPUi12R4lpGEuCG8ycavwZk9k86UAdA="},{"Name":"label","Value":"StoryGameTools.styles.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"12325"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022/RLsuJ1W20U0xPUi12R4lpGEuCG8ycavwZk9k86UAdA=\u0022"},{"Name":"Last-Modified","Value":"Sun, 29 Nov 2026 21:09:15 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
   </ItemGroup>
 </Project>

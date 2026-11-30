@@ -1,0 +1,34 @@
+Anna:
+It's quiet tonight. #bored
+Ben:
+Too quiet. #neutral
+Anna:
+I miss having people over. #lonely
+Ben:
+We should invite someone. #determined
+Anna:
+That would be nice. #happy
+I got you something. #hopeful
+Ben:
+You didn't have to. #surprised
+Anna:
+Open it. #determined
+Ben:
+No way. #excited
+How did you know? #grateful
+Anna:
+I pay attention. #proud
+Ben:
+You're up early. #surprised
+Anna:
+Couldn't sleep. #sad
+Ben:
+Everything okay? #worried
+Anna:
+Just thinking too much. #anxious
+Ben:
+Want to talk about it? #hopeful
+Anna:
+Maybe later. #calm
+Ben:
+I'm here. #hopeful

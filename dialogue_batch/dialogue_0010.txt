@@ -1,0 +1,37 @@
+Ben:
+I can't find my wallet. #anxious
+Anna:
+Where did you last see it? #calm
+Ben:
+I don't remember. #anxious
+Anna:
+Check your coat pocket. #calm
+Ben:
+Good idea. #hopeful
+Found it. #embarrassed
+Anna:
+Told you. #proud
+Ben:
+We need to talk about the bills. #neutral
+Anna:
+That sounds serious. #nervous
+Ben:
+We're a bit over budget. #worried
+Anna:
+How much over? #curious
+Ben:
+Not much. #hopeful
+Anna:
+We can fix that. #determined
+Ben:
+Where do you see us in five years? #curious
+Anna:
+That's a big question. #surprised
+Ben:
+I've been thinking about it. #affectionate
+Anna:
+Somewhere quiet, I hope. #hopeful
+Ben:
+With a garden? #happy
+Anna:
+Definitely a garden. #content

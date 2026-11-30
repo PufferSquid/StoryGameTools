@@ -1,0 +1,46 @@
+Anna:
+It's quiet tonight. #bored
+Ben:
+Too quiet. #lonely
+Anna:
+I miss having people over. #sad
+Ben:
+We should invite someone. #determined
+Anna:
+That would be nice. #happy
+Did you finish the book? #hopeful
+Ben:
+Not yet. #neutral
+Anna:
+You're missing out. #amused
+Ben:
+Is it that good? #skeptical
+Anna:
+The ending is incredible. #excited
+Ben:
+No spoilers! #amused
+Anna:
+I won't say a word. #calm
+Ben:
+What if I fail? #nervous
+Anna:
+Then you try again. #calm
+Ben:
+It's not that simple. #anxious
+Anna:
+It never is. #sad
+But you're not alone. #determined
+Ben:
+Thank you. #affectionate
+Anna:
+You're late. #frustrated
+Ben:
+I know, I'm sorry. #embarrassed
+The traffic was terrible. #frustrated
+Anna:
+It's always something. #skeptical
+Ben:
+That's not fair. #sad
+Anna:
+You're right. #apologetic
+I'm just tired. #calm

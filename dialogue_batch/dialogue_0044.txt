@@ -1,0 +1,35 @@
+Anna:
+It's quiet tonight. #calm
+Ben:
+Too quiet. #neutral
+Anna:
+I miss having people over. #sad
+Ben:
+We should invite someone. #determined
+Anna:
+That would be nice. #happy
+Ben:
+What should we watch? #bored
+Anna:
+Something funny. #happy
+Ben:
+I was thinking a thriller. #hopeful
+Anna:
+Absolutely not. #amused
+Ben:
+Why not? #curious
+Anna:
+They give me nightmares. #embarrassed
+Ben:
+Fair enough. #amused
+Anna:
+Any plans for the weekend? #happy
+Ben:
+Nothing special. #tired
+Maybe a walk if the weather's good. #calm
+Anna:
+That sounds lovely. #amused
+Mind if I join you? #nervous
+Ben:
+Of course not. #happy
+The more the merrier. #content

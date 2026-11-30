@@ -1,0 +1,43 @@
+Anna:
+You didn't answer my call. #worried
+Ben:
+I was in a meeting. #apologetic
+Anna:
+For two hours? #skeptical
+Ben:
+It ran long. #apologetic
+Anna:
+I was worried. #worried
+Ben:
+I'm sorry. #affectionate
+You never listen to me. #sad
+Anna:
+That's not true. #angry
+I always listen. #defensive
+Ben:
+Then why did you ignore what I said? #frustrated
+Anna:
+I didn't ignore it. #apologetic
+I just forgot. #sad
+Ben:
+Fine. #tired
+This is nice. #happy
+Anna:
+It really is. #calm
+Ben:
+No plans, no noise. #content
+Anna:
+Just us. #happy
+Ben:
+Just us. #calm
+Anna:
+Remember our first trip together? #curious
+Ben:
+I do. #happy
+We got lost for hours. #amused
+Anna:
+I thought we'd never find the hotel. #nervous
+Ben:
+Best mistake we ever made. #affectionate
+Anna:
+It really was. #content

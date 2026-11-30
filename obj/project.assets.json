@@ -4406,11 +4406,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\StoryGameTools.csproj",
+      "projectUniqueName": "C:\\Users\\User\\OneDrive - Exeter College\\HND Work\\Assignments\\AI Module\\StoryGameTools\\StoryGameTools.csproj",
       "projectName": "StoryGameTools",
-      "projectPath": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\StoryGameTools.csproj",
+      "projectPath": "C:\\Users\\User\\OneDrive - Exeter College\\HND Work\\Assignments\\AI Module\\StoryGameTools\\StoryGameTools.csproj",
       "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\obj\\",
+      "outputPath": "C:\\Users\\User\\OneDrive - Exeter College\\HND Work\\Assignments\\AI Module\\StoryGameTools\\obj\\",
       "projectStyle": "PackageReference",
       "crossTargeting": true,
       "fallbackFolders": [

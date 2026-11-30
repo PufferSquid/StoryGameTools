@@ -1,0 +1,46 @@
+Ben:
+Did you move my keys? #annoyed
+Anna:
+No, I didn't. #defensive
+Why would I touch your keys? #annoyed
+Ben:
+They were on the table this morning. #frustrated
+Anna:
+Maybe you left them somewhere else. #calm
+Ben:
+You're probably right. #apologetic
+Sorry for accusing you. #embarrassed
+Anna:
+It's fine. #calm
+We'll find them. #determined
+You didn't answer my call. #annoyed
+Ben:
+I was in a meeting. #apologetic
+Anna:
+For two hours? #skeptical
+Ben:
+It ran long. #embarrassed
+Anna:
+I was worried. #worried
+Ben:
+I'm sorry. #sad
+The neighbours are complaining again. #frustrated
+Anna:
+About what this time? #curious
+Ben:
+The music last night. #frustrated
+Anna:
+It wasn't even that loud. #surprised
+Ben:
+I know. #frustrated
+Anna:
+Let's just keep it down. #calm
+It's quiet tonight. #lonely
+Ben:
+Too quiet. #neutral
+Anna:
+I miss having people over. #sad
+Ben:
+We should invite someone. #excited
+Anna:
+That would be nice. #happy

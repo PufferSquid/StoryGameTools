@@ -1,0 +1,45 @@
+Ben:
+You're up early. #tired
+Anna:
+Couldn't sleep. #anxious
+Ben:
+Everything okay? #affectionate
+Anna:
+Just thinking too much. #tired
+Ben:
+Want to talk about it? #hopeful
+Anna:
+Maybe later. #tired
+Ben:
+I'm here. #affectionate
+What if I fail? #worried
+Anna:
+Then you try again. #calm
+Ben:
+It's not that simple. #sad
+Anna:
+It never is. #affectionate
+But you're not alone. #hopeful
+Ben:
+Thank you. #affectionate
+I think I'm coming down with something. #sad
+Anna:
+You look pale. #worried
+Go back to bed. #affectionate
+Ben:
+I have too much to do. #tired
+Anna:
+It can wait. #determined
+Ben:
+You're probably right. #grateful
+So... #neutral
+Anna:
+Yeah. #embarrassed
+Ben:
+That was awkward. #nervous
+Anna:
+A little. #embarrassed
+Ben:
+Let's never do that again. #happy
+Anna:
+Agreed. #relieved

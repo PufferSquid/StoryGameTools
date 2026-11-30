@@ -1,0 +1,26 @@
+Ben:
+Did you move my keys? #annoyed
+Anna:
+No, I didn't. #neutral
+Why would I touch your keys? #annoyed
+Ben:
+They were on the table this morning. #frustrated
+Anna:
+Maybe you left them somewhere else. #skeptical
+Ben:
+You're probably right. #apologetic
+Sorry for accusing you. #embarrassed
+Anna:
+It's fine. #calm
+We'll find them. #hopeful
+Did you see the weather forecast? #neutral
+They say it might rain. #hopeful
+Ben:
+I hope so. #happy
+The garden needs it. #calm
+Anna:
+True. #neutral
+I watered it yesterday, but it wasn't enough. #disappointed
+Ben:
+You did? #grateful
+Thanks for that. #happy

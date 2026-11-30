@@ -1,0 +1,44 @@
+Anna:
+Good morning. #content
+Did you sleep well? #neutral
+Ben:
+Not really. #frustrated
+The neighbours were loud again. #annoyed
+Anna:
+That's unfortunate. #worried
+Maybe you should talk to them. #determined
+Ben:
+I suppose so. #skeptical
+I'll think about it later. #tired
+I finished the project. #proud
+Anna:
+That's wonderful! #happy
+You worked so hard. #proud
+Ben:
+I wasn't sure I could. #embarrassed
+Anna:
+I was. #affectionate
+Ben:
+You look nice today. #nervous
+Anna:
+Oh, thank you. #surprised
+I wasn't sure about this shirt. #embarrassed
+Ben:
+It suits you. #content
+Anna:
+You're too kind. #embarrassed
+Ben:
+Did you move my keys? #skeptical
+Anna:
+No, I didn't. #neutral
+Why would I touch your keys? #annoyed
+Ben:
+They were on the table this morning. #frustrated
+Anna:
+Maybe you left them somewhere else. #curious
+Ben:
+You're probably right. #embarrassed
+Sorry for accusing you. #apologetic
+Anna:
+It's fine. #relieved
+We'll find them. #hopeful

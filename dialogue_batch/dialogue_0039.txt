@@ -1,0 +1,51 @@
+Anna:
+Good morning. #happy
+Did you sleep well? #neutral
+Ben:
+Not really. #tired
+The neighbours were loud again. #frustrated
+Anna:
+That's unfortunate. #sad
+Maybe you should talk to them. #calm
+Ben:
+I suppose so. #skeptical
+I'll think about it later. #bored
+You're hiding something. #curious
+Anna:
+No I'm not. #nervous
+Ben:
+You're a terrible liar. #skeptical
+Anna:
+Fine. #embarrassed
+It's a surprise. #nervous
+Ben:
+I knew it. #happy
+Anna:
+Did you finish the book? #curious
+Ben:
+Not yet. #apologetic
+Anna:
+You're missing out. #amused
+Ben:
+Is it that good? #curious
+Anna:
+The ending is incredible. #excited
+Ben:
+No spoilers! #amused
+Anna:
+I won't say a word. #calm
+Ben:
+Did you move my keys? #curious
+Anna:
+No, I didn't. #surprised
+Why would I touch your keys? #confused
+Ben:
+They were on the table this morning. #annoyed
+Anna:
+Maybe you left them somewhere else. #curious
+Ben:
+You're probably right. #embarrassed
+Sorry for accusing you. #apologetic
+Anna:
+It's fine. #relieved
+We'll find them. #calm

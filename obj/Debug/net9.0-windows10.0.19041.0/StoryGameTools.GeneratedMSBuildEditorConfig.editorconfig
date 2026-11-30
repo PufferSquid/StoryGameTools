@@ -1,0 +1,64 @@
+is_global = true
+build_property.TargetFramework = net9.0-windows10.0.19041.0
+build_property.TargetPlatformMinVersion = 10.0.17763.0
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = StoryGameTools
+build_property.RootNamespace = StoryGameTools
+build_property.ProjectDir = C:\Users\MAXWELLMILLER\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\
+build_property.RazorLangVersion = 6.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\MAXWELLMILLER\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools
+build_property._RazorSourceGeneratorDebug = 
+
+[C:/Users/MAXWELLMILLER/OneDrive - Exeter College/HND Work/Assignments/AI Module/StoryGameTools/Components/AppInitializer.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcHBJbml0aWFsaXplci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/MAXWELLMILLER/OneDrive - Exeter College/HND Work/Assignments/AI Module/StoryGameTools/Components/Pages/EmotionTagPredictor.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFbW90aW9uVGFnUHJlZGljdG9yLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/MAXWELLMILLER/OneDrive - Exeter College/HND Work/Assignments/AI Module/StoryGameTools/Components/Routes.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xSb3V0ZXMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/MAXWELLMILLER/OneDrive - Exeter College/HND Work/Assignments/AI Module/StoryGameTools/Components/Shared/CharacterEditor.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcQ2hhcmFjdGVyRWRpdG9yLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/MAXWELLMILLER/OneDrive - Exeter College/HND Work/Assignments/AI Module/StoryGameTools/Components/Shared/EmotionCell.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcRW1vdGlvbkNlbGwucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/MAXWELLMILLER/OneDrive - Exeter College/HND Work/Assignments/AI Module/StoryGameTools/Components/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xfSW1wb3J0cy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/MAXWELLMILLER/OneDrive - Exeter College/HND Work/Assignments/AI Module/StoryGameTools/Components/Layout/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcTWFpbkxheW91dC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-5oy8wf4ykj
+
+[C:/Users/MAXWELLMILLER/OneDrive - Exeter College/HND Work/Assignments/AI Module/StoryGameTools/Components/Layout/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcTmF2TWVudS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-r0gvp9evkr
+
+[C:/Users/MAXWELLMILLER/OneDrive - Exeter College/HND Work/Assignments/AI Module/StoryGameTools/Components/Pages/CharacterManager.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDaGFyYWN0ZXJNYW5hZ2VyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-z5ahimrrup
+
+[C:/Users/MAXWELLMILLER/OneDrive - Exeter College/HND Work/Assignments/AI Module/StoryGameTools/Components/Pages/Dashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xEYXNoYm9hcmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-pd30e6o8yp
+
+[C:/Users/MAXWELLMILLER/OneDrive - Exeter College/HND Work/Assignments/AI Module/StoryGameTools/Components/Pages/ImageSlicer.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xJbWFnZVNsaWNlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-7oa1y9tzob
+
+[C:/Users/MAXWELLMILLER/OneDrive - Exeter College/HND Work/Assignments/AI Module/StoryGameTools/Components/Pages/Parser.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xQYXJzZXIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-j4348gnrme

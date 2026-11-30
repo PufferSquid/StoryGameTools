@@ -1,0 +1,37 @@
+Anna:
+Should we book the trip? #excited
+Ben:
+I'm worried about the cost. #anxious
+Anna:
+We've been saving for months. #hopeful
+Ben:
+True. #calm
+Let's do it. #excited
+Anna:
+Really? #surprised
+Ben:
+Really. #content
+Anna:
+The vet called. #calm
+Ben:
+Is everything alright? #anxious
+Anna:
+She's going to be fine. #relieved
+Ben:
+Thank goodness. #happy
+Anna:
+I was so scared. #nervous
+Ben:
+Me too. #affectionate
+I broke the vase. #embarrassed
+Anna:
+The one from your mother? #surprised
+Ben:
+Yes. #apologetic
+Anna:
+Oh no. #worried
+Ben:
+I'm so sorry. #sad
+Anna:
+It's just a thing. #calm
+We can glue it. #determined

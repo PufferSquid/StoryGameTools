@@ -1,0 +1,26 @@
+Anna:
+Remember our first trip together? #affectionate
+Ben:
+I do. #content
+We got lost for hours. #happy
+Anna:
+I thought we'd never find the hotel. #amused
+Ben:
+Best mistake we ever made. #affectionate
+Anna:
+It really was. #happy
+Ben:
+Did you move my keys? #curious
+Anna:
+No, I didn't. #neutral
+Why would I touch your keys? #defensive
+Ben:
+They were on the table this morning. #frustrated
+Anna:
+Maybe you left them somewhere else. #calm
+Ben:
+You're probably right. #relieved
+Sorry for accusing you. #apologetic
+Anna:
+It's fine. #calm
+We'll find them. #hopeful

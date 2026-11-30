@@ -1,0 +1,49 @@
+Ben:
+I broke the vase. #embarrassed
+Anna:
+The one from your mother? #sad
+Ben:
+Yes. #embarrassed
+Anna:
+Oh no. #worried
+Ben:
+I'm so sorry. #embarrassed
+Anna:
+It's just a thing. #calm
+We can glue it. #hopeful
+Ben:
+Did you move my keys? #curious
+Anna:
+No, I didn't. #surprised
+Why would I touch your keys? #confused
+Ben:
+They were on the table this morning. #frustrated
+Anna:
+Maybe you left them somewhere else. #skeptical
+Ben:
+You're probably right. #apologetic
+Sorry for accusing you. #embarrassed
+Anna:
+It's fine. #calm
+We'll find them. #determined
+Ben:
+I think I'm coming down with something. #tired
+Anna:
+You look pale. #calm
+Go back to bed. #determined
+Ben:
+I have too much to do. #tired
+Anna:
+It can wait. #determined
+Ben:
+You're probably right. #tired
+Anna:
+It's quiet tonight. #lonely
+Ben:
+Too quiet. #neutral
+Anna:
+I miss having people over. #sad
+Ben:
+We should invite someone. #determined
+Anna:
+That would be nice. #content

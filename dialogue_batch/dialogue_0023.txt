@@ -1,0 +1,24 @@
+Anna:
+I don't want pizza again. #annoyed
+Ben:
+Pizza is perfect. #amused
+Anna:
+We had it twice this week. #tired
+Ben:
+So? #neutral
+Anna:
+So let's cook. #hopeful
+Ben:
+Fine, fine. #calm
+Anna:
+You didn't answer my call. #worried
+Ben:
+I was in a meeting. #apologetic
+Anna:
+For two hours? #curious
+Ben:
+It ran long. #tired
+Anna:
+I was worried. #worried
+Ben:
+I'm sorry. #affectionate

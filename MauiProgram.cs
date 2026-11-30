@@ -23,6 +23,7 @@ namespace StoryGameTools
             builder.Services.AddSingleton<AppSettingsService>();
             builder.Services.AddSingleton<ProjectService>();
             builder.Services.AddSingleton<ImageSlicerService>();
+            builder.Services.AddSingleton<EmotionPredictorService>();
             
 
 #if WINDOWS

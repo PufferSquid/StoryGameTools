@@ -24,9 +24,17 @@
                 disabled="@(!_files.Any(f => f.HasOutput))">
             Save All
         </button>
+        <button class="btn btn-secondary" @onclick="AddEmotionTagsToGlobalEmotions"
+                disabled="@_isSyncingEmotions">
+            Add emotion tags in files to global emotions
+        </button>
         @if (_saveConfirmation != null)
         {
             <span class="save-confirmation">@_saveConfirmation</span>
+        }
+        @if (_emotionSyncConfirmation != null)
+        {
+            <span class="save-confirmation">@_emotionSyncConfirmation</span>
         }
     </div>
 
@@ -91,6 +99,8 @@
     private List<(string FileName, string Warning)> _allWarnings = new();
     private bool _isDragging = false;
     private string? _saveConfirmation;
+    private string? _emotionSyncConfirmation;
+    private bool _isSyncingEmotions;
 
     private ElementReference _dropZone;
     private DotNetObjectReference<Parser>? _dotNetRef;
@@ -155,10 +165,45 @@
         }
 
         if (filesToSave.Count > 0)
-            await CharacterDb.SyncGlobalEmotionsAsync(
-                CharacterDb.ScanEmotionsFromScripts(basePath));
+            await SyncGlobalEmotionsFromScriptsAsync(basePath);
 
         _saveConfirmation = $"Saved {filesToSave.Count} file(s) to dialogueScripts/";
+    }
+
+    private async Task AddEmotionTagsToGlobalEmotions()
+    {
+        _emotionSyncConfirmation = null;
+        var scriptsPath = ProjectService.GetProjectPath("dialogueScripts");
+        if (scriptsPath == null)
+        {
+            _emotionSyncConfirmation = "Open a project before scanning emotion tags.";
+            return;
+        }
+
+        if (!Directory.Exists(scriptsPath))
+        {
+            _emotionSyncConfirmation = "The dialogueScripts folder could not be found.";
+            return;
+        }
+
+        _isSyncingEmotions = true;
+        try
+        {
+            var emotions = await SyncGlobalEmotionsFromScriptsAsync(scriptsPath);
+            _emotionSyncConfirmation =
+                $"Scanned dialogueScripts and found {emotions.Count} unique emotion(s).";
+        }
+        finally
+        {
+            _isSyncingEmotions = false;
+        }
+    }
+
+    private async Task<HashSet<string>> SyncGlobalEmotionsFromScriptsAsync(string scriptsPath)
+    {
+        var emotions = CharacterDb.ScanEmotionsFromScripts(scriptsPath);
+        await CharacterDb.SyncGlobalEmotionsAsync(emotions);
+        return emotions;
     }
 
     private void RemoveFile(ScriptFile file)
