@@ -87,14 +87,14 @@
     <StaticWebAssetEndpoint Include="StoryGameTools.styles.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\StoryGameTools.styles.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-/RLsuJ1W20U0xPUi12R4lpGEuCG8ycavwZk9k86UAdA="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"12325"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022/RLsuJ1W20U0xPUi12R4lpGEuCG8ycavwZk9k86UAdA=\u0022"},{"Name":"Last-Modified","Value":"Sun, 29 Nov 2026 21:09:15 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-TsaC0CPlI2/\u002BoDuyE2SJBBnHCNmsXlTiHCT/OTJlZbo="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"13381"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022TsaC0CPlI2/\u002BoDuyE2SJBBnHCNmsXlTiHCT/OTJlZbo=\u0022"},{"Name":"Last-Modified","Value":"Wed, 02 Dec 2026 15:25:40 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
-    <StaticWebAssetEndpoint Include="StoryGameTools.tweqlwllf1.styles.css">
+    <StaticWebAssetEndpoint Include="StoryGameTools.ysa4q48z6d.styles.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\StoryGameTools.styles.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"tweqlwllf1"},{"Name":"integrity","Value":"sha256-/RLsuJ1W20U0xPUi12R4lpGEuCG8ycavwZk9k86UAdA="},{"Name":"label","Value":"StoryGameTools.styles.css"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"12325"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022/RLsuJ1W20U0xPUi12R4lpGEuCG8ycavwZk9k86UAdA=\u0022"},{"Name":"Last-Modified","Value":"Sun, 29 Nov 2026 21:09:15 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"ysa4q48z6d"},{"Name":"integrity","Value":"sha256-TsaC0CPlI2/\u002BoDuyE2SJBBnHCNmsXlTiHCT/OTJlZbo="},{"Name":"label","Value":"StoryGameTools.styles.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"13381"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022TsaC0CPlI2/\u002BoDuyE2SJBBnHCNmsXlTiHCT/OTJlZbo=\u0022"},{"Name":"Last-Modified","Value":"Wed, 02 Dec 2026 15:25:40 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
   </ItemGroup>
 </Project>

@@ -10,7 +10,12 @@ EMOTIONS = [
     "confused", "curious", "neutral", "tired", "bored", "hopeful",
     "disappointed", "grateful", "proud", "embarrassed", "nervous",
     "relieved", "frustrated", "calm", "amused", "worried", "affectionate",
-    "defensive", "apologetic", "determined", "skeptical", "lonely", "content"
+    "defensive", "apologetic", "determined", "skeptical", "lonely", "content",
+
+    "disgusted", "ashamed", "guilty", "jealous", "envious", "overwhelmed",
+    "panicked", "dread", "regretful", "bitter", "contemptuous", "awestruck",
+    "nostalgic", "indifferent", "defeated", "stubborn", "suspicious",
+    "vulnerable", "impatient", "resentful",
 ]
 
 # Each scene = a context with paired (speaker, line-template, emotion-pool)
@@ -395,6 +400,395 @@ SCENES = [
         ("Anna", "Just us.", ["affectionate", "content", "happy"]),
         ("Ben", "Just us.", ["affectionate", "content", "calm"]),
     ]},
+        # 41 — moral disgust / contempt
+    {"name": "workplace_hypocrisy", "lines": [
+        ("Ben", "Did you hear what the manager said?", ["disgusted", "contemptuous", "angry"]),
+        ("Anna", "About the layoffs?", ["curious", "suspicious", "worried"]),
+        ("Ben", "He called them 'growth opportunities'.", ["disgusted", "bitter", "contemptuous"]),
+        ("Anna", "That's sickening.", ["disgusted", "angry", "sad"]),
+        ("Ben", "People lost their jobs.", ["angry", "bitter", "sad"]),
+        ("Anna", "And he's getting a bonus.", ["contemptuous", "resentful", "angry"]),
+        ("Ben", "I can barely look at him.", ["disgusted", "contemptuous", "bitter"]),
+    ]},
+    # 42 — jealousy / envy
+    {"name": "friend_success", "lines": [
+        ("Anna", "Sarah got the promotion.", ["jealous", "envious", "sad"]),
+        ("Ben", "That's great for her.", ["neutral", "happy", "curious"]),
+        ("Anna", "I applied for that too.", ["bitter", "disappointed", "envious"]),
+        ("Ben", "I didn't know.", ["surprised", "sympathetic" if False else "sad", "curious"]),
+        ("Anna", "I know I shouldn't feel this way.", ["ashamed", "guilty", "jealous"]),
+        ("Ben", "It's normal to feel it.", ["calm", "affectionate", "sad"]),
+        ("Anna", "It doesn't feel normal.", ["guilty", "ashamed", "sad"]),
+    ]},
+    # 43 — panic / dread
+    {"name": "lost_in_crowd", "lines": [
+        ("Ben", "Where's Anna?", ["anxious", "panicked", "worried"]),
+        ("Ben", "She was right behind me.", ["panicked", "dread", "anxious"]),
+        ("Anna", "Ben!", ["relieved", "panicked", "nervous"]),
+        ("Ben", "There you are.", ["relieved", "panicked", "worried"]),
+        ("Anna", "I couldn't find you.", ["panicked", "nervous", "vulnerable"]),
+        ("Ben", "I'm right here.", ["relieved", "affectionate", "calm"]),
+    ]},
+    # 44 — shame / public embarrassment
+    {"name": "public_mistake", "lines": [
+        ("Anna", "I called the client by the wrong name.", ["ashamed", "embarrassed", "panicked"]),
+        ("Ben", "In the meeting?", ["surprised", "worried", "curious"]),
+        ("Anna", "In front of everyone.", ["ashamed", "embarrassed", "defeated"]),
+        ("Ben", "How bad was it?", ["worried", "curious", "nervous"]),
+        ("Anna", "I wanted to disappear.", ["ashamed", "vulnerable", "embarrassed"]),
+        ("Ben", "People forget these things.", ["calm", "hopeful", "affectionate"]),
+        ("Anna", "I won't.", ["ashamed", "regretful", "defeated"]),
+    ]},
+    # 45 — guilt over lying
+    {"name": "confession", "lines": [
+        ("Ben", "I have to tell you something.", ["guilty", "nervous", "ashamed"]),
+        ("Anna", "You're scaring me.", ["anxious", "worried", "suspicious"]),
+        ("Ben", "I lied about last Friday.", ["guilty", "ashamed", "vulnerable"]),
+        ("Anna", "You what?", ["angry", "surprised", "sad"]),
+        ("Ben", "I wasn't at work.", ["guilty", "ashamed", "apologetic"]),
+        ("Anna", "Where were you?", ["angry", "suspicious", "sad"]),
+        ("Ben", "I need to explain.", ["desperate" if False else "vulnerable", "guilty", "nervous"]),
+        ("Anna", "Then explain.", ["bitter", "skeptical", "angry"]),
+    ]},
+    # 46 — disgust at food
+    {"name": "bad_meal", "lines": [
+        ("Anna", "Try the soup.", ["hopeful", "happy", "curious"]),
+        ("Ben", "It smells... interesting.", ["skeptical", "disgusted", "nervous"]),
+        ("Anna", "Just taste it.", ["determined", "hopeful", "amused"]),
+        ("Ben", "Oh. Oh no.", ["disgusted", "surprised", "embarrassed"]),
+        ("Anna", "That bad?", ["amused", "embarrassed", "curious"]),
+        ("Ben", "What did you put in it?", ["disgusted", "confused", "skeptical"]),
+        ("Anna", "I followed the recipe.", ["defensive", "embarrassed", "confused"]),
+    ]},
+    # 47 — overwhelm / burnout
+    {"name": "too_much", "lines": [
+        ("Ben", "I can't do this anymore.", ["overwhelmed", "defeated", "tired"]),
+        ("Anna", "What's wrong?", ["worried", "anxious", "affectionate"]),
+        ("Ben", "Everything is piling up.", ["overwhelmed", "anxious", "frustrated"]),
+        ("Anna", "Take a breath.", ["calm", "affectionate", "determined"]),
+        ("Ben", "I've been breathing all day.", ["frustrated", "bitter", "tired"]),
+        ("Anna", "Okay. Let's list it out.", ["calm", "determined", "hopeful"]),
+        ("Ben", "I don't even know where to start.", ["overwhelmed", "defeated", "vulnerable"]),
+    ]},
+    # 48 — boredom / apathy
+    {"name": "same_routine", "lines": [
+        ("Anna", "Same thing every day.", ["bored", "indifferent", "tired"]),
+        ("Ben", "You used to like routine.", ["curious", "neutral", "surprised"]),
+        ("Anna", "I used to like a lot of things.", ["indifferent", "bitter", "sad"]),
+        ("Ben", "That sounds concerning.", ["worried", "curious", "affectionate"]),
+        ("Anna", "It's probably nothing.", ["indifferent", "tired", "neutral"]),
+        ("Ben", "Or it's something.", ["worried", "determined", "calm"]),
+    ]},
+    # 49 — awe / wonder
+    {"name": "night_sky", "lines": [
+        ("Ben", "Look up.", ["awestruck", "excited", "curious"]),
+        ("Anna", "The stars are so clear.", ["awestruck", "happy", "calm"]),
+        ("Ben", "You can see the whole galaxy.", ["awestruck", "excited", "content"]),
+        ("Anna", "It makes everything feel small.", ["awestruck", "calm", "nostalgic"]),
+        ("Ben", "In a good way?", ["curious", "hopeful", "affectionate"]),
+        ("Anna", "In a good way.", ["content", "awestruck", "calm"]),
+    ]},
+    # 50 — nostalgia / bittersweet
+    {"name": "old_photos", "lines": [
+        ("Anna", "I found the old photos.", ["nostalgic", "sad", "happy"]),
+        ("Ben", "From college?", ["nostalgic", "curious", "happy"]),
+        ("Anna", "Look at us.", ["nostalgic", "affectionate", "amused"]),
+        ("Ben", "We looked so young.", ["nostalgic", "sad", "amused"]),
+        ("Anna", "I miss those days.", ["nostalgic", "sad", "regretful"]),
+        ("Ben", "They were good days.", ["nostalgic", "content", "sad"]),
+        ("Anna", "I wish I'd appreciated them.", ["regretful", "nostalgic", "sad"]),
+    ]},
+    # 51 — moral outrage / injustice
+    {"name": "unfair_treatment", "lines": [
+        ("Ben", "They fired him for no reason.", ["angry", "disgusted", "frustrated"]),
+        ("Anna", "That's not legal.", ["angry", "confused", "determined"]),
+        ("Ben", "He's the only one who stood up to them.", ["bitter", "resentful", "angry"]),
+        ("Anna", "So this is retaliation.", ["contemptuous", "angry", "disgusted"]),
+        ("Ben", "And nobody will do anything.", ["defeated", "bitter", "angry"]),
+        ("Anna", "That makes me sick.", ["disgusted", "angry", "sad"]),
+        ("Ben", "I can't just watch.", ["determined", "angry", "hopeful"]),
+    ]},
+    # 52 — suspicion / distrust
+    {"name": "missing_money", "lines": [
+        ("Anna", "There's fifty dollars missing.", ["suspicious", "worried", "angry"]),
+        ("Ben", "From where?", ["curious", "suspicious", "nervous"]),
+        ("Anna", "The drawer.", ["suspicious", "skeptical", "calm"]),
+        ("Ben", "You think I took it?", ["defensive", "angry", "surprised"]),
+        ("Anna", "I didn't say that.", ["suspicious", "defensive", "calm"]),
+        ("Ben", "You implied it.", ["angry", "vulnerable", "sad"]),
+        ("Anna", "Maybe we should check the camera.", ["determined", "suspicious", "calm"]),
+    ]},
+    # 53 — vulnerable / fear of rejection
+    {"name": "confession_feelings", "lines": [
+        ("Ben", "Can I tell you something?", ["vulnerable", "nervous", "affectionate"]),
+        ("Anna", "Of course.", ["curious", "calm", "affectionate"]),
+        ("Ben", "I've had feelings for you for a while.", ["vulnerable", "nervous", "hopeful"]),
+        ("Anna", "Oh.", ["surprised", "nervous", "confused"]),
+        ("Ben", "You don't have to say anything.", ["vulnerable", "sad", "apologetic"]),
+        ("Anna", "I just didn't expect that.", ["surprised", "nervous", "confused"]),
+        ("Ben", "I knew I shouldn't have said it.", ["ashamed", "vulnerable", "sad"]),
+    ]},
+    # 54 — stubborn refusal
+    {"name": "stubborn_argument", "lines": [
+        ("Anna", "Just apologize to him.", ["determined", "calm", "hopeful"]),
+        ("Ben", "No.", ["stubborn", "angry", "defensive"]),
+        ("Anna", "You were wrong.", ["determined", "frustrated", "calm"]),
+        ("Ben", "Maybe. But I won't.", ["stubborn", "proud", "defensive"]),
+        ("Anna", "Why are you like this?", ["frustrated", "confused", "exhausted" if False else "tired"]),
+        ("Ben", "Because I don't like losing.", ["stubborn", "proud", "bitter"]),
+        ("Anna", "This isn't a game.", ["frustrated", "sad", "determined"]),
+    ]},
+    # 55 — relieved near-miss
+    {"name": "close_call", "lines": [
+        ("Ben", "The car almost hit me.", ["panicked", "shocked" if False else "surprised", "anxious"]),
+        ("Anna", "What?!", ["panicked", "worried", "surprised"]),
+        ("Ben", "I'm fine. I'm fine.", ["relieved", "panicked", "vulnerable"]),
+        ("Anna", "You're shaking.", ["worried", "affectionate", "sad"]),
+        ("Ben", "It came out of nowhere.", ["anxious", "relieved", "tired"]),
+        ("Anna", "Let's sit down.", ["calm", "affectionate", "worried"]),
+    ]},
+    # 56 — disappointed / letdown
+    {"name": "broken_promise", "lines": [
+        ("Anna", "You promised you'd come.", ["disappointed", "sad", "angry"]),
+        ("Ben", "I know. I'm sorry.", ["apologetic", "ashamed", "guilty"]),
+        ("Anna", "I waited two hours.", ["sad", "disappointed", "bitter"]),
+        ("Ben", "Something came up.", ["apologetic", "nervous", "guilty"]),
+        ("Anna", "Something always comes up.", ["bitter", "defeated", "sad"]),
+        ("Ben", "That's not fair.", ["defensive", "sad", "guilty"]),
+        ("Anna", "Maybe not. But it's how I feel.", ["sad", "vulnerable", "calm"]),
+    ]},
+    # 57 — contempt / sarcasm
+    {"name": "passive_aggressive", "lines": [
+        ("Ben", "Oh, great. You're on time.", ["contemptuous", "sarcastic" if False else "bitter", "amused"]),
+        ("Anna", "I said I was sorry.", ["defensive", "sad", "annoyed"]),
+        ("Ben", "No, it's fine. Really.", ["contemptuous", "bitter", "skeptical"]),
+        ("Anna", "You're clearly not fine.", ["annoyed", "frustrated", "skeptical"]),
+        ("Ben", "I said it's fine.", ["stubborn", "bitter", "angry"]),
+        ("Anna", "Fine.", ["frustrated", "tired", "defeated"]),
+    ]},
+    # 58 — overwhelmed by noise / sensory
+    {"name": "crowded_party", "lines": [
+        ("Anna", "I need some air.", ["overwhelmed", "anxious", "tired"]),
+        ("Ben", "Are you okay?", ["worried", "curious", "affectionate"]),
+        ("Anna", "Too many people.", ["overwhelmed", "anxious", "vulnerable"]),
+        ("Ben", "Want to leave?", ["calm", "affectionate", "worried"]),
+        ("Anna", "No, I'll be fine in a minute.", ["overwhelmed", "determined", "nervous"]),
+        ("Ben", "I'll stay here with you.", ["calm", "affectionate", "hopeful"]),
+    ]},
+    # 59 — bitter resentment
+    {"name": "carrying_weight", "lines": [
+        ("Ben", "I always do everything around here.", ["resentful", "bitter", "tired"]),
+        ("Anna", "That's not true.", ["defensive", "surprised", "annoyed"]),
+        ("Ben", "Name one thing you did this week.", ["resentful", "angry", "bitter"]),
+        ("Anna", "I cleaned the kitchen.", ["defensive", "annoyed", "sad"]),
+        ("Ben", "Once.", ["bitter", "contemptuous", "frustrated"]),
+        ("Anna", "Why didn't you say something sooner?", ["confused", "sad", "frustrated"]),
+        ("Ben", "Because it wouldn't have changed anything.", ["bitter", "defeated", "resentful"]),
+    ]},
+    # 60 — pride / arrogance
+    {"name": "won_the_game", "lines": [
+        ("Ben", "I told you I'd win.", ["proud", "amused", "excited"]),
+        ("Anna", "You got lucky.", ["amused", "frustrated", "skeptical"]),
+        ("Ben", "Luck? That was skill.", ["proud", "amused", "happy"]),
+        ("Anna", "You cheated on the last turn.", ["amused", "skeptical", "annoyed"]),
+        ("Ben", "Prove it.", ["proud", "amused", "stubborn"]),
+        ("Anna", "You're insufferable.", ["amused", "frustrated", "affectionate"]),
+        ("Ben", "And yet, still winning.", ["proud", "amused", "happy"]),
+    ]},
+    # 61 — dread / anticipatory anxiety
+    {"name": "before_results", "lines": [
+        ("Anna", "The results come out today.", ["dread", "anxious", "nervous"]),
+        ("Ben", "You'll be fine.", ["hopeful", "calm", "affectionate"]),
+        ("Anna", "What if I'm not?", ["dread", "worried", "vulnerable"]),
+        ("Ben", "Then we deal with it.", ["determined", "calm", "affectionate"]),
+        ("Anna", "I don't want to open the email.", ["dread", "anxious", "tired"]),
+        ("Ben", "Do you want me to?", ["curious", "calm", "hopeful"]),
+        ("Anna", "Yes. Please.", ["vulnerable", "nervous", "grateful"]),
+    ]},
+    # 62 — indifferent / apathy
+    {"name": "no_opinion", "lines": [
+        ("Ben", "What do you want for dinner?", ["curious", "neutral", "hopeful"]),
+        ("Anna", "I don't care.", ["indifferent", "tired", "neutral"]),
+        ("Ben", "Pick something.", ["hopeful", "amused", "determined"]),
+        ("Anna", "Seriously, anything.", ["indifferent", "bored", "tired"]),
+        ("Ben", "You always say that and then you don't want it.", ["amused", "skeptical", "frustrated"]),
+        ("Anna", "I don't have the energy to care tonight.", ["indifferent", "tired", "defeated"]),
+    ]},
+    # 63 — anger / betrayal
+    {"name": "broke_trust", "lines": [
+        ("Anna", "You told them my secret.", ["angry", "sad", "vulnerable"]),
+        ("Ben", "It slipped out.", ["guilty", "ashamed", "apologetic"]),
+        ("Anna", "It was private.", ["angry", "sad", "vulnerable"]),
+        ("Ben", "I know. I'm sorry.", ["guilty", "apologetic", "ashamed"]),
+        ("Anna", "I can't trust you right now.", ["angry", "sad", "defeated"]),
+        ("Ben", "Don't say that.", ["panicked", "sad", "desperate" if False else "vulnerable"]),
+        ("Anna", "I need space.", ["calm", "sad", "determined"]),
+    ]},
+    # 64 — curious / wonder exploration
+    {"name": "found_something", "lines": [
+        ("Ben", "Look at this.", ["curious", "excited", "awestruck"]),
+        ("Anna", "What is it?", ["curious", "happy", "surprised"]),
+        ("Ben", "A letter from the old owners.", ["surprised", "curious", "nostalgic"]),
+        ("Anna", "From when the house was built?", ["awestruck", "curious", "happy"]),
+        ("Ben", "It's dated 1952.", ["surprised", "awestruck", "nostalgic"]),
+        ("Anna", "We have to read it.", ["excited", "curious", "determined"]),
+    ]},
+    # 65 — impatient / frustrated
+    {"name": "waiting_in_line", "lines": [
+        ("Ben", "This line hasn't moved.", ["impatient", "frustrated", "tired"]),
+        ("Anna", "Give it a minute.", ["calm", "hopeful", "amused"]),
+        ("Ben", "It's been forty minutes.", ["impatient", "annoyed", "frustrated"]),
+        ("Anna", "We could leave.", ["calm", "curious", "hopeful"]),
+        ("Ben", "We've already waited this long.", ["stubborn", "frustrated", "tired"]),
+        ("Anna", "That's the sunk-cost fallacy.", ["amused", "calm", "skeptical"]),
+        ("Ben", "I don't care. We're staying.", ["stubborn", "impatient", "frustrated"]),
+    ]},
+    # 66 — shock / betrayal reveal
+    {"name": "news_reveal", "lines": [
+        ("Anna", "Who called?", ["curious", "neutral", "happy"]),
+        ("Ben", "My brother.", ["shocked" if False else "surprised", "nervous", "sad"]),
+        ("Anna", "Why do you look like that?", ["worried", "curious", "anxious"]),
+        ("Ben", "He's moving across the country.", ["surprised", "sad", "vulnerable"]),
+        ("Anna", "What?", ["surprised", "sad", "worried"]),
+        ("Ben", "He didn't even tell me first.", ["betrayed" if False else "sad", "surprised", "bitter"]),
+        ("Anna", "That doesn't sound like him.", ["confused", "worried", "curious"]),
+        ("Ben", "Maybe I don't know him at all.", ["sad", "bitter", "vulnerable"]),
+    ]},
+    # 67 — regret
+    {"name": "missed_chance", "lines": [
+        ("Ben", "I should have taken the job.", ["regretful", "sad", "bitter"]),
+        ("Anna", "You didn't want to move.", ["calm", "curious", "affectionate"]),
+        ("Ben", "I know. But it was a mistake.", ["regretful", "defeated", "sad"]),
+        ("Anna", "You can't know that.", ["calm", "hopeful", "affectionate"]),
+        ("Ben", "They offered it again to someone else.", ["regretful", "bitter", "frustrated"]),
+        ("Anna", "More offers will come.", ["hopeful", "determined", "calm"]),
+        ("Ben", "Not like that one.", ["regretful", "sad", "defeated"]),
+    ]},
+    # 68 — defensive / feeling blamed
+    {"name": "blame_game", "lines": [
+        ("Anna", "This happened because of you.", ["angry", "frustrated", "bitter"]),
+        ("Ben", "That's not fair.", ["defensive", "hurt" if False else "sad", "angry"]),
+        ("Anna", "You forgot to lock the door.", ["frustrated", "angry", "skeptical"]),
+        ("Ben", "It could have been anyone.", ["defensive", "nervous", "frustrated"]),
+        ("Anna", "It was you.", ["angry", "bitter", "determined"]),
+        ("Ben", "Fine. It was me.", ["guilty", "defeated", "sad"]),
+        ("Ben", "But you didn't have to say it like that.", ["vulnerable", "sad", "defensive"]),
+    ]},
+    # 69 — warmth under sadness (bittersweet)
+    {"name": "last_visit", "lines": [
+        ("Anna", "We should visit more often.", ["sad", "affectionate", "nostalgic"]),
+        ("Ben", "She doesn't remember us anymore.", ["sad", "bitter", "calm"]),
+        ("Anna", "She remembered your name yesterday.", ["hopeful", "sad", "affectionate"]),
+        ("Ben", "For a second.", ["sad", "nostalgic", "defeated"]),
+        ("Anna", "That's still something.", ["hopeful", "affectionate", "sad"]),
+        ("Ben", "I hate this.", ["sad", "angry", "vulnerable"]),
+        ("Anna", "Me too.", ["sad", "affectionate", "calm"]),
+    ]},
+    # 70 — defensive about hobby
+    {"name": "hobby_judgment", "lines": [
+        ("Ben", "You spend so much time on that.", ["skeptical", "annoyed", "curious"]),
+        ("Anna", "It makes me happy.", ["defensive", "happy", "stubborn"]),
+        ("Ben", "It's a waste of time.", ["contemptuous", "skeptical", "annoyed"]),
+        ("Anna", "It's not a waste.", ["defensive", "angry", "determined"]),
+        ("Ben", "You could be doing something useful.", ["contemptuous", "frustrated", "skeptical"]),
+        ("Anna", "Useful to who?", ["angry", "defensive", "skeptical"]),
+        ("Ben", "Never mind.", ["calm", "apologetic", "embarrassed"]),
+    ]},
+    # 71 — anxious overthinking
+    {"name": "overthinking_text", "lines": [
+        ("Anna", "He hasn't texted back.", ["anxious", "worried", "vulnerable"]),
+        ("Ben", "It's been an hour.", ["calm", "amused", "skeptical"]),
+        ("Anna", "He read it.", ["anxious", "dread", "nervous"]),
+        ("Ben", "People get busy.", ["calm", "hopeful", "affectionate"]),
+        ("Anna", "What if I said something wrong?", ["anxious", "worried", "vulnerable"]),
+        ("Ben", "You're spiraling.", ["calm", "concerned" if False else "worried", "affectionate"]),
+        ("Anna", "I know. I can't stop.", ["anxious", "tired", "vulnerable"]),
+    ]},
+    # 72 — proud but guilty
+    {"name": "won_over_friend", "lines": [
+        ("Ben", "I got the part.", ["proud", "excited", "guilty"]),
+        ("Anna", "That's amazing!", ["happy", "proud", "excited"]),
+        ("Ben", "Alex auditioned too.", ["guilty", "sad", "ashamed"]),
+        ("Anna", "Did they take it badly?", ["worried", "curious", "sad"]),
+        ("Ben", "They said they were happy for me.", ["guilty", "sad", "vulnerable"]),
+        ("Anna", "Maybe they meant it.", ["hopeful", "calm", "affectionate"]),
+        ("Ben", "I don't know how to enjoy this.", ["guilty", "confused", "sad"]),
+    ]},
+    # 73 — disgusted by behavior
+    {"name": "gossip", "lines": [
+        ("Anna", "Did you hear what she said about me?", ["angry", "hurt" if False else "sad", "disgusted"]),
+        ("Ben", "I did.", ["disgusted", "sad", "calm"]),
+        ("Anna", "After everything I did for her.", ["bitter", "angry", "disappointed"]),
+        ("Ben", "That's low.", ["disgusted", "contemptuous", "angry"]),
+        ("Anna", "I don't want to see her again.", ["angry", "determined", "sad"]),
+        ("Ben", "I don't blame you.", ["calm", "affectionate", "sad"]),
+    ]},
+    # 74 — fear of the dark / phobia
+    {"name": "power_outage", "lines": [
+        ("Anna", "Ben? Where are you?", ["panicked", "nervous", "dread"]),
+        ("Ben", "Right here.", ["calm", "reassuring" if False else "affectionate", "hopeful"]),
+        ("Anna", "I can't see anything.", ["panicked", "nervous", "vulnerable"]),
+        ("Ben", "Take my hand.", ["calm", "affectionate", "determined"]),
+        ("Anna", "I hate the dark.", ["nervous", "vulnerable", "ashamed"]),
+        ("Ben", "I know. I'm here.", ["affectionate", "calm", "hopeful"]),
+    ]},
+    # 75 — reluctant acceptance
+    {"name": "compromise", "lines": [
+        ("Ben", "We're not going to agree.", ["defeated", "tired", "calm"]),
+        ("Anna", "Then let's compromise.", ["determined", "hopeful", "calm"]),
+        ("Ben", "Fine. Half and half.", ["reluctant" if False else "defeated", "calm", "tired"]),
+        ("Anna", "That's all I'm asking.", ["relieved", "calm", "hopeful"]),
+        ("Ben", "You're impossible sometimes.", ["amused", "frustrated", "affectionate"]),
+        ("Anna", "But you love me.", ["amused", "happy", "affectionate"]),
+    ]},
+    # 76 — awestruck at talent
+    {"name": "heard_her_sing", "lines": [
+        ("Ben", "I didn't know you could sing like that.", ["awestruck", "surprised", "proud"]),
+        ("Anna", "I don't usually.", ["embarrassed", "happy", "vulnerable"]),
+        ("Ben", "Why not?", ["curious", "awestruck", "hopeful"]),
+        ("Anna", "I get nervous.", ["nervous", "embarrassed", "vulnerable"]),
+        ("Ben", "You shouldn't.", ["affectionate", "proud", "calm"]),
+        ("Anna", "You're just saying that.", ["embarrassed", "amused", "skeptical"]),
+        ("Ben", "I'm really not.", ["proud", "affectionate", "awestruck"]),
+    ]},
+    # 77 — homesick / lonely
+    {"name": "far_from_home", "lines": [
+        ("Anna", "I miss home.", ["lonely", "sad", "nostalgic"]),
+        ("Ben", "What do you miss most?", ["curious", "affectionate", "sad"]),
+        ("Anna", "The smell of my mom's kitchen.", ["nostalgic", "sad", "lonely"]),
+        ("Ben", "We could call her.", ["hopeful", "affectionate", "calm"]),
+        ("Anna", "It's not the same.", ["sad", "lonely", "bitter"]),
+        ("Ben", "No. It isn't.", ["sad", "affectionate", "calm"]),
+    ]},
+    # 78 — frustrated with technology
+    {"name": "computer_broke", "lines": [
+        ("Ben", "The laptop died.", ["frustrated", "angry", "panicked"]),
+        ("Anna", "Again?", ["surprised", "frustrated", "skeptical"]),
+        ("Ben", "I lost three hours of work.", ["frustrated", "angry", "defeated"]),
+        ("Anna", "Did you save?", ["curious", "worried", "nervous"]),
+        ("Ben", "I thought it autosaved.", ["frustrated", "defeated", "bitter"]),
+        ("Anna", "I'm sorry.", ["sad", "affectionate", "apologetic"]),
+        ("Ben", "I want to throw it out the window.", ["angry", "frustrated", "amused"]),
+    ]},
+    # 79 — curious / skeptical questioning
+    {"name": "doubtful_claim", "lines": [
+        ("Ben", "I read that you can live on just potatoes.", ["curious", "skeptical", "hopeful"]),
+        ("Anna", "That's definitely not true.", ["skeptical", "amused", "calm"]),
+        ("Ben", "They did it in a study.", ["skeptical", "curious", "stubborn"]),
+        ("Anna", "What study?", ["skeptical", "curious", "amused"]),
+        ("Ben", "I don't remember.", ["embarrassed", "amused", "defensive"]),
+        ("Anna", "Of course you don't.", ["amused", "skeptical", "affectionate"]),
+    ]},
+    # 80 — vulnerable / asking for help
+    {"name": "asking_help", "lines": [
+        ("Anna", "Can I ask you something?", ["vulnerable", "nervous", "hopeful"]),
+        ("Ben", "Always.", ["affectionate", "calm", "hopeful"]),
+        ("Anna", "I think I need help.", ["vulnerable", "ashamed", "nervous"]),
+        ("Ben", "With what?", ["worried", "calm", "affectionate"]),
+        ("Anna", "Everything feels heavy.", ["overwhelmed", "vulnerable", "sad"]),
+        ("Ben", "Okay. I'm here.", ["calm", "affectionate", "determined"]),
+        ("Anna", "Thank you.", ["grateful", "relieved", "vulnerable"]),
+    ]},
 ]
 
 def build_dialogue(scene, emotions, rng):
@@ -439,4 +833,4 @@ def main(out_dir="dialogue_batch", num_files=50, seed=42):
     print(f"Wrote {num_files} files to {out_dir}/")
 
 if __name__ == "__main__":
-    main(num_files=100)
+    main(num_files=200)

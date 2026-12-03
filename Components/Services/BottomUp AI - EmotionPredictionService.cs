@@ -1,4 +1,4 @@
-using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 
 namespace StoryGameTools.Components.Services
@@ -7,17 +7,70 @@ namespace StoryGameTools.Components.Services
     // predicts the emotion tag for a new line of dialogue text, no character info used.
     public class EmotionPredictorService
     {
+        private const int ModelVersion = 1;
+        private const string ModelFileName = "emotion-predictor-model.json";
+        private readonly ProjectService _projectService;
+        private readonly string _legacyAppDataModelPath = Path.Combine(FileSystem.AppDataDirectory, ModelFileName);
+        private readonly string? _legacyApplicationModelPath = ResolveLegacyApplicationModelPath();
+        private readonly string _migrationMarkerPath = Path.Combine(FileSystem.AppDataDirectory, "emotion-predictor-model-migrated");
         private readonly TfidfVectorizer _vectorizer = new();
         private readonly SoftmaxClassifier _classifier = new();
         private bool _isTrained;
 
+        public EmotionPredictorService(ProjectService projectService)
+        {
+            _projectService = projectService;
+        }
+
         public int ExampleCount { get; private set; }
+        public int TrainingFileCount { get; private set; }
+        public bool IsTrained => _isTrained;
         public IReadOnlyList<string> Classes => _classifier.Classes;
 
+        public bool LoadSavedModel()
+        {
+            ResetModel();
+            var projectModelPath = GetActiveProjectModelPath();
+            if (projectModelPath is null)
+                return false;
+
+            var sourcePath = File.Exists(projectModelPath)
+                ? projectModelPath
+                : GetLegacyModelPath();
+            if (sourcePath is null)
+                return false;
+
+            var json = File.ReadAllText(sourcePath);
+            var model = JsonSerializer.Deserialize<PersistedModel>(json)
+                ?? throw new InvalidDataException("The saved emotion model is empty or invalid.");
+
+            ValidateModel(model);
+            if (!string.Equals(sourcePath, projectModelPath, StringComparison.OrdinalIgnoreCase))
+            {
+                SaveModelAtPath(projectModelPath, JsonSerializer.Serialize(model, new JsonSerializerOptions { WriteIndented = true }));
+                File.WriteAllText(_migrationMarkerPath, Path.GetFullPath(projectModelPath));
+            }
+            else if (GetLegacyModelPath() is not null)
+            {
+                File.WriteAllText(_migrationMarkerPath, Path.GetFullPath(projectModelPath));
+            }
+
+            _vectorizer.Load(model.Vocabulary!, model.Idf!);
+            _classifier.Load(model.Classes!, model.Weights!, model.Bias!);
+            ExampleCount = model.ExampleCount;
+            TrainingFileCount = model.TrainingFileCount;
+            _isTrained = true;
+
+            return true;
+        }
+
         // Pulls (text, emotion) pairs out of every file via ScriptParserService, then fits
-        // the vectorizer and classifier on that combined set.
+        // the vectorizer and classifier on that combined set, replacing any previous model.
         public void Train(List<ScriptFile> files, ScriptParserService parser)
         {
+            if (GetActiveProjectModelPath() is null)
+                throw new InvalidOperationException("Open or create a project before training so the model can be saved with it.");
+
             var examples = new List<(string Text, string Emotion)>();
             foreach (var file in files)
                 examples.AddRange(parser.ExtractTrainingExamples(file.InputText));
@@ -33,7 +86,9 @@ namespace StoryGameTools.Components.Services
             _classifier.Train(featureVectors, labels);
 
             ExampleCount = examples.Count;
+            TrainingFileCount = files.Count;
             _isTrained = true;
+            SaveModel();
         }
 
         public (string Emotion, double Confidence) Predict(string dialogueText)
@@ -56,6 +111,127 @@ namespace StoryGameTools.Components.Services
                 throw new InvalidOperationException("Call Train before Predict.");
         }
 
+        private void SaveModel()
+        {
+            var modelPath = GetActiveProjectModelPath()
+                ?? throw new InvalidOperationException("Open or create a project before saving an emotion model.");
+            var model = new PersistedModel
+            {
+                Version = ModelVersion,
+                ExampleCount = ExampleCount,
+                TrainingFileCount = TrainingFileCount,
+                Vocabulary = _vectorizer.ExportVocabulary(),
+                Idf = _vectorizer.ExportIdf(),
+                Classes = _classifier.ExportClasses(),
+                Weights = _classifier.ExportWeights(),
+                Bias = _classifier.ExportBias()
+            };
+            var json = JsonSerializer.Serialize(model, new JsonSerializerOptions { WriteIndented = true });
+            SaveModelAtPath(modelPath, json);
+        }
+
+        private static void SaveModelAtPath(string modelPath, string json)
+        {
+            var modelDirectory = Path.GetDirectoryName(modelPath)
+                ?? throw new InvalidOperationException("The emotion model path has no parent directory.");
+            Directory.CreateDirectory(modelDirectory);
+            var temporaryPath = $"{modelPath}.{Guid.NewGuid():N}.tmp";
+
+            try
+            {
+                File.WriteAllText(temporaryPath, json);
+                File.Move(temporaryPath, modelPath, overwrite: true);
+            }
+            finally
+            {
+                if (File.Exists(temporaryPath))
+                    File.Delete(temporaryPath);
+            }
+        }
+
+        private string? GetActiveProjectModelPath()
+        {
+            return _projectService.GetProjectPath(ModelFileName);
+        }
+
+        private string? GetLegacyModelPath()
+        {
+            if (File.Exists(_migrationMarkerPath))
+                return null;
+
+            if (File.Exists(_legacyAppDataModelPath))
+                return _legacyAppDataModelPath;
+
+            return _legacyApplicationModelPath is not null && File.Exists(_legacyApplicationModelPath)
+                ? _legacyApplicationModelPath
+                : null;
+        }
+
+        private static string? ResolveLegacyApplicationModelPath()
+        {
+            for (DirectoryInfo? directory = new(AppContext.BaseDirectory);
+                 directory is not null;
+                 directory = directory.Parent)
+            {
+                if (File.Exists(Path.Combine(directory.FullName, "StoryGameTools.csproj")))
+                    return Path.Combine(directory.FullName, "Data", ModelFileName);
+            }
+
+            return null;
+        }
+
+        private void ResetModel()
+        {
+            _vectorizer.Reset();
+            _classifier.Reset();
+            ExampleCount = 0;
+            TrainingFileCount = 0;
+            _isTrained = false;
+        }
+
+        private static void ValidateModel(PersistedModel model)
+        {
+            if (model.Version != ModelVersion)
+                throw new InvalidDataException($"Unsupported saved emotion model version: {model.Version}.");
+
+            if (model.ExampleCount <= 0 || model.TrainingFileCount <= 0
+                || model.Vocabulary is null || model.Idf is null
+                || model.Classes is null || model.Classes.Count == 0
+                || model.Weights is null || model.Bias is null)
+                throw new InvalidDataException("The saved emotion model is incomplete.");
+
+            var featureCount = model.Vocabulary.Count;
+            if (model.Vocabulary.Values.Distinct().Count() != featureCount
+                || model.Vocabulary.Values.Any(index => index < 0 || index >= featureCount)
+                || model.Idf.Length != featureCount
+                || model.Idf.Any(value => !double.IsFinite(value))
+                || model.Classes.Any(string.IsNullOrWhiteSpace)
+                || model.Classes.Distinct(StringComparer.Ordinal).Count() != model.Classes.Count
+                || model.Weights.Length != model.Classes.Count
+                || model.Weights.Any(weights => weights is null
+                    || weights.Length != featureCount
+                    || weights.Any(value => !double.IsFinite(value)))
+                || model.Bias.Length != model.Classes.Count
+                || model.Bias.Any(value => !double.IsFinite(value)))
+                throw new InvalidDataException("The saved emotion model contains inconsistent data.");
+        }
+
+        private sealed class PersistedModel
+        {
+            public PersistedModel()
+            {
+            }
+
+            public int Version { get; set; }
+            public int ExampleCount { get; set; }
+            public int TrainingFileCount { get; set; }
+            public Dictionary<string, int>? Vocabulary { get; set; }
+            public double[]? Idf { get; set; }
+            public List<string>? Classes { get; set; }
+            public double[][]? Weights { get; set; }
+            public double[]? Bias { get; set; }
+        }
+
         // Builds a fixed vocabulary from a training corpus and converts text into
         // L2-normalized TF-IDF vectors against that vocabulary. Implementation detail of
         // EmotionPredictorService — nothing outside this file needs it directly.
@@ -67,6 +243,23 @@ namespace StoryGameTools.Components.Services
             private double[] _idf = Array.Empty<double>();
 
             public int VocabularySize => _vocabulary.Count;
+
+            public Dictionary<string, int> ExportVocabulary() => new(_vocabulary);
+            public double[] ExportIdf() => _idf.ToArray();
+
+            public void Reset()
+            {
+                _vocabulary.Clear();
+                _idf = Array.Empty<double>();
+            }
+
+            public void Load(Dictionary<string, int> vocabulary, double[] idf)
+            {
+                _vocabulary.Clear();
+                foreach (var (token, index) in vocabulary)
+                    _vocabulary[token] = index;
+                _idf = idf.ToArray();
+            }
 
             public List<string> Tokenize(string text)
             {
@@ -148,6 +341,24 @@ namespace StoryGameTools.Components.Services
             private List<string> _classes = new();
 
             public IReadOnlyList<string> Classes => _classes;
+
+            public List<string> ExportClasses() => _classes.ToList();
+            public double[][] ExportWeights() => _weights.Select(weights => weights.ToArray()).ToArray();
+            public double[] ExportBias() => _bias.ToArray();
+
+            public void Reset()
+            {
+                _classes.Clear();
+                _weights = Array.Empty<double[]>();
+                _bias = Array.Empty<double>();
+            }
+
+            public void Load(List<string> classes, double[][] weights, double[] bias)
+            {
+                _classes = classes.ToList();
+                _weights = weights.Select(row => row.ToArray()).ToArray();
+                _bias = bias.ToArray();
+            }
 
             public void Train(double[][] features, string[] labels, int epochs = 200, double learningRate = 0.1, double l2 = 0.0001)
             {

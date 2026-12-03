@@ -10,6 +10,14 @@ namespace StoryGameTools.Components.Services
         private static readonly Regex AutoLineRegex = new(@"^#\s*auto\s+(start|stop|end)\s*$", RegexOptions.IgnoreCase); // regex for finding when text should start/stop auto-continuing without player interaction
         private static readonly Regex ActionTagRegex = new(@"^\s*action\s*:", RegexOptions.IgnoreCase); // regex for finding tags where an action occurs (used to differentiate between character actions and emotion tags)
 
+        private readonly EmotionAnalyserService _emotionAnalyser;
+
+        public ScriptParserService(EmotionAnalyserService lexicon)
+        {
+            _emotionAnalyser = lexicon;
+        }
+
+
         // Parses every script file and stores its generated Ink output and warnings.
         public async Task ParseAllAsync(List<ScriptFile> files, CharacterDatabase db)
         {
@@ -104,13 +112,16 @@ namespace StoryGameTools.Components.Services
                 bool hasDialogueText = !string.IsNullOrWhiteSpace(dialogueText);
                 string? inlineTag = null;
                 string? trailingComment = null;
+
                 if (hasTag)
                 {
                     (inlineTag, trailingComment) = SplitTagAndComment(tagMatch.Groups[1].Value);
                     if (trailingComment != null)
                         dialogueText = hasDialogueText ? $"{dialogueText} {trailingComment}" : trailingComment;
                 }
+
                 bool hasEmotionTag = inlineTag != null && IsEmotionTag(inlineTag);
+
                 if (!hasEmotionTag)
                     inlineTag = null;
 
@@ -133,6 +144,7 @@ namespace StoryGameTools.Components.Services
                 }
 
                 string? tagContent;
+
                 if (pendingTag != null)
                 {
                     // An inline tag takes precedence when both it and a deferred tag apply.
@@ -161,6 +173,20 @@ namespace StoryGameTools.Components.Services
                 if (tagContent != null)
                     EmitEmotionCall(currentCharacter, tagContent, db, result.Warnings, lineNum, output);
 
+                if (tagContent != null && dialogueText.Length > 0)
+                {
+                    var firstEmotionInTag = tagContent.Split(',')[0];  // some tags contain multiple emotions as part of a planned feature around emotion swapping mid line
+
+                    var inferredTone = _emotionAnalyser.InferTone(dialogueText);
+                    var inferredTagTone = _emotionAnalyser.InferTone(firstEmotionInTag);
+
+                    if (inferredTone != null && inferredTagTone != null && !string.Equals(inferredTone, inferredTagTone, StringComparison.OrdinalIgnoreCase))
+                    {
+                        result.Warnings.Add(
+                            $"Line {lineNum}: dialogue wording suggests the tone is '{inferredTone}' but the tag tone is '{inferredTagTone}'. Actual tag is '{firstEmotionInTag}'.");
+                    }
+                }
+                                
                 expectingEmotionTag = false;
                 output.AppendLine(dialogueText);
             }
@@ -272,7 +298,14 @@ namespace StoryGameTools.Components.Services
         // Used for BottomUp AI emotion prediction service. Extracts pure dialogue text from a script (along with emotion tags, which are stored seperately)
         public List<(string Text, string Emotion)> ExtractTrainingExamples(string scriptText)
         {
-            var examples = new List<(string Text, string Emotion)>();
+            return ExtractTrainingExamplesWithLineNumbers(scriptText)
+                .Select(example => (example.Text, example.Emotion))
+                .ToList();
+        }
+
+        public List<(int LineNumber, string Text, string Emotion)> ExtractTrainingExamplesWithLineNumbers(string scriptText)
+        {
+            var examples = new List<(int LineNumber, string Text, string Emotion)>();
             var lines = scriptText.Replace("\r\n", "\n").Split('\n');
 
             string? pendingTag = null;
@@ -280,8 +313,9 @@ namespace StoryGameTools.Components.Services
             bool expectingEmotionTag = false;
             bool inCharacterBlock = false;
 
-            foreach (var rawLine in lines)
+            for (var lineIndex = 0; lineIndex < lines.Length; lineIndex++)
             {
+                var rawLine = lines[lineIndex];
                 var line = rawLine.TrimEnd();
                 var trimmed = line.Trim();
 
@@ -340,7 +374,7 @@ namespace StoryGameTools.Components.Services
                 expectingEmotionTag = false;
 
                 if (dialogueText.Length > 0 && currentEmotion != null)
-                    examples.Add((dialogueText, currentEmotion));
+                    examples.Add((lineIndex + 1, dialogueText, currentEmotion));
             }
 
             return examples;

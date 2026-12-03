@@ -50,6 +50,19 @@
         </div>
     }
 
+    @if (_missingEmotionErrors.Any())
+    {
+        <div class="emotion-errors-panel">
+            <div class="emotion-errors-heading">Emotion errors</div>
+            @foreach (var (fileName, error) in _missingEmotionErrors)
+            {
+                <div class="emotion-error-item">
+                    <strong>@fileName:</strong> @error
+                </div>
+            }
+        </div>
+    }
+
     <div class="drop-zone @(_isDragging ? "dragging" : "")"
         @ref="_dropZone"
         @ondragover:preventDefault
@@ -97,6 +110,7 @@
 @code {
     private List<ScriptFile> _files = new();
     private List<(string FileName, string Warning)> _allWarnings = new();
+    private List<(string FileName, string Error)> _missingEmotionErrors = new();
     private bool _isDragging = false;
     private string? _saveConfirmation;
     private string? _emotionSyncConfirmation;
@@ -142,14 +156,25 @@
     private async Task ConvertAll()
     {
         _allWarnings.Clear();
+        _missingEmotionErrors.Clear();
         var db = await CharacterDb.LoadAsync();
         await ParserService.ParseAllAsync(_files, db);
 
-        // Flatten all warnings across files for the warnings panel
+        // Keep missing-character emotion diagnostics separate from other warnings.
         foreach (var file in _files)
             foreach (var w in file.Warnings)
-                _allWarnings.Add((file.FileName, w));
+            {
+                if (IsMissingEmotionError(w))
+                    _missingEmotionErrors.Add((file.FileName, w));
+                else
+                    _allWarnings.Add((file.FileName, w));
+            }
     }
+
+    private static bool IsMissingEmotionError(string message) =>
+        message.Contains(": emotion '", StringComparison.Ordinal) &&
+        message.Contains("' not found for character '", StringComparison.Ordinal) &&
+        message.EndsWith("'.", StringComparison.Ordinal);
 
     private async Task SaveAll()
     {
@@ -210,6 +235,7 @@
     {
         _files.Remove(file);
         _allWarnings.RemoveAll(w => w.FileName == file.FileName);
+        _missingEmotionErrors.RemoveAll(e => e.FileName == file.FileName);
     }
 
     public void Dispose()

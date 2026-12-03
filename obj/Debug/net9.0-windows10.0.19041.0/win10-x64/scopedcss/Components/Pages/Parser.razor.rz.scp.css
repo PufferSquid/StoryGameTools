@@ -33,6 +33,27 @@
     margin-top: 0.25rem;
 }
 
+.emotion-errors-panel[b-j4348gnrme] {
+    background: #2a1a1a;
+    border: 1px solid #a33b3b;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: #ffd6d6;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.emotion-errors-heading[b-j4348gnrme] {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.emotion-error-item + .emotion-error-item[b-j4348gnrme] {
+    margin-top: 0.25rem;
+}
+
 .drop-zone[b-j4348gnrme] {
     flex: 1;
     border: 2px dashed #333;

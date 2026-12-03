@@ -17,3 +17,33 @@ td[b-31h8zwqs2k] {
     max-width: 32rem;
     overflow-wrap: anywhere;
 }
+
+.columns[b-31h8zwqs2k] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.column h3[b-31h8zwqs2k] {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-bottom: 0.75rem;
+}
+
+.script-text[b-31h8zwqs2k] {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 300px;
+    padding: 0.75rem;
+    resize: vertical;
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+@media (max-width: 640px) {
+    .columns[b-31h8zwqs2k] {
+        grid-template-columns: 1fr;
+    }
+}

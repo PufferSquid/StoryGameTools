@@ -1,17 +1,27 @@
 @page "/emotion-tag-predictor"
 @using Microsoft.AspNetCore.Components.Forms
 @using StoryGameTools.Components.Services
+@using System.Text.Json
 @inject ScriptParserService ScriptParser
 @inject EmotionPredictorService EmotionPredictor
+@inject ProjectService ProjectService
 @inject IJSRuntime JS
 @implements IDisposable
 
 <h3>Emotion Tag Trainer</h3>
 
+
 <section class="mb-4">
     <h4>Training data</h4>
+    <p>Models are saved as <code>emotion-predictor-model.json</code> in the active project's root folder.</p>
+    
+    @if (!string.IsNullOrEmpty(_modelLoadMessage))
+    {
+        <p role="status">@_modelLoadMessage</p>
+    }
+
     <p>Select or drop a folder containing .txt training files.</p>
-    <InputFile OnChange="OnFolderSelected" webkitdirectory multiple />
+    <InputFile OnChange="OnFolderSelected" webkitdirectory multiple disabled="@(ProjectService.ActiveProjectPath is null)" />
     <div class="drop-zone @(_trainingIsDragging ? "dragging" : "")"
          @ref="_trainingDropZone"
          @ondragover:preventDefault
@@ -23,7 +33,7 @@
 
 @if (_isTraining)
 {
-    <p>Training on @_loadedFileCount file(s)...</p>
+    <p>Training on @_loadedFileCount file(s). Please wait...</p>
 }
 else if (_isTrained)
 {
@@ -83,6 +93,33 @@ else if (_isTrained)
 @if (_isTrained)
 {
     <hr />
+    @if (_predictionFiles.Count > 0)
+    {
+        <div class="columns">
+            <div class="column">
+                <h3>Before</h3>
+                @foreach (var file in _predictionFiles)
+                {
+                    <div class="script-block">
+                        <div class="script-block-header">@file.FileName</div>
+                        <textarea class="script-text" value="@file.InputText" readonly rows="10"></textarea>
+                    </div>
+                }
+            </div>
+            <div class="column">
+                <h3>After</h3>
+                @foreach (var file in _predictionFiles)
+                {
+                    <div class="script-block">
+                        <div class="script-block-header">@file.FileName</div>
+                        <textarea class="script-text" value="@file.OutputText" readonly rows="10"
+                                  placeholder="Select Predict file lines to generate tags."></textarea>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
     <h4>Try a prediction</h4>
     <textarea @bind="_testText" @bind:event="oninput" rows="3" style="width:100%" placeholder="Type a line of dialogue..."></textarea>
     <button class="btn btn-primary" @onclick="RunPrediction" disabled="@string.IsNullOrWhiteSpace(_testText)">Predict</button>
@@ -117,6 +154,7 @@ else if (_isTrained)
     private bool _trainingIsDragging;
     private bool _predictionIsDragging;
     private string? _errorMessage;
+    private string? _modelLoadMessage;
 
     private ElementReference _trainingDropZone;
     private ElementReference _predictionDropZone;
@@ -129,6 +167,47 @@ else if (_isTrained)
     private string? _predictedEmotion;
     private double _predictedConfidence;
     private IReadOnlyDictionary<string, double> _distribution = new Dictionary<string, double>();
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        ProjectService.ActiveProjectChanged += OnActiveProjectChanged;
+        LoadModelForActiveProject();
+    }
+
+    private void OnActiveProjectChanged()
+    {
+        _predictionFiles.Clear();
+        _filePredictions.Clear();
+        _predictedEmotion = null;
+        LoadModelForActiveProject();
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    private void LoadModelForActiveProject()
+    {
+        _modelLoadMessage = null;
+        _errorMessage = null;
+        try
+        {
+            var loadedSavedModel = EmotionPredictor.LoadSavedModel();
+            _isTrained = EmotionPredictor.IsTrained;
+            _loadedFileCount = EmotionPredictor.TrainingFileCount;
+            if (ProjectService.ActiveProjectPath is null)
+            {
+                _modelLoadMessage = "Open or create a project to train and save an emotion model.";
+            }
+            else if (loadedSavedModel)
+            {
+                var fileLabel = _loadedFileCount == 1 ? "file" : "files";
+                _modelLoadMessage = $"Loaded an existing model already trained on {_loadedFileCount} {fileLabel}.";
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
+        {
+            _errorMessage = $"Could not load the saved emotion model: {ex.Message}";
+        }
+    }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -181,9 +260,15 @@ else if (_isTrained)
     private async Task TrainOnFilesAsync(List<ScriptFile> files)
     {
         _errorMessage = null;
-        _isTrained = false;
         _predictedEmotion = null;
         _filePredictions.Clear();
+
+        if (ProjectService.ActiveProjectPath is null)
+        {
+            _errorMessage = "Open or create a project before training an emotion model.";
+            return;
+        }
+
         _loadedFileCount = files.Count;
 
         if (files.Count == 0)
@@ -198,10 +283,13 @@ else if (_isTrained)
         {
             await Task.Run(() => EmotionPredictor.Train(files, ScriptParser));
             _isTrained = true;
+            _modelLoadMessage = null;
         }
         catch (Exception ex)
         {
             _errorMessage = $"Training failed: {ex.Message}";
+            _isTrained = EmotionPredictor.IsTrained;
+            _loadedFileCount = EmotionPredictor.TrainingFileCount;
         }
         finally
         {
@@ -256,24 +344,37 @@ else if (_isTrained)
     private void AddPredictionFile(string name, string text)
     {
         if (_predictionFiles.All(file => !string.Equals(file.FileName, name, StringComparison.OrdinalIgnoreCase)))
+        {
             _predictionFiles.Add(new ScriptFile { FileName = name, InputText = text });
+            _filePredictions.Clear();
+            foreach (var file in _predictionFiles)
+                file.OutputText = null;
+        }
     }
 
     private void PredictFiles()
     {
         _errorMessage = null;
         _filePredictions.Clear();
+        foreach (var file in _predictionFiles)
+            file.OutputText = null;
+
         _isPredictingFiles = true;
         try
         {
             foreach (var file in _predictionFiles)
             {
-                var dialogueLines = ScriptParser.ExtractTrainingExamples(file.InputText);
-                foreach (var (text, _) in dialogueLines)
+                var dialogueLines = ScriptParser.ExtractTrainingExamplesWithLineNumbers(file.InputText);
+                var outputLines = file.InputText.Replace("\r\n", "\n").Split('\n');
+                foreach (var dialogueLine in dialogueLines)
                 {
-                    var (emotion, confidence) = EmotionPredictor.Predict(text);
-                    _filePredictions.Add(new FilePrediction(file.FileName, text, emotion, confidence));
+                    var (emotion, confidence) = EmotionPredictor.Predict(dialogueLine.Text);
+                    _filePredictions.Add(new FilePrediction(file.FileName, dialogueLine.Text, emotion, confidence));
+                    var lineIndex = dialogueLine.LineNumber - 1;
+                    outputLines[lineIndex] = AddEmotionTag(outputLines[lineIndex], emotion);
                 }
+
+                file.OutputText = string.Join(Environment.NewLine, outputLines);
             }
 
             if (_filePredictions.Count == 0)
@@ -300,8 +401,20 @@ else if (_isTrained)
         _distribution = EmotionPredictor.PredictDistribution(_testText);
     }
 
+    private static string AddEmotionTag(string line, string emotion)
+    {
+        var tagIndex = line.IndexOf('#');
+        if (tagIndex < 0)
+            return $"{line} #{emotion}";
+
+        var commentIndex = line.IndexOf("//", tagIndex, StringComparison.Ordinal);
+        var trailingComment = commentIndex >= 0 ? $" {line[commentIndex..]}" : string.Empty;
+        return $"{line[..tagIndex].TrimEnd()} #{emotion}{trailingComment}";
+    }
+
     public void Dispose()
     {
+        ProjectService.ActiveProjectChanged -= OnActiveProjectChanged;
         _dotNetRef?.Dispose();
     }
 
