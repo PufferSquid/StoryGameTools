@@ -16,7 +16,7 @@ namespace StoryGameTools.Components.Services
             ["happy"] = new()
             {
                 "happy", "great", "glad", "yay", "love", "awesome", "wonderful", "very happy",
-                "fine", "really fine", "absolutely fine", "exciting", "really exciting"
+                "fine", "really fine", "absolutely fine", "exciting", "really exciting", "best"
             },
 
             ["angry"] = new()
@@ -51,13 +51,13 @@ namespace StoryGameTools.Components.Services
                 var word = tokens[i];
                 var precededByNegation = i > 0 && NegationWords.Contains(tokens[i - 1]);
 
-                foreach (var (emotion, words) in Lexicon)
+                foreach (var (tone, words) in Lexicon)
                 {
                     if (!words.Contains(word)) continue;
-                    scores.TryGetValue(emotion, out var current);
+                    scores.TryGetValue(tone, out var current);
 
                     // negation flips a hit into the opposite direction by just discarding it
-                    scores[emotion] = current + (precededByNegation ? -1 : 1);
+                    scores[tone] = current + (precededByNegation ? -1 : 1);
                 }
             }
 

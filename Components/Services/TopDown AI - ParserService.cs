@@ -109,6 +109,7 @@ namespace StoryGameTools.Components.Services
                 var tagMatch = EmotionTagRegex.Match(line);
                 bool hasTag = tagMatch.Success;
                 string dialogueText = hasTag ? line[..tagMatch.Index].TrimEnd() : line;
+                string dialogueForAnalysis = dialogueText;
                 bool hasDialogueText = !string.IsNullOrWhiteSpace(dialogueText);
                 string? inlineTag = null;
                 string? trailingComment = null;
@@ -177,7 +178,7 @@ namespace StoryGameTools.Components.Services
                 {
                     var firstEmotionInTag = tagContent.Split(',')[0];  // some tags contain multiple emotions as part of a planned feature around emotion swapping mid line
 
-                    var inferredTone = _emotionAnalyser.InferTone(dialogueText);
+                    var inferredTone = _emotionAnalyser.InferTone(dialogueForAnalysis);
                     var inferredTagTone = _emotionAnalyser.InferTone(firstEmotionInTag);
 
                     if (inferredTone != null && inferredTagTone != null && !string.Equals(inferredTone, inferredTagTone, StringComparison.OrdinalIgnoreCase))
