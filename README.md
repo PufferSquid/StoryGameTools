@@ -1,6 +1,6 @@
 # Story Tools \- Design Doc
 
-A single .exe application hosting modules that convert "creative" story content into a format usable by Ink [ink \- inkle's narrative scripting language](https://www.inklestudios.com/ink/).
+A locally run Blazor Application running on .NET 9. Featuring modules that convert "creative" story content into a format usable by Ink [ink \- inkle's narrative scripting language](https://www.inklestudios.com/ink/).
 
 Ink is a programming language for writers, and features for loops, functions, variables, ect… and it has integration with the Unity Engine.&nbsp;
 
