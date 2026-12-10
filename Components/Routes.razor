@@ -6,6 +6,9 @@
         </AppInitializer>
     </Found>
     <NotFound>
-        <p>Page not found.</p>
+        <LayoutView Layout="@typeof(Layout.MainLayout)">
+            <h1>Page not found</h1>
+            <NavLink href="/" class="btn btn-primary">Back to dashboard</NavLink>
+        </LayoutView>
     </NotFound>
 </Router>

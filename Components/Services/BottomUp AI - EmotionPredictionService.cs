@@ -3,8 +3,8 @@ using System.Text.RegularExpressions;
 
 namespace StoryGameTools.Components.Services
 {
-    // Trains a TF-IDF + softmax-regression model on your existing script files and
-    // predicts the emotion tag for a new line of dialogue text, no character info used.
+    // Trains a TF-IDF + softmax-regression model on training script files and
+    // predicts the emotion tag for a new line of dialogue text
     public class EmotionPredictorService
     {
         private const int ModelVersion = 1;
@@ -288,7 +288,7 @@ namespace StoryGameTools.Components.Services
                 foreach (var token in documentFrequency.Keys.OrderBy(t => t, StringComparer.Ordinal))
                     _vocabulary[token] = _vocabulary.Count;
 
-                _idf = new double[_vocabulary.Count];
+                _idf = new double[_vocabulary.Count];  // inverse document frequency
                 foreach (var (token, index) in _vocabulary)
                 {
                     // Smoothed IDF (log((n+1)/(df+1)) + 1) keeps every weight positive and avoids
@@ -298,7 +298,7 @@ namespace StoryGameTools.Components.Services
             }
 
             // Converts a single piece of text into a TF-IDF vector using the fitted vocabulary.
-            // Tokens not seen during Fit are ignored — they contribute no signal at inference time.
+            // Tokens not seen during Fit are ignored
             public double[] Transform(string document)
             {
                 var vector = new double[_vocabulary.Count];
@@ -385,7 +385,7 @@ namespace StoryGameTools.Components.Services
                 {
                     Shuffle(order, rng);
 
-                    foreach (var i in order)
+                    foreach (var i in order) // for each "document" in training data (shuffled)
                     {
                         var x = features[i];
                         int trueClass = classIndex[labels[i]];
@@ -393,8 +393,6 @@ namespace StoryGameTools.Components.Services
 
                         for (int c = 0; c < classCount; c++)
                         {
-                            // Gradient of cross-entropy loss w.r.t. this class's score:
-                            // predicted probability minus 1 for the true class, minus 0 otherwise.
                             double gradCoefficient = probabilities[c] - (c == trueClass ? 1.0 : 0.0);
                             var weights = _weights[c];
 
@@ -442,7 +440,7 @@ namespace StoryGameTools.Components.Services
                     double score = _bias[c];
                     var weights = _weights[c];
                     for (int f = 0; f < x.Length; f++)
-                        score += weights[f] * x[f];
+                        score += weights[f] * x[f]; // x are the input vectors
                     scores[c] = score;
                 }
 
@@ -465,37 +463,5 @@ namespace StoryGameTools.Components.Services
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 

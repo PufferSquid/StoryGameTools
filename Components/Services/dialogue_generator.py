@@ -11,7 +11,6 @@ EMOTIONS = [
     "disappointed", "grateful", "proud", "embarrassed", "nervous",
     "relieved", "frustrated", "calm", "amused", "worried", "affectionate",
     "defensive", "apologetic", "determined", "skeptical", "lonely", "content",
-
     "disgusted", "ashamed", "guilty", "jealous", "envious", "overwhelmed",
     "panicked", "dread", "regretful", "bitter", "contemptuous", "awestruck",
     "nostalgic", "indifferent", "defeated", "stubborn", "suspicious",

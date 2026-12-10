@@ -1,0 +1,6 @@
+ProjectPath=C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\StoryGameTools.csproj
+TargetFramework=net9.0-windows10.0.19041.0
+Configuration=Debug
+RuntimeIdentifier=win10-x64
+MauiWorkloadVersion=9.0.120
+DebugSymbols=true

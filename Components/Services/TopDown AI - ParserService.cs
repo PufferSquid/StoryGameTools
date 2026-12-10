@@ -176,7 +176,9 @@ namespace StoryGameTools.Components.Services
 
                 if (tagContent != null && dialogueText.Length > 0)
                 {
-                    var firstEmotionInTag = tagContent.Split(',')[0];  // some tags contain multiple emotions as part of a planned feature around emotion swapping mid line
+                    // some tags contain multiple emotions as part of a planned feature around emotion swapping mid line
+                    // so just get the first emotion (can be updated later to handle multiple emotion tags in one line)
+                    var firstEmotionInTag = tagContent.Split(',')[0];  
 
                     var inferredTone = _emotionAnalyser.InferTone(dialogueForAnalysis);
                     var inferredTagTone = _emotionAnalyser.InferTone(firstEmotionInTag);
@@ -184,7 +186,7 @@ namespace StoryGameTools.Components.Services
                     if (inferredTone != null && inferredTagTone != null && !string.Equals(inferredTone, inferredTagTone, StringComparison.OrdinalIgnoreCase))
                     {
                         result.Warnings.Add(
-                            $"Line {lineNum}: dialogue wording suggests the tone is '{inferredTone}' but the tag tone is '{inferredTagTone}'. Actual tag is '{firstEmotionInTag}'.");
+                            $"Line {lineNum}: dialogue wording suggests the tone is '{inferredTone}' but the tag tone is '{inferredTagTone}'. Emotion tag is '{firstEmotionInTag}'.");
                     }
                 }
                                 
