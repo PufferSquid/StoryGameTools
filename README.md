@@ -289,6 +289,7 @@ The script preview should pull from the dialogue scripts in the output folder, a
 - Every single line that has a {ChangeCharacter} function above it, should have a small image of that characters icon directly above the text, with a slight space between each change of character. The characters.json should be used to find which image to use.
 - Every line that has a {{Swap}} function above it, should similarly have the characters icon above it. However, the image should swap between all of the images within the function on a loop, and the durations between swaps should be the values within the Swap function in seconds as well. The final emotion in the swap sequence should be displayed for a fixed 3 seconds. E.g. {Swap(Dan, happy, 2, sad,)} would result in the preview icon changing as follows: "dan_happy.png" -> wait 2 seconds, "dan_sad.png" -> wait 3 seconds -> repeat
 - {Swap2} function should work exactly the same as {Swap}, except there's one extra icon to display.
+- Above each line (but below the image), should display the character name, emotion, and any #action: tags
 
 
 
