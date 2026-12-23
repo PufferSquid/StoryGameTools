@@ -1,3 +1,5 @@
-2026/12/07-17:16:09.093 18f0 Reusing MANIFEST C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default\shared_proto_db\metadata/MANIFEST-000001
-2026/12/07-17:16:09.094 18f0 Recovering log #3
-2026/12/07-17:16:09.095 18f0 Reusing old log C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default\shared_proto_db\metadata/000003.log 
+2026/12/23-13:18:25.116 43ec Recovering log #7
+2026/12/23-13:18:25.117 43ec Level-0 table #9: started
+2026/12/23-13:18:25.121 43ec Level-0 table #9: 124 bytes OK
+2026/12/23-13:18:25.134 43ec Delete type=0 #7
+2026/12/23-13:18:25.134 43ec Delete type=3 #5

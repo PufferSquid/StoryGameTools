@@ -1,3 +1,13 @@
-2026/12/09-11:46:13.358 97e8 Reusing MANIFEST C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default\Site Characteristics Database/MANIFEST-000001
-2026/12/09-11:46:13.361 97e8 Recovering log #3
-2026/12/09-11:46:13.363 97e8 Reusing old log C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default\Site Characteristics Database/000003.log 
+2026/12/23-13:31:01.152 5220 Recovering log #10
+2026/12/23-13:31:01.153 5220 Level-0 table #12: started
+2026/12/23-13:31:01.155 5220 Level-0 table #12: 168 bytes OK
+2026/12/23-13:31:01.170 5220 Delete type=0 #10
+2026/12/23-13:31:01.170 5220 Delete type=3 #8
+2026/12/23-13:31:01.171 919c Compacting 4@0 + 0@1 files
+2026/12/23-13:31:01.174 919c Generated table #14@0: 2 keys, 197 bytes
+2026/12/23-13:31:01.174 919c Compacted 4@0 + 0@1 files => 197 bytes
+2026/12/23-13:31:01.176 919c compacted to: files[ 0 1 0 0 0 0 0 ]
+2026/12/23-13:31:01.177 919c Delete type=2 #3
+2026/12/23-13:31:01.177 919c Delete type=2 #6
+2026/12/23-13:31:01.177 919c Delete type=2 #9
+2026/12/23-13:31:01.177 919c Delete type=2 #12

@@ -1,3 +1,5 @@
-2026/12/07-17:16:09.079 8ca8 Reusing MANIFEST C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default\Site Characteristics Database/MANIFEST-000001
-2026/12/07-17:16:09.081 8ca8 Recovering log #3
-2026/12/07-17:16:09.082 8ca8 Reusing old log C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default\Site Characteristics Database/000003.log 
+2026/12/23-13:18:25.091 c2b0 Recovering log #7
+2026/12/23-13:18:25.091 c2b0 Level-0 table #9: started
+2026/12/23-13:18:25.095 c2b0 Level-0 table #9: 168 bytes OK
+2026/12/23-13:18:25.111 c2b0 Delete type=0 #7
+2026/12/23-13:18:25.111 c2b0 Delete type=3 #5

@@ -137,7 +137,7 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <FileLength>2654</FileLength>
-      <LastWriteTime>Sun, 29 Nov 2026 21:08:37 GMT</LastWriteTime>
+      <LastWriteTime>Thu, 10 Dec 2026 14:40:49 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\parserInterop.js'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\StoryGameTools.styles.css'))">
@@ -152,12 +152,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName>ScopedCss</AssetTraitName>
       <AssetTraitValue>ApplicationBundle</AssetTraitValue>
-      <Fingerprint>ysa4q48z6d</Fingerprint>
-      <Integrity>TsaC0CPlI2/+oDuyE2SJBBnHCNmsXlTiHCT/OTJlZbo=</Integrity>
+      <Fingerprint>brem126g4h</Fingerprint>
+      <Integrity>Nz21rxBL7qoMKvVf+a/mGOyyfaHlIEOQYrPcs6zdYu0=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>13381</FileLength>
-      <LastWriteTime>Wed, 02 Dec 2026 15:25:40 GMT</LastWriteTime>
+      <FileLength>17201</FileLength>
+      <LastWriteTime>Wed, 23 Dec 2026 13:29:46 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\StoryGameTools.styles.css'))</OriginalItemSpec>
     </StaticWebAsset>
   </ItemGroup>

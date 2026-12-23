@@ -1,30 +1,38 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\",
+  "WorkspaceRootPath": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|c:\\users\\user\\documents\\codeprojects\\storygametools\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|c:\\users\\user\\documents\\codeprojects\\storytools\\components\\pages\\preview.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|solutionrelative:components\\pages\\preview.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|c:\\users\\user\\documents\\codeprojects\\storytools\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|solutionrelative:components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|c:\\users\\user\\documents\\codeprojects\\storygametools\\components\\pages\\charactermanager.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|solutionrelative:components\\pages\\charactermanager.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|c:\\users\\user\\documents\\codeprojects\\storygametools\\components\\services\\appsettingsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|solutionrelative:components\\services\\appsettingsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|c:\\users\\user\\documents\\codeprojects\\storygametools\\components\\routes.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|c:\\users\\user\\documents\\codeprojects\\storytools\\components\\routes.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|solutionrelative:components\\routes.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|c:\\users\\user\\documents\\codeprojects\\storygametools\\components\\shared\\charactereditor.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|c:\\users\\user\\documents\\codeprojects\\storytools\\components\\pages\\charactermanager.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|solutionrelative:components\\pages\\charactermanager.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|c:\\users\\user\\documents\\codeprojects\\storytools\\components\\services\\appsettingsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|solutionrelative:components\\services\\appsettingsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|c:\\users\\user\\documents\\codeprojects\\storytools\\components\\shared\\charactereditor.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|solutionrelative:components\\shared\\charactereditor.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|c:\\users\\user\\documents\\codeprojects\\storygametools\\components\\services\\characterdatabaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|c:\\users\\user\\documents\\codeprojects\\storytools\\components\\services\\characterdatabaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|solutionrelative:components\\services\\characterdatabaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|c:\\users\\user\\documents\\codeprojects\\storytools\\components\\pages\\preview.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{52009542-CC60-41BA-A0F2-818FF834FDD0}|StoryGameTools.csproj|solutionrelative:components\\pages\\preview.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,7 +42,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -46,39 +54,51 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "CharacterManager.razor",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\Components\\Pages\\CharacterManager.razor",
-              "RelativeDocumentMoniker": "Components\\Pages\\CharacterManager.razor",
-              "ToolTip": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\Components\\Pages\\CharacterManager.razor",
-              "RelativeToolTip": "Components\\Pages\\CharacterManager.razor",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAswBkAAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-10-26T21:18:24.156Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "CharacterEditor.razor",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\Components\\Shared\\CharacterEditor.razor",
-              "RelativeDocumentMoniker": "Components\\Shared\\CharacterEditor.razor",
-              "ToolTip": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\Components\\Shared\\CharacterEditor.razor",
-              "RelativeToolTip": "Components\\Shared\\CharacterEditor.razor",
-              "ViewState": "AgIAAFEAAAAAAAAAAAAAAAkAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-10-26T21:20:14.889Z",
+              "DocumentIndex": 7,
+              "Title": "Preview.razor.css",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\Components\\Pages\\Preview.razor.css",
+              "RelativeDocumentMoniker": "Components\\Pages\\Preview.razor.css",
+              "ToolTip": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\Components\\Pages\\Preview.razor.css",
+              "RelativeToolTip": "Components\\Pages\\Preview.razor.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-12-23T12:49:14.661Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "Preview.razor",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\Components\\Pages\\Preview.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Preview.razor",
+              "ToolTip": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\Components\\Pages\\Preview.razor",
+              "RelativeToolTip": "Components\\Pages\\Preview.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-23T12:49:05.831Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CharacterEditor.razor",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\Components\\Shared\\CharacterEditor.razor",
+              "RelativeDocumentMoniker": "Components\\Shared\\CharacterEditor.razor",
+              "ToolTip": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\Components\\Shared\\CharacterEditor.razor",
+              "RelativeToolTip": "Components\\Shared\\CharacterEditor.razor",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAAAAkAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-26T21:20:14.889Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "NavMenu.razor",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\Components\\Layout\\NavMenu.razor",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\Components\\Layout\\NavMenu.razor",
               "RelativeDocumentMoniker": "Components\\Layout\\NavMenu.razor",
-              "ToolTip": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\Components\\Layout\\NavMenu.razor",
+              "ToolTip": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\Components\\Layout\\NavMenu.razor",
               "RelativeToolTip": "Components\\Layout\\NavMenu.razor",
-              "ViewState": "AgIAABsAAAAAAAAAAAAAACQAAAA0AAAAAAAAAA==",
+              "ViewState": "AgIAADcAAAAAAAAAAAAqwCQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-10-26T21:29:32.109Z",
               "EditorCaption": ""
@@ -86,10 +106,22 @@
             {
               "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "CharacterManager.razor",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\Components\\Pages\\CharacterManager.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\CharacterManager.razor",
+              "ToolTip": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\Components\\Pages\\CharacterManager.razor",
+              "RelativeToolTip": "Components\\Pages\\CharacterManager.razor",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAswBkAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-26T21:18:24.156Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "Routes.razor",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\Components\\Routes.razor",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\Components\\Routes.razor",
               "RelativeDocumentMoniker": "Components\\Routes.razor",
-              "ToolTip": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\Components\\Routes.razor",
+              "ToolTip": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\Components\\Routes.razor",
               "RelativeToolTip": "Components\\Routes.razor",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
@@ -98,29 +130,27 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "AppSettingsService.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\Components\\Services\\AppSettingsService.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\Components\\Services\\AppSettingsService.cs",
               "RelativeDocumentMoniker": "Components\\Services\\AppSettingsService.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\Components\\Services\\AppSettingsService.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\Components\\Services\\AppSettingsService.cs",
               "RelativeToolTip": "Components\\Services\\AppSettingsService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-26T21:26:04.903Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-26T21:26:04.903Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "CharacterDatabaseService.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\Components\\Services\\CharacterDatabaseService.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\Components\\Services\\CharacterDatabaseService.cs",
               "RelativeDocumentMoniker": "Components\\Services\\CharacterDatabaseService.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\CodeProjects\\StoryGameTools\\Components\\Services\\CharacterDatabaseService.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\CodeProjects\\StoryTools\\Components\\Services\\CharacterDatabaseService.cs",
               "RelativeToolTip": "Components\\Services\\CharacterDatabaseService.cs",
               "ViewState": "AgIAABkAAAAAAAAAAAA1wEIAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-26T21:21:01.028Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-26T21:21:01.028Z"
             }
           ]
         }

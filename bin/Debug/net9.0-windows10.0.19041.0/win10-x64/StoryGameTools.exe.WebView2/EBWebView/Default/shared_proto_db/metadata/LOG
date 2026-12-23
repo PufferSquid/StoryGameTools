@@ -1,3 +1,13 @@
-2026/12/09-11:46:13.388 a070 Reusing MANIFEST C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default\shared_proto_db\metadata/MANIFEST-000001
-2026/12/09-11:46:13.390 a070 Recovering log #3
-2026/12/09-11:46:13.391 a070 Reusing old log C:\Users\User\OneDrive - Exeter College\HND Work\Assignments\AI Module\StoryGameTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default\shared_proto_db\metadata/000003.log 
+2026/12/23-13:31:01.190 5220 Recovering log #10
+2026/12/23-13:31:01.190 5220 Level-0 table #12: started
+2026/12/23-13:31:01.192 5220 Level-0 table #12: 124 bytes OK
+2026/12/23-13:31:01.202 5220 Delete type=0 #10
+2026/12/23-13:31:01.202 5220 Delete type=3 #8
+2026/12/23-13:31:01.203 5220 Compacting 4@0 + 0@1 files
+2026/12/23-13:31:01.205 5220 Generated table #14@0: 14 keys, 254 bytes
+2026/12/23-13:31:01.205 5220 Compacted 4@0 + 0@1 files => 254 bytes
+2026/12/23-13:31:01.207 5220 compacted to: files[ 0 1 0 0 0 0 0 ]
+2026/12/23-13:31:01.208 5220 Delete type=2 #3
+2026/12/23-13:31:01.208 5220 Delete type=2 #6
+2026/12/23-13:31:01.208 5220 Delete type=2 #9
+2026/12/23-13:31:01.208 5220 Delete type=2 #12

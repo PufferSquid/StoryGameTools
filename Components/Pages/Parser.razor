@@ -198,25 +198,25 @@
     private async Task AddEmotionTagsToGlobalEmotions()
     {
         _emotionSyncConfirmation = null;
-        var scriptsPath = ProjectService.GetProjectPath("dialogueScripts");
-        if (scriptsPath == null)
+        if (ProjectService.ActiveProjectPath is null)
         {
             _emotionSyncConfirmation = "Open a project before scanning emotion tags.";
             return;
         }
-
-        if (!Directory.Exists(scriptsPath))
+        if (_files.Count == 0)
         {
-            _emotionSyncConfirmation = "The dialogueScripts folder could not be found.";
+            _emotionSyncConfirmation = "Add or drop files before scanning emotion tags.";
             return;
         }
 
         _isSyncingEmotions = true;
         try
         {
-            var emotions = await SyncGlobalEmotionsFromScriptsAsync(scriptsPath);
+            var emotions = CharacterDb.ScanEmotionsFromScriptTexts(_files.Select(file => file.InputText));
+            await CharacterDb.RemoveActionEmotionsAsync();
+            await CharacterDb.SyncGlobalEmotionsAsync(emotions);
             _emotionSyncConfirmation =
-                $"Scanned dialogueScripts and found {emotions.Count} unique emotion(s).";
+                $"Scanned {_files.Count} selected file(s) and found {emotions.Count} unique emotion(s).";
         }
         finally
         {

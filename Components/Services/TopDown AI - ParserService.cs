@@ -122,6 +122,9 @@ namespace StoryGameTools.Components.Services
                 }
 
                 bool hasEmotionTag = inlineTag != null && IsEmotionTag(inlineTag);
+                string? actionTag = inlineTag != null && ActionTagRegex.IsMatch(inlineTag)
+                    ? inlineTag.Trim()
+                    : null;
 
                 if (!hasEmotionTag)
                     inlineTag = null;
@@ -130,6 +133,8 @@ namespace StoryGameTools.Components.Services
                 {
                     if (!hasEmotionTag)
                     {
+                        if (actionTag != null)
+                            output.AppendLine($"# {actionTag}");
                         if (trailingComment != null)
                             output.AppendLine(trailingComment);
                         continue;
@@ -164,6 +169,9 @@ namespace StoryGameTools.Components.Services
                 {
                     tagContent = inlineTag;
                 }
+
+                if (actionTag != null)
+                    output.AppendLine($"# {actionTag}");
 
                 if (expectingEmotionTag && tagContent == null)
                 {

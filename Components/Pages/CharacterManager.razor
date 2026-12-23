@@ -150,10 +150,6 @@
     {
         _loading = true;
         _selectedId = null;
-        var scripts = ProjectService.GetProjectPath("dialogueScripts");
-        if (scripts != null && Directory.Exists(scripts))
-            await CharacterService.SyncGlobalEmotionsAsync(
-                CharacterService.ScanEmotionsFromScripts(scripts));
         _database = await CharacterService.LoadAsync();
         _loading = false;
     }

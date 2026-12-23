@@ -16,6 +16,12 @@ namespace StoryGameTools.Components.Services
             new(@"\{(ChangeCharacter|Swap\d*)\(([^)]*)\)\}");
         private static readonly Regex QuotedArgRegex = new(@"""([^""]*)""");
         private static readonly Regex EmotionSeparatorRegex = new(@"[^\p{L}\p{Nd}]+");
+        private static readonly Regex SourceEmotionTagRegex =
+            new(@"#\s*([^\r\n]+)");
+        private static readonly Regex SourceActionTagRegex =
+            new(@"^action\s*:", RegexOptions.IgnoreCase);
+        private static readonly Regex SourceAutoTagRegex =
+            new(@"^auto\s+(?:start|stop|end)\s*$", RegexOptions.IgnoreCase);
 
 
         private static readonly JsonSerializerOptions JsonOptions = new()
@@ -161,10 +167,6 @@ namespace StoryGameTools.Components.Services
                 !Path.GetExtension(fullImagePath).Equals(".png", StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException($"The image for '{oldKey}' is missing or is not a PNG.");
 
-            var scriptsPath = _projectService.GetProjectPath("dialogueScripts");
-            var usedInScripts = scriptsPath != null
-                && Directory.Exists(scriptsPath)
-                && ScanEmotionsFromScripts(scriptsPath).Contains(oldKey);
             var usedByAnotherCharacter = db.Characters
                 .Where(character => character.Key != characterKey)
                 .Any(character => character.Value.Emotions.Keys
@@ -174,7 +176,7 @@ namespace StoryGameTools.Components.Services
             entry.Emotions.Remove(oldKey);
             if (!db.GlobalEmotions.Any(emotion => NormalizeEmotion(emotion) == newKey))
                 db.GlobalEmotions.Add(newKey);
-            if (!usedInScripts && !usedByAnotherCharacter)
+            if (!usedByAnotherCharacter)
                 db.GlobalEmotions.RemoveAll(emotion => NormalizeEmotion(emotion) == oldKey);
 
             var canonicalReference = db.Characters
@@ -238,12 +240,6 @@ namespace StoryGameTools.Components.Services
                     character.Value.Emotions.Keys.Any(existing => NormalizeEmotion(existing) == key)))
                 throw new InvalidOperationException(
                     $"Global emotion '{key}' is assigned to a character and cannot be removed.");
-            var scriptsPath = _projectService.GetProjectPath("dialogueScripts");
-            if (scriptsPath != null && Directory.Exists(scriptsPath)
-                && ScanEmotionsFromScripts(scriptsPath).Contains(key))
-                throw new InvalidOperationException(
-                    $"Global emotion '{key}' is still used by a dialogue script and cannot be removed.");
-
             db.GlobalEmotions.RemoveAll(existing => NormalizeEmotion(existing) == key);
             await SaveAsync(db);
         }
@@ -265,11 +261,7 @@ namespace StoryGameTools.Components.Services
             var stillUsedByCharacter = db.Characters
                 .SelectMany(character => character.Value.Emotions)
                 .Any(existing => NormalizeEmotion(existing.Key) == emotionKey);
-            var scriptsPath = _projectService.GetProjectPath("dialogueScripts");
-            var stillUsedByScript = scriptsPath != null
-                && Directory.Exists(scriptsPath)
-                && ScanEmotionsFromScripts(scriptsPath).Contains(emotionKey);
-            if (!stillUsedByCharacter && !stillUsedByScript)
+            if (!stillUsedByCharacter)
                 db.GlobalEmotions.RemoveAll(existing => NormalizeEmotion(existing) == emotionKey);
 
             await SaveAsync(db);
@@ -320,6 +312,44 @@ namespace StoryGameTools.Components.Services
             return found;
         }
 
+        public HashSet<string> ScanEmotionsFromScriptTexts(IEnumerable<string> scripts)
+        {
+            var found = new HashSet<string>();
+            foreach (var script in scripts)
+            {
+                foreach (Match tagMatch in SourceEmotionTagRegex.Matches(script))
+                {
+                    var tagContent = tagMatch.Groups[1].Value;
+                    var nextTagIndex = tagContent.IndexOf('#');
+                    if (nextTagIndex >= 0)
+                        tagContent = tagContent[..nextTagIndex];
+                    var commentIndex = tagContent.IndexOf("//", StringComparison.Ordinal);
+                    if (commentIndex >= 0)
+                        tagContent = tagContent[..commentIndex];
+                    tagContent = tagContent.Trim();
+                    tagContent = tagContent.TrimStart('#').TrimStart();
+
+                    if (SourceActionTagRegex.IsMatch(tagContent))
+                        continue;
+                    if (SourceAutoTagRegex.IsMatch(tagContent))
+                        continue;
+
+                    var letters = tagContent.Where(char.IsLetter).ToList();
+                    if (letters.Count == 0 || letters.All(char.IsUpper))
+                        continue;
+
+                    foreach (var part in tagContent.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        var emotion = NormalizeEmotion(part);
+                        if (emotion.Length > 0 && emotion != "default"
+                            && !double.TryParse(emotion, out _))
+                            found.Add(emotion);
+                    }
+                }
+            }
+            return found;
+        }
+
         public async Task SyncGlobalEmotionsAsync(IEnumerable<string> scriptEmotions)
         {
             var db = await LoadAsync();
@@ -347,6 +377,24 @@ namespace StoryGameTools.Components.Services
                 .Distinct()
                 .OrderBy(e => e)
                 .ToList();
+            await SaveAsync(db);
+        }
+
+        public async Task RemoveActionEmotionsAsync()
+        {
+            var db = await LoadAsync();
+            var assignedEmotions = db.Characters.Values
+                .SelectMany(character => character.Emotions.Keys)
+                .Select(NormalizeEmotion)
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+            db.GlobalEmotions.RemoveAll(emotion =>
+            {
+                var normalized = NormalizeEmotion(emotion);
+                var isActionEmotion = normalized == "action"
+                    || normalized.StartsWith("action_", StringComparison.OrdinalIgnoreCase);
+                return isActionEmotion && !assignedEmotions.Contains(normalized);
+            });
             await SaveAsync(db);
         }
 
