@@ -7,8 +7,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
+using SkiaSharp;
 
 namespace StoryGameTools.Components.Services
 {
@@ -713,8 +712,11 @@ namespace StoryGameTools.Components.Services
         private static async Task<byte[]> CreateTransparentImageAsync(string imageStore, string fileName)
         {
             var path = Path.Combine(imageStore, $"{fileName}.png");
-            using var image = new Image<Rgba32>(1, 1, new Rgba32(0, 0, 0, 0));
-            await image.SaveAsPngAsync(path);
+            using var image = new SKBitmap(1, 1);
+            image.Erase(SKColors.Transparent);
+            using var encoded = SKImage.FromBitmap(image).Encode(SKEncodedImageFormat.Png, 100);
+            await using var stream = File.Create(path);
+            encoded.SaveTo(stream);
             return await File.ReadAllBytesAsync(path);
         }
 

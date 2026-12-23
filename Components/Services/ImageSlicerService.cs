@@ -1,6 +1,4 @@
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
-using SixLabors.ImageSharp.Processing;
+using SkiaSharp;
 using System.Security.Cryptography;
 using System.Text.Json;
 
@@ -28,7 +26,7 @@ namespace StoryGameTools.Components.Services
             return new SliceGridInfo(width, height, sliceSize, cols, rows);
         }
 
-        public async Task<List<string>> SliceAndSaveAsync(Image<Rgba32> source, int sliceSize, bool skipDuplicates)
+        public async Task<List<string>> SliceAndSaveAsync(SKBitmap source, int sliceSize, bool skipDuplicates)
         {
             var imageStoreFolder = _projectService.GetProjectPath("images/imageStore")
                 ?? throw new InvalidOperationException("No active project.");
@@ -52,9 +50,19 @@ namespace StoryGameTools.Components.Services
                     int w = Math.Min(sliceSize, source.Width - x);
                     int h = Math.Min(sliceSize, source.Height - y);
 
-                    using var cell = source.Clone(ctx => ctx.Crop(new Rectangle(x, y, w, h)));
+                    var cell = new SKBitmap(w, h);
+                    using (var canvas = new SKCanvas(cell))
+                    {
+                        canvas.DrawBitmap(source,
+                            new SKRectI(x, y, x + w, y + h),
+                            new SKRect(0, 0, w, h));
+                    }
+
                     if (!HasOpaquePixels(cell))
+                    {
+                        cell.Dispose();
                         continue;
+                    }
 
                     if (skipDuplicates)
                     {
@@ -62,20 +70,22 @@ namespace StoryGameTools.Components.Services
                         if (hashIndex.ContainsKey(hash))
                         {
                             skipped++;
+                            cell.Dispose();
                             continue;
                         }
 
                         var newName = $"slice_{Guid.NewGuid():N}.png";
-                        await cell.SaveAsPngAsync(Path.Combine(imageStoreFolder, newName));
+                        await SavePngAsync(cell, Path.Combine(imageStoreFolder, newName));
                         hashIndex[hash] = newName;
                         saved.Add(newName);
                     }
                     else
                     {
                         var newName = $"slice_{Guid.NewGuid():N}.png";
-                        await cell.SaveAsPngAsync(Path.Combine(imageStoreFolder, newName));
+                        await SavePngAsync(cell, Path.Combine(imageStoreFolder, newName));
                         saved.Add(newName);
                     }
+                    cell.Dispose();
                 }
             }
 
@@ -86,25 +96,21 @@ namespace StoryGameTools.Components.Services
             return saved;
         }
 
-        private static bool HasOpaquePixels(Image<Rgba32> cell)
+        private static bool HasOpaquePixels(SKBitmap cell)
         {
-            bool found = false;
-            cell.ProcessPixelRows(accessor =>
+            for (int y = 0; y < cell.Height; y++)
             {
-                for (int y = 0; y < accessor.Height && !found; y++)
+                for (int x = 0; x < cell.Width; x++)
                 {
-                    var row = accessor.GetRowSpan(y);
-                    for (int x = 0; x < row.Length; x++)
-                    {
-                        if (row[x].A > 0) { found = true; break; }
-                    }
+                    if (cell.GetPixel(x, y).Alpha > 0)
+                        return true;
                 }
-            });
-            return found;
+            }
+            return false;
         }
 
 
-        private static string ComputeHash(Image<Rgba32> image)
+        private static string ComputeHash(SKBitmap image)
         {
             using var sha = SHA256.Create();
             using var cryptoStream = new CryptoStream(Stream.Null, sha, CryptoStreamMode.Write);
@@ -113,18 +119,30 @@ namespace StoryGameTools.Components.Services
             var dims = BitConverter.GetBytes(image.Width).Concat(BitConverter.GetBytes(image.Height)).ToArray();
             cryptoStream.Write(dims);
 
-            image.ProcessPixelRows(accessor =>
+            var pixels = new byte[4];
+            for (int y = 0; y < image.Height; y++)
             {
-                for (int y = 0; y < accessor.Height; y++)
+                for (int x = 0; x < image.Width; x++)
                 {
-                    var row = accessor.GetRowSpan(y);
-                    var bytes = System.Runtime.InteropServices.MemoryMarshal.AsBytes(row);
-                    cryptoStream.Write(bytes);
+                    var color = image.GetPixel(x, y);
+                    pixels[0] = color.Red;
+                    pixels[1] = color.Green;
+                    pixels[2] = color.Blue;
+                    pixels[3] = color.Alpha;
+                    cryptoStream.Write(pixels);
                 }
-            });
+            }
 
             cryptoStream.FlushFinalBlock();
             return Convert.ToHexString(sha.Hash!);
+        }
+
+        private static async Task SavePngAsync(SKBitmap image, string path)
+        {
+            using var encoded = SKImage.FromBitmap(image).Encode(SKEncodedImageFormat.Png, 100);
+            await using var stream = File.Create(path);
+            encoded.SaveTo(stream);
+            await stream.FlushAsync();
         }
 
         // hash -> filename, scoped to the imageStore folder
@@ -153,7 +171,9 @@ namespace StoryGameTools.Components.Services
                 var name = Path.GetFileName(file);
                 if (indexedFiles.Contains(name)) continue;
 
-                using var existing = await SixLabors.ImageSharp.Image.LoadAsync<Rgba32>(file);
+                using var existing = SKBitmap.Decode(file);
+                if (existing == null)
+                    continue;
                 index[ComputeHash(existing)] = name;
             }
 
