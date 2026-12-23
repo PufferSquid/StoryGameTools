@@ -10,6 +10,8 @@ window.imageSlicerDrop = {
             if (!hasFiles(event)) return;
             event.preventDefault();
             event.stopPropagation();
+            event.dataTransfer.effectAllowed = 'copy';
+            event.dataTransfer.dropEffect = 'copy';
             dotNetRef.invokeMethodAsync('OnImageDragStateChanged', true);
         }, true);
 
@@ -49,20 +51,11 @@ window.imageSlicerDrop = {
                 return;
             }
 
-            const reader = new FileReader();
-            reader.onload = () => {
-                if (typeof reader.result !== 'string') {
-                    dotNetRef.invokeMethodAsync(
-                        'OnImageDropFailed', 'Could not read the dropped image.');
-                    return;
-                }
-
+            file.arrayBuffer().then(buffer => {
                 dotNetRef.invokeMethodAsync(
-                    'OnImageDropped', file.name, reader.result.split(',')[1]);
-            };
-            reader.onerror = () => dotNetRef.invokeMethodAsync(
-                'OnImageDropFailed', 'Could not read the dropped image.');
-            reader.readAsDataURL(file);
+                    'OnImageDropped', file.name, new Uint8Array(buffer));
+            }).catch(() => dotNetRef.invokeMethodAsync(
+                'OnImageDropFailed', 'Could not read the dropped image.'));
         }, true);
     }
 };

@@ -41,7 +41,6 @@
             <h4>Assigned</h4>
             <div class="owned-grid">
                 @foreach (var kvp in Entry.Emotions
-                                        .Where(e => e.Key != "default")
                                         .Where(e => HasValidImage(e.Value))
                                         .OrderBy(e => e.Key))
                 {
@@ -61,6 +60,14 @@
             <h4>Unassigned</h4>
             <div class="available-grid">
                 @foreach (var emo in GlobalEmotions
+                                        .Where(emo => !string.Equals(
+                                            CharacterDatabaseService.NormalizeEmotion(emo),
+                                            "default",
+                                            StringComparison.Ordinal))
+                                        .Where(emo => !string.Equals(
+                                            CharacterDatabaseService.NormalizeEmotion(emo),
+                                            "blank",
+                                            StringComparison.Ordinal))
                                         .Where(emo => !Entry.Emotions.Any(entry =>
                                             entry.Key != "default"
                                             && CharacterDatabaseService.NormalizeEmotion(entry.Key) ==

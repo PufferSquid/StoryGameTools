@@ -72,12 +72,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>0c10yr8tas</Fingerprint>
-      <Integrity>QIt5C9Jr4J2WECm8Q88PhiJIZ9lH5oJQ+HmhBVHtJ/s=</Integrity>
+      <Fingerprint>0drj0uitzc</Fingerprint>
+      <Integrity>vFbDIEYkKwPansnEFR2FSQaw2chbCZfSry6ZipFbLcM=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>2376</FileLength>
-      <LastWriteTime>Fri, 06 Nov 2026 19:40:50 GMT</LastWriteTime>
+      <FileLength>2127</FileLength>
+      <LastWriteTime>Wed, 23 Dec 2026 14:51:57 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imageDrop.js'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imageSlicerDrop.js'))">
@@ -92,12 +92,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>axnemx6i56</Fingerprint>
-      <Integrity>YrUqvL3WERWOn4LBjAG4Y5HtQfBQVrlO3XE1rKad0Bg=</Integrity>
+      <Fingerprint>kp2xcq8jna</Fingerprint>
+      <Integrity>+P+1+PxrhG4+81M3QAFYpDqHlLtWeadk3fi8ITvw52I=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>2651</FileLength>
-      <LastWriteTime>Sun, 01 Nov 2026 22:09:13 GMT</LastWriteTime>
+      <FileLength>2415</FileLength>
+      <LastWriteTime>Wed, 23 Dec 2026 14:51:57 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imageSlicerDrop.js'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\index.html'))">

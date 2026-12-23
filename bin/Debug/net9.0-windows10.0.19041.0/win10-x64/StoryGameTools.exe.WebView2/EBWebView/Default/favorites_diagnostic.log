@@ -646,3 +646,103 @@
 2026-12-23 14:40:00.702: [INFO] BookmarksLoadDropped droppedNodes=0
 2026-12-23 14:40:00.702: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
 2026-12-23 14:47:38.611: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 14:53:31.978: [INFO] CurrentProfilePath: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 14:53:31.978: [INFO] Profiles total count: 1
+2026-12-23 14:53:31.978: [INFO] Profile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T14:46:29.512Z
+2026-12-23 14:53:31.978: [INFO] LastUsedProfileDir: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 14:53:31.978: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T14:46:29.512Z
+2026-12-23 14:53:31.978: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 14:53:31.978: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 14:53:31.978: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 14:53:31.978: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:12:23.498: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:20:41.964: [INFO] CurrentProfilePath: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:20:41.964: [INFO] Profiles total count: 1
+2026-12-23 15:20:41.964: [INFO] Profile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:12:22.791Z
+2026-12-23 15:20:41.964: [INFO] LastUsedProfileDir: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:20:41.964: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:12:22.791Z
+2026-12-23 15:20:41.964: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 15:20:41.964: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 15:20:41.964: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 15:20:41.964: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:21:01.195: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:21:29.184: [INFO] CurrentProfilePath: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:21:29.184: [INFO] Profiles total count: 1
+2026-12-23 15:21:29.184: [INFO] Profile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:20:42.572Z
+2026-12-23 15:21:29.184: [INFO] LastUsedProfileDir: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:21:29.184: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:20:42.572Z
+2026-12-23 15:21:29.184: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 15:21:29.184: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 15:21:29.184: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 15:21:29.184: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:24:37.460: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:24:57.426: [INFO] CurrentProfilePath: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:24:57.426: [INFO] Profiles total count: 1
+2026-12-23 15:24:57.426: [INFO] Profile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:21:29.470Z
+2026-12-23 15:24:57.426: [INFO] LastUsedProfileDir: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:24:57.427: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:21:29.470Z
+2026-12-23 15:24:57.427: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 15:24:57.427: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 15:24:57.427: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 15:24:57.427: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:31:18.047: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:32:24.929: [INFO] CurrentProfilePath: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:32:24.929: [INFO] Profiles total count: 1
+2026-12-23 15:32:24.929: [INFO] Profile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:24:57.592Z
+2026-12-23 15:32:24.929: [INFO] LastUsedProfileDir: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:32:24.929: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:24:57.592Z
+2026-12-23 15:32:24.929: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 15:32:24.929: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 15:32:24.929: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 15:32:24.929: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:33:57.967: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:35:15.884: [INFO] CurrentProfilePath: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:35:15.884: [INFO] Profiles total count: 1
+2026-12-23 15:35:15.884: [INFO] Profile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:32:25.272Z
+2026-12-23 15:35:15.884: [INFO] LastUsedProfileDir: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:35:15.884: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:32:25.272Z
+2026-12-23 15:35:15.884: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 15:35:15.884: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 15:35:15.884: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 15:35:15.884: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:36:57.990: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:38:35.754: [INFO] CurrentProfilePath: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:38:35.754: [INFO] Profiles total count: 1
+2026-12-23 15:38:35.754: [INFO] Profile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:35:16.037Z
+2026-12-23 15:38:35.754: [INFO] LastUsedProfileDir: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:38:35.754: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:35:16.037Z
+2026-12-23 15:38:35.754: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 15:38:35.754: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 15:38:35.754: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 15:38:35.755: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:39:30.656: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:40:10.710: [INFO] CurrentProfilePath: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:40:10.710: [INFO] Profiles total count: 1
+2026-12-23 15:40:10.710: [INFO] Profile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:38:36.008Z
+2026-12-23 15:40:10.710: [INFO] LastUsedProfileDir: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:40:10.710: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:38:36.008Z
+2026-12-23 15:40:10.710: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 15:40:10.710: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 15:40:10.710: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 15:40:10.710: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:44:33.301: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:46:27.611: [INFO] CurrentProfilePath: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:46:27.611: [INFO] Profiles total count: 1
+2026-12-23 15:46:27.612: [INFO] Profile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:42:34.360Z
+2026-12-23 15:46:27.612: [INFO] LastUsedProfileDir: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:46:27.612: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:42:34.360Z
+2026-12-23 15:46:27.612: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 15:46:27.612: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 15:46:27.612: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 15:46:27.612: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:49:53.961: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:51:15.317: [INFO] CurrentProfilePath: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:51:15.317: [INFO] Profiles total count: 1
+2026-12-23 15:51:15.317: [INFO] Profile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:46:27.782Z
+2026-12-23 15:51:15.317: [INFO] LastUsedProfileDir: C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default
+2026-12-23 15:51:15.317: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default lastActive=2026-12-23T15:46:27.782Z
+2026-12-23 15:51:15.317: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 15:51:15.317: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 15:51:15.317: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 15:51:15.317: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 15:51:58.796: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

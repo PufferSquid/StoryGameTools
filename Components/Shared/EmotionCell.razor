@@ -8,11 +8,21 @@
         @if (ImagePath != null)
         {
             <textarea class="cell-name" rows="2" value="@Emotion" @onchange="OnRename"></textarea>
-            <button class="cell-remove"
-                    title="Remove this image assignment"
-                    aria-label="Remove @Emotion image"
-                    @onclick="OnRemove"
-                    @onclick:stopPropagation>×</button>
+            @if (!string.Equals(
+                    CharacterDatabaseService.NormalizeEmotion(Emotion),
+                    "default",
+                    StringComparison.Ordinal)
+                && !string.Equals(
+                    CharacterDatabaseService.NormalizeEmotion(Emotion),
+                    "blank",
+                    StringComparison.Ordinal))
+            {
+                <button class="cell-remove"
+                        title="Remove this image assignment"
+                        aria-label="Remove @Emotion image"
+                        @onclick="OnRemove"
+                        @onclick:stopPropagation>×</button>
+            }
         }
         else
         {
@@ -91,13 +101,13 @@
     }
 
     [JSInvokable]
-    public async Task OnImageDropped(string base64, string fileName)
+    public async Task OnImageDropped(byte[] bytes, string fileName)
     {
         try
         {
-            if (base64.Length > ((MaxImageSize + 2) / 3) * 4)
+            if (bytes.Length > MaxImageSize)
                 throw new InvalidOperationException("Images must be 50 MB or smaller.");
-            await AssignImageAsync(Convert.FromBase64String(base64), fileName);
+            await AssignImageAsync(bytes, fileName);
         }
         catch (Exception ex)
         {

@@ -89,11 +89,11 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!firstRender)
-            return;
+        if (_dotNetRef == null)
+            _dotNetRef = DotNetObjectReference.Create(this);
 
-        _dotNetRef = DotNetObjectReference.Create(this);
-        await JS.InvokeVoidAsync("imageSlicerDrop.register", _dropZone, _dotNetRef);
+        if (ProjectService.ActiveProjectPath != null)
+            await JS.InvokeVoidAsync("imageSlicerDrop.register", _dropZone, _dotNetRef);
     }
 
     private async Task PickImage()
@@ -133,12 +133,12 @@
     }
 
     [JSInvokable]
-    public async Task OnImageDropped(string fileName, string base64)
+    public async Task OnImageDropped(string fileName, byte[] bytes)
     {
         _isDragging = false;
         try
         {
-            await LoadImageAsync(fileName, Convert.FromBase64String(base64));
+            await LoadImageAsync(fileName, bytes);
         }
         catch (Exception ex)
         {

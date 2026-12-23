@@ -9,6 +9,8 @@ window.imageDrop = {
             if (!hasFiles(e)) return;
             e.preventDefault();
             e.stopPropagation();
+            e.dataTransfer.effectAllowed = 'copy';
+            e.dataTransfer.dropEffect = 'copy';
             element.classList.add('drag-over');
         }, true);
 
@@ -43,18 +45,10 @@ window.imageDrop = {
                 return;
             }
 
-            const reader = new FileReader();
-            reader.onload = () => {
-                const result = reader.result;
-                if (typeof result !== 'string') {
-                    dotNetRef.invokeMethodAsync('OnImageDropFailed', 'Could not read the dropped image.');
-                    return;
-                }
-                dotNetRef.invokeMethodAsync('OnImageDropped', result.split(',')[1], file.name);
-            };
-            reader.onerror = () =>
-                dotNetRef.invokeMethodAsync('OnImageDropFailed', 'Could not read the dropped image.');
-            reader.readAsDataURL(file);
+            file.arrayBuffer().then(buffer => {
+                dotNetRef.invokeMethodAsync('OnImageDropped', new Uint8Array(buffer), file.name);
+            }).catch(() =>
+                dotNetRef.invokeMethodAsync('OnImageDropFailed', 'Could not read the dropped image.'));
         }, true);
     }
 };

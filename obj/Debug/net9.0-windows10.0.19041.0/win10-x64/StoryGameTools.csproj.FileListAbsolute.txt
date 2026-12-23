@@ -3399,8 +3399,6 @@ C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.190
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\scopedcss\projectbundle\StoryGameTools.bundle.scp.css
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\ptl62xubtm-{0}-6gzpyzhau4-6gzpyzhau4.gz
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\3ymzuk8sw4-{0}-8inm30yfxf-8inm30yfxf.gz
-C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\7upd5s05qb-{0}-0c10yr8tas-0c10yr8tas.gz
-C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\56y1x70wkz-{0}-axnemx6i56-axnemx6i56.gz
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\q4yyr63uk7-{0}-xoh1614bbp-xoh1614bbp.gz
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\jhov4q1ovy-{0}-tmskhin4b4-tmskhin4b4.gz
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\staticwebassets.build.json
@@ -3416,8 +3414,6 @@ C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.190
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\staticwebassets.pack.json
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\ptl62xubtm-{0}-6gzpyzhau4-6gzpyzhau4.br
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\3ymzuk8sw4-{0}-8inm30yfxf-8inm30yfxf.br
-C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\7upd5s05qb-{0}-0c10yr8tas-0c10yr8tas.br
-C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\56y1x70wkz-{0}-axnemx6i56-axnemx6i56.br
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\q4yyr63uk7-{0}-xoh1614bbp-xoh1614bbp.br
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\jhov4q1ovy-{0}-tmskhin4b4-tmskhin4b4.br
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\staticwebassets.publish.json
@@ -3532,3 +3528,7 @@ C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.190
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\juegc6zbx6-{0}-yhuztw6km7-yhuztw6km7.br
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\wbxdmb4v3e-{0}-ev6qhv6mcm-ev6qhv6mcm.gz
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\wbxdmb4v3e-{0}-ev6qhv6mcm-ev6qhv6mcm.br
+C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\7upd5s05qb-{0}-0drj0uitzc-0drj0uitzc.gz
+C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\56y1x70wkz-{0}-kp2xcq8jna-kp2xcq8jna.gz
+C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\7upd5s05qb-{0}-0drj0uitzc-0drj0uitzc.br
+C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\56y1x70wkz-{0}-kp2xcq8jna-kp2xcq8jna.br

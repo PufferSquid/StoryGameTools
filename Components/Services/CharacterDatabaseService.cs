@@ -2,9 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.PixelFormats;
 
 namespace StoryGameTools.Components.Services
 {
@@ -42,7 +46,10 @@ namespace StoryGameTools.Components.Services
                 return new CharacterDatabase();
 
             var json = await File.ReadAllTextAsync(path);
-            return JsonSerializer.Deserialize<CharacterDatabase>(json, JsonOptions) ?? new CharacterDatabase();
+            var database = JsonSerializer.Deserialize<CharacterDatabase>(json, JsonOptions) ?? new CharacterDatabase();
+            if (await EnsureDefaultAssignmentsAsync(database))
+                await SaveAsync(database);
+            return database;
         }
 
         public async Task SaveAsync(CharacterDatabase database)
@@ -68,6 +75,7 @@ namespace StoryGameTools.Components.Services
                 DisplayName = string.IsNullOrWhiteSpace(displayName) ? id : displayName
             };
             db.Characters[key] = entry;
+            await EnsureDefaultAssignmentsAsync(db);
             await SaveAsync(db);
             return entry;
         }
@@ -153,8 +161,8 @@ namespace StoryGameTools.Components.Services
 
             if (string.IsNullOrWhiteSpace(newKey))
                 throw new InvalidOperationException("Emotion name is required.");
-            if (newKey == "default")
-                throw new InvalidOperationException("'default' is reserved and cannot be used as an emotion name.");
+            if (newKey is "default" or "blank")
+                throw new InvalidOperationException($"'{newKey}' is reserved and cannot be used as an emotion name.");
             if (newKey == oldKey) return;
             if (entry.Emotions.Keys.Any(emotion => NormalizeEmotion(emotion) == newKey))
                 throw new InvalidOperationException($"'{newKey}' already exists on this character.");
@@ -217,13 +225,16 @@ namespace StoryGameTools.Components.Services
 
             if (string.IsNullOrWhiteSpace(key))
                 throw new InvalidOperationException("Emotion name is required.");
-            if (key == "default")
-                throw new InvalidOperationException("'default' is reserved and cannot be added as a global emotion.");
             if (db.GlobalEmotions.Any(existing => NormalizeEmotion(existing) == key))
                 throw new InvalidOperationException($"Global emotion '{key}' already exists.");
 
             db.GlobalEmotions.Add(key);
-            db.GlobalEmotions = db.GlobalEmotions.OrderBy(existing => existing).ToList();
+            db.GlobalEmotions = db.GlobalEmotions
+                .Select(NormalizeEmotion)
+                .Where(existing => existing.Length > 0)
+                .Distinct(StringComparer.Ordinal)
+                .OrderBy(existing => existing == "default" ? "" : "z_" + existing, StringComparer.Ordinal)
+                .ToList();
             await SaveAsync(db);
         }
 
@@ -232,7 +243,7 @@ namespace StoryGameTools.Components.Services
             var db = await LoadAsync();
             var key = NormalizeEmotion(emotion);
 
-            if (string.IsNullOrWhiteSpace(key) || key == "default")
+            if (string.IsNullOrWhiteSpace(key) || key is "default" or "blank")
                 throw new InvalidOperationException("This is not a removable global emotion.");
             if (!db.GlobalEmotions.Any(existing => NormalizeEmotion(existing) == key))
                 throw new InvalidOperationException($"Global emotion '{key}' was not found.");
@@ -253,8 +264,8 @@ namespace StoryGameTools.Components.Services
                 throw new InvalidOperationException($"Character '{key}' not found.");
 
             var emotionKey = NormalizeEmotion(emotion);
-            if (emotionKey == "default")
-                throw new InvalidOperationException("'default' cannot be removed as an emotion.");
+            if (emotionKey == "default" || emotionKey == "blank")
+                throw new InvalidOperationException($"'{emotionKey}' is reserved and cannot be removed.");
             if (!entry.Emotions.Remove(emotionKey, out var imagePath))
                 throw new InvalidOperationException($"Emotion '{emotionKey}' was not found on '{key}'.");
 
@@ -373,9 +384,9 @@ namespace StoryGameTools.Components.Services
                 .Concat(scriptEmotions)
                 .Concat(db.Characters.Values.SelectMany(c => c.Emotions.Keys))
                 .Select(NormalizeEmotion)
-                .Where(e => e != "default")
+                .Where(e => e.Length > 0)
                 .Distinct()
-                .OrderBy(e => e)
+                .OrderBy(e => e == "default" ? "" : "z_" + e)
                 .ToList();
             await SaveAsync(db);
         }
@@ -408,8 +419,8 @@ namespace StoryGameTools.Components.Services
 
             if (!db.Characters.TryGetValue(charKey, out var entry))
                 throw new InvalidOperationException($"Character '{charKey}' not found.");
-            if (string.IsNullOrWhiteSpace(emoKey) || emoKey == "default")
-                throw new InvalidOperationException("A valid non-default emotion is required.");
+            if (string.IsNullOrWhiteSpace(emoKey) || emoKey is "default" or "blank")
+                throw new InvalidOperationException("A valid non-reserved emotion is required.");
             if (!IsPng(pngBytes))
                 throw new InvalidOperationException("The selected image is not a valid PNG.");
 
@@ -498,9 +509,9 @@ namespace StoryGameTools.Components.Services
                 db.GlobalEmotions.Add(emoKey);
             db.GlobalEmotions = db.GlobalEmotions
                 .Select(NormalizeEmotion)
-                .Where(existing => existing.Length > 0 && existing != "default")
+                .Where(existing => existing.Length > 0)
                 .Distinct(StringComparer.Ordinal)
-                .OrderBy(existing => existing, StringComparer.Ordinal)
+                .OrderBy(existing => existing == "default" ? "" : "z_" + existing, StringComparer.Ordinal)
                 .ToList();
             await SaveAsync(db);
 
@@ -552,8 +563,41 @@ namespace StoryGameTools.Components.Services
             return fullPath;
         }
 
-        private static string GetEmotionImagePath(string characterId, string emotion) =>
-            $"images/{NormalizeId(characterId)}/{NormalizeId(characterId)}_{NormalizeEmotion(emotion)}.png";
+        private static string GetEmotionImagePath(string characterId, string emotion)
+        {
+            var folderName = GetFilesystemCharacterName(characterId);
+            return $"images/{folderName}/{folderName}_{NormalizeEmotion(emotion)}.png";
+        }
+
+        private static string GetFilesystemCharacterName(string characterId)
+        {
+            var normalizedId = NormalizeId(characterId);
+            var invalidCharacters = Path.GetInvalidFileNameChars();
+            var safeId = new StringBuilder(normalizedId.Length);
+            foreach (var character in normalizedId)
+                safeId.Append(invalidCharacters.Contains(character) || char.IsControl(character)
+                    ? '_'
+                    : character);
+
+            var result = safeId.ToString().Trim(' ', '.');
+            if (string.IsNullOrEmpty(result))
+                result = "character";
+
+            if (result.Equals("CON", StringComparison.OrdinalIgnoreCase)
+                || result.Equals("PRN", StringComparison.OrdinalIgnoreCase)
+                || result.Equals("AUX", StringComparison.OrdinalIgnoreCase)
+                || result.Equals("NUL", StringComparison.OrdinalIgnoreCase)
+                || Regex.IsMatch(result, @"^(COM|LPT)[1-9]$", RegexOptions.IgnoreCase))
+                result = "_" + result;
+
+            var needsSuffix = !string.Equals(result, normalizedId, StringComparison.Ordinal);
+            if (!needsSuffix)
+                return result;
+
+            var hash = Convert.ToHexString(SHA256.HashData(
+                Encoding.UTF8.GetBytes(normalizedId))).ToLowerInvariant()[..8];
+            return $"{result}_{hash}";
+        }
 
         private static bool IsImageStorePath(string? relativePath) =>
             NormalizePath(relativePath ?? "").StartsWith(
@@ -574,6 +618,105 @@ namespace StoryGameTools.Components.Services
             bytes.Length >= 8
             && bytes[0] == 137 && bytes[1] == 80 && bytes[2] == 78 && bytes[3] == 71
             && bytes[4] == 13 && bytes[5] == 10 && bytes[6] == 26 && bytes[7] == 10;
+
+        private async Task<bool> EnsureDefaultAssignmentsAsync(CharacterDatabase database)
+        {
+            var changed = false;
+            foreach (var reservedEmotion in new[] { "default", "blank" })
+                if (!database.GlobalEmotions.Any(emotion => NormalizeEmotion(emotion) == reservedEmotion))
+                {
+                    database.GlobalEmotions.Add(reservedEmotion);
+                    changed = true;
+                }
+
+            var imageStore = _projectService.GetProjectPath("images/imageStore");
+            if (imageStore != null)
+                Directory.CreateDirectory(imageStore);
+
+            var defaultImagePath = imageStore == null || !Directory.Exists(imageStore)
+                ? null
+                : Directory.EnumerateFiles(imageStore, "*.png", SearchOption.TopDirectoryOnly)
+                    .FirstOrDefault(path =>
+                        string.Equals(Path.GetFileNameWithoutExtension(path), "default",
+                            StringComparison.OrdinalIgnoreCase));
+
+            var blankImagePath = imageStore == null || !Directory.Exists(imageStore)
+                ? null
+                : Directory.EnumerateFiles(imageStore, "*.png", SearchOption.TopDirectoryOnly)
+                    .FirstOrDefault(path =>
+                        string.Equals(Path.GetFileNameWithoutExtension(path), "blank",
+                            StringComparison.OrdinalIgnoreCase));
+
+            byte[]? defaultBytes = null;
+            if (defaultImagePath != null)
+            {
+                var candidate = await File.ReadAllBytesAsync(defaultImagePath);
+                if (IsPng(candidate))
+                    defaultBytes = candidate;
+            }
+
+            byte[] blankBytes;
+            if (blankImagePath != null)
+            {
+                blankBytes = await File.ReadAllBytesAsync(blankImagePath);
+                if (!IsPng(blankBytes))
+                    blankBytes = await CreateTransparentImageAsync(imageStore!, "blank");
+            }
+            else
+            {
+                blankBytes = await CreateTransparentImageAsync(imageStore!, "blank");
+                changed = true;
+            }
+
+            foreach (var emotion in new[] { "default", "blank" })
+            {
+                var sourceBytes = emotion == "default" ? defaultBytes : blankBytes;
+                if (sourceBytes == null)
+                {
+                    foreach (var entry in database.Characters.Values)
+                        if (entry.Emotions.Remove(emotion))
+                            changed = true;
+                    continue;
+                }
+
+                foreach (var (characterId, entry) in database.Characters)
+                {
+                    var destinationRelativePath = GetEmotionImagePath(characterId, emotion);
+                    var destinationPath = ResolveProjectPath(destinationRelativePath);
+                    var destinationDirectory = Path.GetDirectoryName(destinationPath);
+                    if (string.IsNullOrWhiteSpace(destinationDirectory))
+                        throw new InvalidOperationException(
+                            $"Could not determine the {emotion} image folder for character '{characterId}'.");
+
+                    Directory.CreateDirectory(destinationDirectory);
+
+                    var destinationNeedsUpdate = !File.Exists(destinationPath)
+                        || !File.ReadAllBytes(destinationPath).AsSpan().SequenceEqual(sourceBytes);
+                    if (destinationNeedsUpdate)
+                    {
+                        await File.WriteAllBytesAsync(destinationPath, sourceBytes);
+                        changed = true;
+                    }
+
+                    if (!entry.Emotions.TryGetValue(emotion, out var assignedPath)
+                        || NormalizePath(assignedPath) != destinationRelativePath)
+                    {
+                        entry.Emotions[emotion] = destinationRelativePath;
+                        changed = true;
+                    }
+                }
+            }
+
+            return changed;
+        }
+
+        private static async Task<byte[]> CreateTransparentImageAsync(string imageStore, string fileName)
+        {
+            var path = Path.Combine(imageStore, $"{fileName}.png");
+            using var image = new Image<Rgba32>(1, 1, new Rgba32(0, 0, 0, 0));
+            await image.SaveAsPngAsync(path);
+            return await File.ReadAllBytesAsync(path);
+        }
 
         private static string? FindMatchingProjectImage(string imageRoot, string? fileName, byte[] bytes)
         {
