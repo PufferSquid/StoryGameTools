@@ -224,3 +224,9 @@
 {"logTime": "1223/155613", "session": "START"}
 {"logTime": "1223/155613", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
 {"logTime": "1223/155624", "session": "END"}
+{"logTime": "1223/163730", "session": "START"}
+{"logTime": "1223/163730", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1223/164858", "session": "END"}
+{"logTime": "1223/165400", "session": "START"}
+{"logTime": "1223/165400", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1223/165408", "session": "END"}

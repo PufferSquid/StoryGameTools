@@ -1,6 +1,5 @@
 @page "/image-slicer"
-@using SixLabors.ImageSharp
-@using SixLabors.ImageSharp.PixelFormats
+@using SkiaSharp
 @using StoryGameTools.Components.Services
 @inject IJSRuntime JS
 @inject ImageSlicerService SlicerService
@@ -62,7 +61,7 @@
 @code {
     private int _sliceSize = 2000;
     private bool _skipDuplicates = true;
-    private Image<Rgba32>? _image;
+    private SKBitmap? _image;
     private SliceGridInfo? _grid;
     private string? _previewDataUrl;
     private bool _isDragging;
@@ -178,7 +177,9 @@
         }
 
         using var loadStream = new MemoryStream(bytes);
-        var loadedImage = await Image.LoadAsync<Rgba32>(loadStream);
+        var loadedImage = SKBitmap.Decode(loadStream);
+        if (loadedImage == null)
+            throw new InvalidDataException("The selected image could not be decoded.");
 
         _image?.Dispose();
         _image = loadedImage;

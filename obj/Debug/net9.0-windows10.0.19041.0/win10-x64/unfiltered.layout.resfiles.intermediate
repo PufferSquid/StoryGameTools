@@ -83,6 +83,14 @@ splashSplashScreen.scale-200.png
 splashSplashScreen.scale-400.png
 wwwroot\StoryGameTools.styles.css
 wwwroot\StoryGameTools.yhuztw6km7.bundle.scp.css
+publish\win10-x64\StoryGameTools.deps.json
+publish\win10-x64\StoryGameTools.runtimeconfig.json
+publish\win10-x64\StoryGameTools.staticwebassets.endpoints.json
+publish\win10-x64\workloads.365.json
+publish\win10-x64\workloads.json
+publish\win10-x64\workloads.lnl.json
+publish\win10-x64\workloads.qnn.json
+publish\win10-x64\workloads.stx.json
 AboutAssets.txt
 wwwroot\css\app.css
 wwwroot\css\bootstrap\bootstrap.min.css

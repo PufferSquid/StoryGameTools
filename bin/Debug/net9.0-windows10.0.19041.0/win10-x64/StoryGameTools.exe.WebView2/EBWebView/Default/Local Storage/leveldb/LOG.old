@@ -1,5 +1,2 @@
-2026/12/23-15:51:15.376 16ac Recovering log #55
-2026/12/23-15:51:15.376 16ac Level-0 table #57: started
-2026/12/23-15:51:15.376 16ac Level-0 table #57: 0 bytes OK
-2026/12/23-15:51:15.398 16ac Delete type=0 #55
-2026/12/23-15:51:15.398 16ac Delete type=3 #53
+2026/12/23-16:37:30.266 4e64 Creating DB C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\StoryGameTools.exe.WebView2\EBWebView\Default\Local Storage\leveldb since it was missing.
+2026/12/23-16:37:30.325 4e64 Delete type=3 #1

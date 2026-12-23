@@ -1,3 +1,5 @@
-2026/12/23-15:56:13.790 8098 Recovering log #58
-2026/12/23-15:56:13.818 8098 Delete type=0 #58
-2026/12/23-15:56:13.818 8098 Delete type=3 #56
+2026/12/23-16:54:00.751 6fec Recovering log #3
+2026/12/23-16:54:00.751 6fec Level-0 table #5: started
+2026/12/23-16:54:00.761 6fec Level-0 table #5: 120 bytes OK
+2026/12/23-16:54:00.796 6fec Delete type=0 #3
+2026/12/23-16:54:00.796 6fec Delete type=3 #2

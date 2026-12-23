@@ -3338,8 +3338,6 @@ C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.190
 C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\Microsoft.Windows.System.Projection.dll
 C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\Microsoft.Windows.Widgets.Projection.dll
 C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\Microsoft.WindowsAppRuntime.Bootstrap.Net.dll
-C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\SixLabors.ImageSharp.dll
-C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\System.IO.Hashing.dll
 C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\ar\Microsoft.Maui.Controls.resources.dll
 C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\ca\Microsoft.Maui.Controls.resources.dll
 C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\cs\Microsoft.Maui.Controls.resources.dll
@@ -3532,3 +3530,13 @@ C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.190
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\56y1x70wkz-{0}-kp2xcq8jna-kp2xcq8jna.gz
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\7upd5s05qb-{0}-0drj0uitzc-0drj0uitzc.br
 C:\Users\User\Documents\CodeProjects\StoryTools\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\56y1x70wkz-{0}-kp2xcq8jna-kp2xcq8jna.br
+C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\SkiaSharp.dll
+C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\libSkiaSharp.dll
+C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\publish\win10-x64\StoryGameTools.deps.json
+C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\publish\win10-x64\StoryGameTools.runtimeconfig.json
+C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\publish\win10-x64\StoryGameTools.staticwebassets.endpoints.json
+C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\publish\win10-x64\workloads.365.json
+C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\publish\win10-x64\workloads.json
+C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\publish\win10-x64\workloads.lnl.json
+C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\publish\win10-x64\workloads.qnn.json
+C:\Users\User\Documents\CodeProjects\StoryTools\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\publish\win10-x64\workloads.stx.json
