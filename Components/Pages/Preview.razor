@@ -1,0 +1,556 @@
+@page "/preview"
+@using System.Text.RegularExpressions
+@using StoryGameTools.Components.Services
+@inject ProjectService ProjectService
+@inject CharacterDatabaseService CharacterService
+@implements IDisposable
+
+<PageTitle>Script Preview</PageTitle>
+
+<div class="preview-page">
+    <div class="preview-header">
+        <div>
+            <h2>Script Preview</h2>
+            <p class="preview-description">Preview dialogue in one knot at a time.</p>
+        </div>
+        <div class="preview-actions">
+            <button class="btn btn-secondary" @onclick="ToggleSidebar">@(_sidebarVisible ? "Hide files" : "Show files")</button>
+            <div class="mode-controls" aria-label="Preview mode">
+                <label><input type="radio" name="preview-mode" checked="@(!_stepMode)" @onchange="() => SetMode(false)" /> Show all</label>
+                <label><input type="radio" name="preview-mode" checked="@_stepMode" @onchange="() => SetMode(true)" /> Continue</label>
+            </div>
+            <button class="btn btn-secondary" @onclick="LoadScripts" disabled="@_loading">Reload</button>
+        </div>
+    </div>
+
+    @if (ProjectService.ActiveProjectPath == null)
+    {
+        <div class="preview-empty">No project is open. Please open or create a project first.</div>
+    }
+    else if (_loading)
+    {
+        <div class="preview-empty">Loading scripts...</div>
+    }
+    else if (_scripts.Count == 0)
+    {
+        <div class="preview-empty">No `.ink` scripts were found in the project's `dialogueScripts` folder.</div>
+    }
+    else
+    {
+        <div class="preview-layout @(_sidebarVisible ? null : "sidebar-hidden")">
+            @if (_sidebarVisible)
+            {
+                <aside class="script-list" aria-label="Dialogue scripts and knots">
+                    @foreach (var script in _scripts)
+                    {
+                        <div class="script-group">
+                            <button class="script-list-item @(script == _selectedScript ? "selected" : "")"
+                                    @onclick="() => SelectScript(script)">
+                                @script
+                            </button>
+                            @if (_scriptKnots.TryGetValue(script, out var knots))
+                            {
+                                <div class="knot-list">
+                                    @foreach (var knot in knots)
+                                    {
+                                        <button class="knot-list-item @(script == _selectedScript && knot == _selectedKnot ? "selected" : "")"
+                                                @onclick="() => SelectKnot(script, knot)">
+                                            @knot
+                                        </button>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+                </aside>
+            }
+
+            <section class="script-preview" aria-live="polite">
+                <div class="preview-toolbar">
+                    <h3>@_selectedScript/@_selectedKnot</h3>
+                </div>
+
+                @if (_previewLines.Count == 0)
+                {
+                    <div class="preview-empty">This knot has no dialogue lines to display.</div>
+                }
+                else
+                {
+                    <div class="dialogue-lines">
+                        @{
+                            var shownCount = _stepMode ? Math.Min(_visibleCount, _previewLines.Count) : _previewLines.Count;
+                            for (var i = 0; i < shownCount; i++)
+                            {
+                                var line = _previewLines[i];
+                                var newCharacter = i == 0 || _previewLines[i - 1].CharacterKey != line.CharacterKey;
+                                <article class="dialogue-line @(newCharacter ? "character-change" : null)">
+                                    @if (line.PortraitData != null)
+                                    {
+                                        <div class="portrait-frame">
+                                            <img src="@line.PortraitData" alt="@line.CharacterDisplayName portrait" />
+                                        </div>
+                                    }
+                                    <div class="dialogue-content">
+                                        <div class="speaker">@line.CharacterDisplayName <span class="emotion">(@line.Emotion)</span></div>
+                                        @if (line.Actions.Count > 0)
+                                        {
+                                            <div class="dialogue-actions">Action: @string.Join(", ", line.Actions)</div>
+                                        }
+                                        <div class="dialogue-text">@line.Text</div>
+                                    </div>
+                                </article>
+                            }
+                        }
+                    </div>
+
+                    @if (_stepMode)
+                    {
+                        <button class="btn btn-primary continue-button" @onclick="Continue" disabled="@(_visibleCount >= _previewLines.Count)">Continue</button>
+                    }
+                }
+
+                @if (_choices.Count > 0)
+                {
+                    <div class="preview-choices">
+                        @foreach (var choice in _choices)
+                        {
+                            <button class="choice-button" @onclick="() => FollowChoice(choice)" disabled="@(choice.Target == null)">
+                                @choice.Text
+                            </button>
+                        }
+                    </div>
+                }
+            </section>
+        </div>
+    }
+</div>
+
+@code {
+    private sealed record PreviewChoice(string Text, string? Target);
+    private sealed class SwapState
+    {
+        public List<(string Emotion, double Seconds)> Sequence { get; init; } = new();
+        public DateTime StartedUtc { get; set; }
+    }
+
+    private static readonly Regex KnotHeaderRegex = new(@"^\s*(?:={2,}\s*(?<name>[^\s=][^\r\n]*?)\s*={2,}|=\s*(?<stitch>[^\s=][^\r\n]*?)\s*$)", RegexOptions.Compiled);
+    private static readonly Regex FunctionRegex = new(@"^\{(?<name>ChangeCharacter|Swap\d*)\((?<args>.*)\)\}$", RegexOptions.Compiled);
+    private static readonly Regex ArgumentRegex = new("(?<quoted>\"[^\"]*\")|(?<unquoted>[^,\\s]+)", RegexOptions.Compiled);
+    private static readonly Regex ChoiceRegex = new(@"^\s*[+*]\s*(?:\[(?<bracket>[^\]]*)\]|(?<text>.*?))(?:\s*->\s*(?<target>[A-Za-z0-9_.]+))?\s*$", RegexOptions.Compiled);
+    private static readonly Regex ActionTagRegex = new(@"#\s*action\s*:\s*(?<action>[^#\r\n]*?)(?=\s*(?:#|//|$))", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    private readonly Dictionary<string, string> _portraitCache = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<PreviewLine, SwapState> _swapStates = new();
+    private Dictionary<string, List<string>> _scriptKnots = new(StringComparer.OrdinalIgnoreCase);
+    private List<string>? _pendingSwapArguments;
+    private List<string> _scripts = new();
+    private List<PreviewLine> _previewLines = new();
+    private List<PreviewChoice> _choices = new();
+    private CharacterDatabase _database = new();
+    private string? _selectedScript;
+    private string? _selectedKnot;
+    private readonly List<string> _pendingActions = new();
+    private bool _loading = true;
+    private bool _sidebarVisible = true;
+    private bool _stepMode;
+    private int _visibleCount = 1;
+    private System.Threading.Timer? _swapTimer;
+
+    protected override async Task OnInitializedAsync()
+    {
+        ProjectService.ActiveProjectChanged += OnProjectChanged;
+        _swapTimer = new System.Threading.Timer(UpdateSwaps, null, 100, 100);
+        await LoadScripts();
+    }
+
+    private async void OnProjectChanged()
+    {
+        await InvokeAsync(LoadScripts);
+    }
+
+    private void ToggleSidebar() => _sidebarVisible = !_sidebarVisible;
+
+    private void SetMode(bool step)
+    {
+        _stepMode = step;
+        _visibleCount = 1;
+        ResetSwapStates();
+    }
+
+    private void Continue()
+    {
+        if (_visibleCount < _previewLines.Count)
+            _visibleCount++;
+        ResetSwapStates();
+    }
+
+    private async Task LoadScripts()
+    {
+        _loading = true;
+        _scripts = new();
+        _scriptKnots = new(StringComparer.OrdinalIgnoreCase);
+        _previewLines = new();
+        _selectedScript = null;
+        _selectedKnot = null;
+        _portraitCache.Clear();
+
+        if (ProjectService.ActiveProjectPath != null)
+        {
+            _database = await CharacterService.LoadAsync();
+            var folder = ProjectService.GetProjectPath("dialogueScripts");
+            if (folder != null && Directory.Exists(folder))
+            {
+                _scripts = Directory.EnumerateFiles(folder)
+                    .Where(path => string.Equals(Path.GetExtension(path), ".ink", StringComparison.OrdinalIgnoreCase))
+                    .Select(Path.GetFileName)
+                    .Where(name => name != null)
+                    .Cast<string>()
+                    .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
+                    .ToList();
+
+                foreach (var script in _scripts)
+                {
+                    var path = Path.Combine(folder, script);
+                    _scriptKnots[script] = await ReadKnotNames(path);
+                }
+            }
+        }
+
+        _loading = false;
+        if (_scripts.Count > 0)
+            await SelectScript(_scripts[0]);
+    }
+
+    private async Task<List<string>> ReadKnotNames(string path)
+    {
+        var names = new List<string>();
+        foreach (var rawLine in await File.ReadAllLinesAsync(path))
+        {
+            var match = KnotHeaderRegex.Match(rawLine);
+            if (!match.Success)
+                continue;
+            var name = match.Groups["name"].Success ? match.Groups["name"].Value : match.Groups["stitch"].Value;
+            name = name.Trim();
+            if (!string.IsNullOrEmpty(name) && names.All(existing => !existing.Equals(name, StringComparison.OrdinalIgnoreCase)))
+                names.Add(name);
+        }
+        if (names.Count == 0)
+            names.Add("(Script)");
+        return names;
+    }
+
+    private async Task SelectScript(string scriptName)
+    {
+        if (_scriptKnots.TryGetValue(scriptName, out var knots) && knots.Count > 0)
+            await SelectKnot(scriptName, knots[0]);
+    }
+
+    private async Task SelectKnot(string scriptName, string knotName)
+    {
+        _selectedScript = scriptName;
+        _selectedKnot = knotName;
+        _previewLines = new();
+        _choices = new();
+        _swapStates.Clear();
+        _pendingSwapArguments = null;
+        _visibleCount = 1;
+
+        var path = ProjectService.GetProjectPath(Path.Combine("dialogueScripts", scriptName));
+        if (path == null || !File.Exists(path))
+            return;
+
+        var inKnot = knotName == "(Script)";
+        var found = false;
+        var currentCharacter = "";
+        var currentEmotion = "default";
+        foreach (var rawLine in await File.ReadAllLinesAsync(path))
+        {
+            var header = KnotHeaderRegex.Match(rawLine);
+            if (header.Success)
+            {
+                var name = (header.Groups["name"].Success ? header.Groups["name"].Value : header.Groups["stitch"].Value).Trim();
+                if (knotName != "(Script)")
+                {
+                    if (name.Equals(knotName, StringComparison.OrdinalIgnoreCase))
+                    {
+                        inKnot = true;
+                        found = true;
+                        continue;
+                    }
+                    if (found)
+                        break;
+                }
+                continue;
+            }
+            if (!inKnot)
+                continue;
+
+            var actions = ExtractActions(rawLine);
+            var text = StripDialogueComments(rawLine).Trim();
+            if (text.StartsWith("#", StringComparison.Ordinal))
+            {
+                _pendingActions.AddRange(actions);
+                continue;
+            }
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                _pendingActions.AddRange(actions);
+                continue;
+            }
+
+            var functionMatch = FunctionRegex.Match(text);
+            if (functionMatch.Success)
+            {
+                var name = functionMatch.Groups["name"].Value;
+                var arguments = ParseArguments(functionMatch.Groups["args"].Value);
+                if (name.Equals("ChangeCharacter", StringComparison.OrdinalIgnoreCase) && arguments.Count >= 2)
+                {
+                    currentCharacter = arguments[0];
+                    currentEmotion = arguments[1];
+                    _pendingSwapArguments = null;
+                }
+                else if (name.StartsWith("Swap", StringComparison.OrdinalIgnoreCase))
+                {
+                    _pendingSwapArguments = arguments;
+                }
+                continue;
+            }
+
+            if (text.StartsWith("~", StringComparison.Ordinal) || text.StartsWith("->", StringComparison.Ordinal))
+                continue;
+
+            var choiceMatch = ChoiceRegex.Match(text);
+            if (choiceMatch.Success && (text.TrimStart().StartsWith("*") || text.TrimStart().StartsWith("+")))
+            {
+                var choiceText = choiceMatch.Groups["bracket"].Success ? choiceMatch.Groups["bracket"].Value : choiceMatch.Groups["text"].Value;
+                choiceText = choiceText.Trim();
+                var target = choiceMatch.Groups["target"].Success ? choiceMatch.Groups["target"].Value.Trim() : null;
+                _choices.Add(new PreviewChoice(choiceText, target));
+                continue;
+            }
+
+            if (string.IsNullOrEmpty(currentCharacter))
+                continue;
+            var line = await CreatePreviewLine(text, currentCharacter, currentEmotion);
+            line.Actions.AddRange(actions);
+            if (line.Actions.Count == 0)
+                line.Actions.AddRange(_pendingActions);
+            _pendingActions.Clear();
+            if (_pendingSwapArguments != null)
+            {
+                await ConfigureSwapLine(line, _pendingSwapArguments, currentCharacter);
+                _pendingSwapArguments = null;
+            }
+            _previewLines.Add(line);
+        }
+    }
+
+    private async Task ConfigureSwapLine(PreviewLine line, List<string> arguments, string fallbackCharacter)
+    {
+        if (arguments.Count < 4)
+            return;
+        var character = arguments[0];
+        if (string.IsNullOrWhiteSpace(character))
+            character = fallbackCharacter;
+
+        // Parser emits emotion, duration, emotion[, duration, emotion]. The final
+        // emotion is held for a fixed three seconds.
+        var parsed = new List<(string Emotion, double Seconds)>();
+        for (var i = 1; i < arguments.Count; i += 2)
+        {
+            if (i + 1 < arguments.Count && double.TryParse(arguments[i + 1], out var duration))
+            {
+                parsed.Add((arguments[i], duration));
+                continue;
+            }
+            parsed.Add((arguments[i], 3));
+        }
+        if (parsed.Count == 0)
+            return;
+
+        line.PortraitData = await GetPortraitData(character, parsed[0].Emotion);
+        line.Emotion = parsed[0].Emotion;
+        _swapStates[line] = new SwapState { Sequence = parsed, StartedUtc = DateTime.UtcNow };
+    }
+
+    private static double ParseDouble(string value, double fallback)
+        => double.TryParse(value, out var parsed) ? parsed : fallback;
+
+    private static string StripComments(string line)
+    {
+        var hash = line.IndexOf('#');
+        var slash = line.IndexOf("//", StringComparison.Ordinal);
+        var index = hash >= 0 ? hash : line.Length;
+        if (slash >= 0 && slash < index)
+            index = slash;
+        return line[..index];
+    }
+
+    private static List<string> ExtractActions(string line)
+    {
+        return ActionTagRegex.Matches(line)
+            .Select(match => match.Groups["action"].Value.Trim())
+            .Where(action => action.Length > 0)
+            .ToList();
+    }
+
+    private static string StripDialogueComments(string line)
+    {
+        var withoutActions = ActionTagRegex.Replace(line, "");
+        var hash = withoutActions.IndexOf('#');
+        var slash = withoutActions.IndexOf("//", StringComparison.Ordinal);
+        var index = withoutActions.Length;
+        if (hash >= 0)
+            index = hash;
+        if (slash >= 0 && slash < index)
+            index = slash;
+        return withoutActions[..index].Trim();
+    }
+
+    private static List<string> ParseArguments(string args)
+    {
+        return ArgumentRegex.Matches(args)
+            .Select(match =>
+            {
+                var value = match.Value.Trim();
+                return value.Length >= 2 && value.StartsWith('"') && value.EndsWith('"')
+                    ? value[1..^1]
+                    : value;
+            })
+            .Where(value => value.Length > 0)
+            .ToList();
+    }
+
+    private async Task<PreviewLine> CreatePreviewLine(string text, string character, string emotion)
+    {
+        var characterKey = character.ToLowerInvariant();
+        var displayName = character == "???" ? "???" : character;
+        string? imagePath = null;
+
+        if (_database.Characters.TryGetValue(characterKey, out var entry))
+        {
+            displayName = string.IsNullOrWhiteSpace(entry.DisplayName) ? character : entry.DisplayName;
+            entry.Emotions.TryGetValue(emotion, out imagePath);
+            if (imagePath == null)
+                entry.Emotions.TryGetValue("default", out imagePath);
+        }
+
+        var portraitData = imagePath == null ? null : await GetPortraitData(imagePath);
+        return new PreviewLine(text, characterKey, displayName, emotion, portraitData);
+    }
+
+    private async Task<string?> GetPortraitData(string relativePath)
+    {
+        var projectPath = ProjectService.ActiveProjectPath;
+        if (projectPath == null)
+            return null;
+
+        var fullPath = Path.Combine(projectPath, relativePath.Replace('/', Path.DirectorySeparatorChar));
+        if (!File.Exists(fullPath))
+            return null;
+        if (_portraitCache.TryGetValue(fullPath, out var cached))
+            return cached;
+
+        var bytes = await File.ReadAllBytesAsync(fullPath);
+        var data = $"data:image/png;base64,{Convert.ToBase64String(bytes)}";
+        _portraitCache[fullPath] = data;
+        return data;
+    }
+
+    private async Task<string?> GetPortraitData(string character, string emotion)
+    {
+        if (_database.Characters.TryGetValue(character.ToLowerInvariant(), out var entry))
+        {
+            if (entry.Emotions.TryGetValue(emotion, out var path) || entry.Emotions.TryGetValue("default", out path))
+                return await GetPortraitData(path);
+        }
+        return null;
+    }
+
+    private async void UpdateSwaps(object? state)
+    {
+        var changed = false;
+        foreach (var pair in _swapStates)
+        {
+            var elapsed = (DateTime.UtcNow - pair.Value.StartedUtc).TotalSeconds;
+            var sequence = pair.Value.Sequence;
+            var index = 0;
+            while (index < sequence.Count && elapsed >= sequence[index].Seconds)
+            {
+                elapsed -= sequence[index].Seconds;
+                index++;
+            }
+            if (index >= sequence.Count)
+            {
+                pair.Value.StartedUtc = DateTime.UtcNow;
+                index = 0;
+            }
+            var emotion = sequence[index].Emotion;
+            var portrait = await GetPortraitData(pair.Key.CharacterKey, emotion);
+            if (!string.Equals(pair.Key.PortraitData, portrait, StringComparison.Ordinal))
+            {
+                pair.Key.PortraitData = portrait;
+                pair.Key.Emotion = emotion;
+                changed = true;
+            }
+        }
+        if (changed)
+            await InvokeAsync(StateHasChanged);
+    }
+
+    private void ResetSwapStates()
+    {
+        foreach (var state in _swapStates.Values)
+            state.StartedUtc = DateTime.UtcNow;
+    }
+
+    private async Task FollowChoice(PreviewChoice choice)
+    {
+        if (choice.Target == null)
+            return;
+        var target = choice.Target;
+        if (_scriptKnots.Any(pair => pair.Value.Any(knot => knot.Equals(target, StringComparison.OrdinalIgnoreCase))))
+        {
+            var script = _selectedScript;
+            if (_scriptKnots.TryGetValue(script!, out var knots) && knots.Any(knot => knot.Equals(target, StringComparison.OrdinalIgnoreCase)))
+            {
+                await SelectKnot(script!, knots.First(knot => knot.Equals(target, StringComparison.OrdinalIgnoreCase)));
+                return;
+            }
+            foreach (var pair in _scriptKnots)
+            {
+                var knot = pair.Value.FirstOrDefault(name => name.Equals(target, StringComparison.OrdinalIgnoreCase));
+                if (knot != null)
+                {
+                    await SelectKnot(pair.Key, knot);
+                    return;
+                }
+            }
+        }
+    }
+
+    public void Dispose()
+    {
+        ProjectService.ActiveProjectChanged -= OnProjectChanged;
+        _swapTimer?.Dispose();
+    }
+
+    private sealed class PreviewLine
+    {
+        public PreviewLine(string text, string characterKey, string characterDisplayName, string emotion, string? portraitData)
+        {
+            Text = text;
+            CharacterKey = characterKey;
+            CharacterDisplayName = characterDisplayName;
+            Emotion = emotion;
+            PortraitData = portraitData;
+        }
+
+        public string Text { get; }
+        public string CharacterKey { get; }
+        public string CharacterDisplayName { get; }
+        public string Emotion { get; set; }
+        public string? PortraitData { get; set; }
+        public List<string> Actions { get; } = new();
+    }
+}
