@@ -6,20 +6,20 @@
     {
         <div class="active-project">
             <span class="project-name" style="color:white">@ProjectService.ActiveProject.Name</span>
-            <button class="btn btn-sm btn-outline-light mt-1" @onclick="OpenProject">Open Different Project</button>
-            <button class="btn btn-sm btn-outline-light mt-1" @onclick="CreateProject">Create New Project</button>
+            <button class="btn btn-sm btn-outline-light" @onclick="OpenProject">Open Different Project</button>
+            <button class="btn btn-sm btn-outline-light" @onclick="CreateProject">Create New Project</button>
         </div>
     }
     else
     {
         <div class="no-project">
             <span class="text-muted-light">No project open</span>
-            <button class="btn btn-sm btn-outline-light mt-1" @onclick="OpenProject">Open Project</button>
-            <button class="btn btn-sm btn-outline-light mt-1" @onclick="CreateProject">Create New Project</button>
+            <button class="btn btn-sm btn-outline-light" @onclick="OpenProject">Open Project</button>
+            <button class="btn btn-sm btn-outline-light" @onclick="CreateProject">Create New Project</button>
         </div>
     }
 
-    <div class="nav-item px-3">
+    <div class="reload-action">
         <button class="btn btn-sm btn-outline-light" @onclick="ReloadApp">🔄 Reload</button>
     </div>
 

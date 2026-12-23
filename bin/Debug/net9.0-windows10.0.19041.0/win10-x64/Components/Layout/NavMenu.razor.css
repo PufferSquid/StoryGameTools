@@ -17,7 +17,8 @@
 
 .top-row {
     height: 3.5rem;
-    background-color: rgba(0,0,0,0.4);
+    background-color: rgba(45,29,22,.78);
+    border-bottom: 1px solid rgba(237,154,80,.35);
 }
 
 .navbar-brand {
@@ -60,23 +61,68 @@
     }
 
     .nav-item ::deep a {
-        color: #d7d7d7;
-        border-radius: 4px;
+        color: #dccbb1;
+        border-radius: 5px;
         height: 3rem;
         display: flex;
         align-items: center;
         line-height: 3rem;
+        border-left: 3px solid transparent;
     }
 
         .nav-item ::deep a.active {
-            background-color: rgba(255,255,255,0.37);
+                background-color: rgba(217,119,50,.28);
+                border-left-color: #ed9a50;
             color: white;
         }
 
         .nav-item ::deep a:hover {
-            background-color: rgba(255,255,255,0.1);
-            color: white;
+                background-color: rgba(255,255,255,.09);
+                color: #fffaf2;
         }
+
+    .project-section {
+        margin: .5rem 0 1rem;
+        padding: .75rem;
+        background: rgba(12,15,20,.34);
+        border: 1px solid rgba(237,154,80,.22);
+        border-radius: 6px;
+    }
+
+    .active-project,
+    .no-project {
+        display: flex;
+        flex-direction: column;
+        gap: .35rem;
+    }
+
+    .reload-action {
+        margin-top: .35rem;
+    }
+
+    .reload-action .btn {
+        width: 100%;
+    }
+
+    .project-name {
+        margin-bottom: .15rem;
+        font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .nav-item .btn-outline-light {
+        border-color: rgba(237,154,80,.55);
+        color: #edc58f;
+    }
+
+    .nav-item .btn-outline-light:hover {
+        background: #c86628;
+        border-color: #c86628;
+        color: #fff;
+    }
+
+    .text-muted-light {
+        color: #d2bea1;
+    }
 
 .nav-scrollable {
     display: none;

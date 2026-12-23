@@ -9,12 +9,17 @@ main {
 }
 
 .sidebar {
-    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+    background:
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+        #20232a;
+    background-size: 18px 100%, auto;
+    border-right: 1px solid #11151b;
+    box-shadow: 3px 0 12px rgba(30, 20, 15, .22);
 }
 
 .top-row {
-    background-color: #f7f7f7;
-    border-bottom: 1px solid #d6d5d5;
+    background: #20232a;
+    border-bottom: 1px solid rgba(237, 154, 80, .35);
     justify-content: flex-end;
     height: 3.5rem;
     display: flex;

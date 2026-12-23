@@ -7,7 +7,7 @@
     <div class="cell-heading">
         @if (ImagePath != null)
         {
-            <input class="cell-name" value="@Emotion" @onchange="OnRename" />
+            <textarea class="cell-name" rows="2" value="@Emotion" @onchange="OnRename"></textarea>
             <button class="cell-remove"
                     title="Remove this image assignment"
                     aria-label="Remove @Emotion image"
