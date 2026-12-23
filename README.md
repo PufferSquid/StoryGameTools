@@ -279,15 +279,16 @@ Nice joke.
 
 ## 5\. Script Preview
 
-The script preview should pull from the dialogue scripts in the output folder, and parse Ink syntax. There should be a mini sidebar that displays every file, and every Ink knot within those files as sub items. 
+The script preview should pull from the dialogue scripts in the output folder, and parse Ink syntax. There should be a toggleable mini sidebar that displays every file, and every Ink knot within those files as sub items. 
 
 ### Main preview behaviour
 - The main preview should only show dialogue within a single knot at a time.
 - There should be two modes. One where dialogue (and icons) in the knot, are displayed all at once. The other mode has dialogue only progress when a continue button is pressed (Swapping icons should start from the first image when initially displayed).
+- Dialogue lines should strip out any comments (anything after a # or //).
 - Each time there is an Ink choice in the dialogue, clicking the choice option should take you to that branching knot.
-- Every single line that has a {{ChangeCharacter}} function above it, should have a small image of that characters icon directly above the text, with a slight space between each change of character. The characters.json should be used to find which image to use.
-- Every line that has a {{Swap}} function above it, should similarly have the characters icon above it. However, the image should swap between all of the images within the function on a loop, and the durations between swaps should be the values within the Swap function in seconds as well. The final emotion in the swap sequence should be displayed for a fixed 3 seconds. E.g. {{Swap(Dan, happy, 2, sad,)}} would result in the preview icon changing as follows: "dan_happy.png" -> wait 2 seconds, "dan_sad.png" -> wait 3 seconds -> repeat
-- {{Swap2}} function should work exactly the same as {{Swap}}, except there's one extra icon to display.
+- Every single line that has a {ChangeCharacter} function above it, should have a small image of that characters icon directly above the text, with a slight space between each change of character. The characters.json should be used to find which image to use.
+- Every line that has a {{Swap}} function above it, should similarly have the characters icon above it. However, the image should swap between all of the images within the function on a loop, and the durations between swaps should be the values within the Swap function in seconds as well. The final emotion in the swap sequence should be displayed for a fixed 3 seconds. E.g. {Swap(Dan, happy, 2, sad,)} would result in the preview icon changing as follows: "dan_happy.png" -> wait 2 seconds, "dan_sad.png" -> wait 3 seconds -> repeat
+- {Swap2} function should work exactly the same as {Swap}, except there's one extra icon to display.
 
 
 
